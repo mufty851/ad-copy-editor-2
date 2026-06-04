@@ -1,0 +1,124 @@
+import { useState } from 'react';
+
+export default function AdCopyItem({
+  type, // 'headline', 'description', 'sitelink', 'callout'
+  text,
+  violations = [],
+  ignored = false,
+  edited = false,
+  limit,
+  onEdit,
+  onIgnore,
+  onEdit: onEditCallback,
+}) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [editText, setEditText] = useState(text);
+
+  const hasViolations = violations.length > 0;
+  const isViolated = !ignored && hasViolations;
+
+  // Determine background color based on state
+  let bgColor = 'bg-gray-50';
+  if (isViolated) {
+    bgColor = 'bg-red-50 border-red-200';
+  } else if (edited || ignored) {
+    bgColor = 'bg-blue-50 border-blue-200';
+  }
+
+  const handleSaveEdit = () => {
+    setIsEditing(false);
+    onEditCallback?.(editText);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    setEditText(text);
+  };
+
+  return (
+    <div className={`border rounded px-3 py-2 mb-2 ${bgColor}`}>
+      {/* Main content */}
+      {isEditing ? (
+        <div className="flex gap-2 items-center">
+          <input
+            autoFocus
+            type="text"
+            value={editText}
+            onChange={(e) => setEditText(e.target.value)}
+            className="flex-1 px-2 py-1 border border-blue-300 rounded text-sm font-mono"
+          />
+          <button
+            onClick={handleSaveEdit}
+            className="text-xs px-2 py-1 bg-green-100 text-green-700 hover:bg-green-200 rounded"
+          >
+            ✓
+          </button>
+          <button
+            onClick={handleCancelEdit}
+            className="text-xs px-2 py-1 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded"
+          >
+            ✕
+          </button>
+        </div>
+      ) : (
+        <div className="flex items-center justify-between">
+          <div className="flex-1">
+            <span className="font-mono text-sm text-gray-800">{text}</span>
+            {limit && (
+              <span className="text-xs text-gray-500 ml-2 tabular-nums">
+                {text.length}/{limit}
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-1.5 ml-3">
+            <button
+              onClick={() => setIsEditing(true)}
+              className="text-xs px-1.5 py-0.5 text-blue-600 hover:bg-blue-50 rounded"
+              title="Edit"
+            >
+              ✎
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Violations section */}
+      {hasViolations && !ignored && (
+        <div className="mt-2 space-y-2">
+          {violations.map((violation, idx) => (
+            <div key={idx} className="text-xs bg-red-100 border border-red-300 p-2 rounded">
+              <div className="font-semibold text-red-700 mb-1">⚠️ {violation.rule}</div>
+              <div className="text-red-600 mb-2">{violation.message}</div>
+              {violation.suggestion && (
+                <div className="text-red-600 mb-2">
+                  <span className="font-semibold">Fix:</span> {violation.suggestion}
+                </div>
+              )}
+              <div className="flex gap-1.5">
+                <button
+                  onClick={() => onIgnore?.()}
+                  className="text-xs px-2 py-1 bg-gray-200 text-gray-700 hover:bg-gray-300 rounded"
+                >
+                  ✕ Ignore
+                </button>
+                <button
+                  onClick={() => setIsEditing(true)}
+                  className="text-xs px-2 py-1 bg-blue-200 text-blue-700 hover:bg-blue-300 rounded"
+                >
+                  ✎ Edit
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Status indicator */}
+      {(ignored || edited) && (
+        <div className="mt-2 text-xs text-blue-600 font-semibold">
+          {edited ? '✓ Edited' : '✓ Ignored'}
+        </div>
+      )}
+    </div>
+  );
+}

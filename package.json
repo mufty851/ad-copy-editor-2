@@ -1,0 +1,23 @@
+{
+  "name": "ad-copy-editor",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "SERVER_PORT=3001 node server/index.js",
+    "client": "npm run dev --prefix client",
+    "preview": "concurrently \"SERVER_PORT=3001 node server/index.js\" \"npm run dev --prefix client\"",
+    "install:all": "npm install && cd client && npm install"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "@google/generative-ai": "^0.21.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
