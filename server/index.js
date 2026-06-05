@@ -31,4 +31,19 @@ if (fs.existsSync(clientDistPath)) {
 }
 
 const PORT = process.env.SERVER_PORT || 3001;
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+const server = app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+
+// Graceful shutdown so SQLite checkpoints the WAL into the main .db file
+// before the container is destroyed. Without this, recent writes are lost.
+const db = require('./db');
+function shutdown(signal) {
+  console.log(`Received ${signal}, closing DB and exiting...`);
+  server.close(() => {
+    try { db.close(); } catch (e) { console.error('DB close error:', e); }
+    process.exit(0);
+  });
+  // Docker's default stop grace period is 10s; bail at 8s as a safety net.
+  setTimeout(() => process.exit(1), 8000).unref();
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT',  () => shutdown('SIGINT'));

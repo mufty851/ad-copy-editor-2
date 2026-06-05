@@ -6,6 +6,8 @@ services:
     environment:
       - SERVER_PORT=3001
       - NODE_ENV=production
+      - DB_DIR=/app/data
     volumes:
-      - ./adcopy.db:/app/adcopy.db
+      - ./data:/app/data
     command: npm run server
+    stop_grace_period: 10s

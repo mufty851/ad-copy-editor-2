@@ -1,7 +1,13 @@
 const Database = require('better-sqlite3');
 const path = require('path');
+const fs = require('fs');
 
-const db = new Database(path.join(__dirname, '..', 'adcopy.db'));
+// DB lives in a directory so the WAL/SHM files persist alongside the main
+// .db file. In Docker, DB_DIR points at a bind-mounted directory; natively,
+// it defaults to <project>/data/.
+const dbDir = process.env.DB_DIR || path.join(__dirname, '..', 'data');
+fs.mkdirSync(dbDir, { recursive: true });
+const db = new Database(path.join(dbDir, 'adcopy.db'));
 db.pragma('journal_mode = WAL');
 
 // Create tables

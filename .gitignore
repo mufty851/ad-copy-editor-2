@@ -3,11 +3,6 @@ client/node_modules/
 client/dist/
 .env
 .env.local
-adcopy.db
-adcopy.db-shm
-adcopy.db-wal
-adcopy.db.backup
-adcopy.db-shm.backup
-adcopy.db-wal.backup
+data/
 .DS_Store
 .claude/
