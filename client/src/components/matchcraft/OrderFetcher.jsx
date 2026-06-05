@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function OrderFetcher({ onAccountLoaded }) {
+export default function OrderFetcher({ onAccountLoaded, credentialId }) {
   const [accountId, setAccountId] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -15,6 +15,7 @@ export default function OrderFetcher({ onAccountLoaded }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          credentialId,
           operations: [{
             operator: 'getConnectAccount',
             operands: {

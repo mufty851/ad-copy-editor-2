@@ -435,7 +435,7 @@ export default function MatchcraftFlowPage() {
         <h2 className="font-semibold text-gray-900 mb-4">Step 1: Select a Campaign Segment</h2>
 
         {/* 1a: Account ID fetch */}
-        <OrderFetcher onAccountLoaded={handleAccountLoaded} />
+        <OrderFetcher onAccountLoaded={handleAccountLoaded} credentialId={selectedCredentialId} />
 
         {/* 1b: Order dropdown — appears after account loaded */}
         {accountInfo && (
