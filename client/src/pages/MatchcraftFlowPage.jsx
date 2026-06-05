@@ -82,6 +82,27 @@ export default function MatchcraftFlowPage() {
     setError('');
   }
 
+  // Reset the entire downstream workflow. Used when the user switches
+  // API credentials — the previously fetched account/orders/segment
+  // belong to a different Matchcraft tenant and would conflict.
+  function resetWorkflow() {
+    setAccountInfo(null);
+    setSelectedOrderId('');
+    setGoogleSegments([]);
+    setSelectedSegment(null);
+    setExistingData(null);
+    setCampaignType('GOOGLE_CONNECT_SEARCH');
+    setSelectedAds([]);
+    setError('');
+    setStep(0);
+  }
+
+  function handleCredentialChange(newId) {
+    if (newId === selectedCredentialId) return;
+    setSelectedCredentialId(newId);
+    resetWorkflow();
+  }
+
   async function handleOrderSelect(orderId) {
     setSelectedOrderId(orderId);
     setGoogleSegments([]);
@@ -417,7 +438,7 @@ export default function MatchcraftFlowPage() {
           <select
             className="input"
             value={selectedCredentialId || ''}
-            onChange={e => setSelectedCredentialId(parseInt(e.target.value))}
+            onChange={e => handleCredentialChange(parseInt(e.target.value))}
           >
             <option value="">— Select credentials —</option>
             {credentials.map(cred => (
@@ -434,8 +455,13 @@ export default function MatchcraftFlowPage() {
       <div className="card p-6 mb-4">
         <h2 className="font-semibold text-gray-900 mb-4">Step 1: Select a Campaign Segment</h2>
 
-        {/* 1a: Account ID fetch */}
-        <OrderFetcher onAccountLoaded={handleAccountLoaded} credentialId={selectedCredentialId} />
+        {/* 1a: Account ID fetch — keyed by credential so its internal
+             Account ID input also resets when the credential changes. */}
+        <OrderFetcher
+          key={selectedCredentialId || 'none'}
+          onAccountLoaded={handleAccountLoaded}
+          credentialId={selectedCredentialId}
+        />
 
         {/* 1b: Order dropdown — appears after account loaded */}
         {accountInfo && (
