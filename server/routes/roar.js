@@ -107,31 +107,4 @@ router.post('/', async (req, res) => {
   }
 });
 
-// Test connection endpoint
-router.post('/test', async (req, res) => {
-  const { credentialId } = req.body || {};
-  const creds = getRawCredentials(credentialId);
-  if (!creds.roar_client_id || !creds.roar_username || !creds.roar_password) {
-    return res.status(400).json({ error: 'Credentials not configured. Fill in all fields and save first.' });
-  }
-
-  const payload = buildRequest({ operator: 'READ' });
-
-  try {
-    const data = await callRoar(payload, creds);
-    // New format: data.operations[0].result contains account data
-    const result = data?.operations?.[0]?.result;
-    if (result) {
-      res.json({ success: true, accountName: result.name || `Account #${result.id || 'connected'}` });
-    } else if (data?.operations) {
-      res.json({ success: true, accountName: 'Connected (no account name returned)' });
-    } else {
-      // Still return success even if format is unexpected - credentials are valid
-      res.json({ success: true, accountName: 'Connected!' });
-    }
-  } catch (e) {
-    res.status(500).json({ error: e.message });
-  }
-});
-
 module.exports = router;

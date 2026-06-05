@@ -119,8 +119,6 @@ export default function SettingsPage() {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [status, setStatus] = useState(null);
-  const [testingId, setTestingId] = useState(null);
-  const [testStatus, setTestStatus] = useState(null);
 
   useEffect(() => {
     loadCredentials();
@@ -205,36 +203,6 @@ export default function SettingsPage() {
       loadCredentials();
     } catch (e) {
       setStatus({ type: 'error', msg: e.message });
-    }
-  }
-
-  async function handleTest(id) {
-    setTestingId(id);
-    setTestStatus(null);
-    try {
-      const res = await fetch('/api/roar/test', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ credentialId: id }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setTestStatus({ type: 'error', msg: data.error || `Server error: ${res.status}` });
-        setTestingId(null);
-      } else if (data.success) {
-        setTestStatus({ type: 'success', msg: `✓ Connected! ${data.accountName}` });
-        // Keep testingId so message shows, clear after 3 seconds
-        setTimeout(() => setTestingId(null), 3000);
-      } else {
-        setTestStatus({ type: 'error', msg: data.error || 'Connection failed.' });
-        setTestingId(null);
-      }
-    } catch (e) {
-      console.error('Test connection error:', e);
-      setTestStatus({ type: 'error', msg: `Could not reach server: ${e.message}` });
-      setTestingId(null);
     }
   }
 
@@ -337,13 +305,6 @@ export default function SettingsPage() {
                     )}
                   </div>
                   <div className="flex gap-2 ml-4">
-                    <button
-                      onClick={() => handleTest(cred.id)}
-                      disabled={testingId === cred.id}
-                      className="btn-secondary text-xs"
-                    >
-                      {testingId === cred.id ? 'Testing…' : 'Test'}
-                    </button>
                     <button onClick={() => setEditingId(cred.id)} className="btn-secondary text-xs">
                       Edit
                     </button>
@@ -364,11 +325,6 @@ export default function SettingsPage() {
                     )}
                   </div>
                 </div>
-                {testingId === cred.id && testStatus && (
-                  <div className={`mt-3 p-2 rounded text-xs ${testStatus.type === 'success' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
-                    {testStatus.msg}
-                  </div>
-                )}
               </div>
             ))}
           </div>
