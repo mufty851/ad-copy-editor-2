@@ -182,7 +182,7 @@ export default function ManualFlowPage() {
               </div>
               <div className="flex items-center gap-3">
                 {form[toggle] && (
-                  <select className="text-sm border border-gray-300 rounded px-2 py-1" value={form[count]} onChange={e => set(count, +e.target.value)}>
+                  <select className="text-sm border border-gray-300 rounded pl-2 pr-7 py-1 cursor-pointer" value={form[count]} onChange={e => set(count, +e.target.value)}>
                     {opts.map(n => <option key={n} value={n}>{n} {key.toLowerCase()}</option>)}
                   </select>
                 )}

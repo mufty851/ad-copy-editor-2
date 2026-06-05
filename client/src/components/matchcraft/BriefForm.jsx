@@ -152,7 +152,7 @@ export default function BriefForm({ initialKeywords = [], initialLandingPage = '
             </div>
             <div className="flex items-center gap-3 ml-4">
               {form.includeSitelinks && (
-                <select className="text-xs border border-gray-300 rounded px-2 py-1.5 bg-white" value={form.sitelinkCount} onChange={e => set('sitelinkCount', +e.target.value)}>
+                <select className="text-xs border border-gray-300 rounded pl-2 pr-7 py-1.5 bg-white cursor-pointer" value={form.sitelinkCount} onChange={e => set('sitelinkCount', +e.target.value)}>
                   {[2,3,4,5,6].map(n => <option key={n} value={n}>{n}</option>)}
                 </select>
               )}
@@ -174,7 +174,7 @@ export default function BriefForm({ initialKeywords = [], initialLandingPage = '
             </div>
             <div className="flex items-center gap-3 ml-4">
               {form.includeCallouts && (
-                <select className="text-xs border border-gray-300 rounded px-2 py-1.5 bg-white" value={form.calloutCount} onChange={e => set('calloutCount', +e.target.value)}>
+                <select className="text-xs border border-gray-300 rounded pl-2 pr-7 py-1.5 bg-white cursor-pointer" value={form.calloutCount} onChange={e => set('calloutCount', +e.target.value)}>
                   {[3,4,5,6,8,10].map(n => <option key={n} value={n}>{n}</option>)}
                 </select>
               )}
