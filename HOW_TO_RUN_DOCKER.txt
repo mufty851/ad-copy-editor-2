@@ -1,0 +1,118 @@
+HOW TO RUN AD-COPY-EDITOR WITH DOCKER
+======================================
+
+PREREQUISITES
+-------------
+- Docker Desktop installed and running
+  Download: https://www.docker.com/products/docker-desktop
+- Verify:
+    docker --version
+    docker compose version
+
+
+STEP 1 — BUILD AND START
+------------------------
+From the project root:
+
+    docker compose up --build
+
+First build takes a few minutes (downloads Node image, installs deps,
+builds the React frontend). Later builds reuse cache and are fast.
+
+Run detached:
+
+    docker compose up -d --build
+
+
+STEP 2 — OPEN THE APP
+---------------------
+The server serves the API and the built frontend on a single port:
+
+    http://localhost:3001
+
+
+STEP 3 — CONFIGURE CREDENTIALS (FIRST RUN)
+------------------------------------------
+Credentials are entered in the app, NOT in any env file.
+
+In the app:
+  Settings → Gemini Config → paste Gemini API key → Save
+  Settings → API Credentials → Add → fill in Matchcraft client ID,
+            username, password → Save
+
+Credentials persist in ./data/adcopy.db on your machine and survive
+container restarts.
+
+
+STEP 4 — STOP
+-------------
+Foreground: Ctrl+C, then:
+
+    docker compose down
+
+Or, to preserve the container for a faster restart later:
+
+    docker compose stop      # later resume with: docker compose start
+
+
+PERSISTENT DATA
+---------------
+The whole ./data/ directory is bind-mounted into the container. It
+contains:
+    data/adcopy.db        — main SQLite file
+    data/adcopy.db-wal    — write-ahead log
+    data/adcopy.db-shm    — shared memory
+
+Don't delete just one — they belong together. To wipe everything and
+start fresh:
+
+    rm -rf data/
+
+
+COMMON COMMANDS
+---------------
+Live logs:           docker compose logs -f
+Rebuild after edit:  docker compose up --build
+Shell in container:  docker compose exec app bash
+Clean restart:       docker compose down && docker compose up --build
+
+
+TROUBLESHOOTING
+---------------
+"Port 3001 already in use"
+    Find and stop the other process, or remap in docker-compose.yml:
+        "3002:3001"   →   visit http://localhost:3002
+
+Code changes not showing
+    The image bakes a production build. After editing source files,
+    rebuild:
+        docker compose up --build
+
+Volume mount errors on Windows
+    Keep the project outside OneDrive / Google Drive folders.
+
+Credentials disappeared after restart
+    Should not happen in v1.3.1+. Verify the host has:
+        data/adcopy.db
+        data/adcopy.db-wal
+        data/adcopy.db-shm
+    If you upgraded from v1.3.0 or earlier and adcopy.db sits at the
+    project root, move it:
+        mkdir -p data && mv adcopy.db data/
+
+
+NATIVE DEV (NO DOCKER)
+----------------------
+For fast iteration with Vite hot reload, run without Docker:
+
+    npm run install:all
+    npm start
+
+Native dev reads/writes the same ./data/adcopy.db, so you can switch
+between Docker and native without losing data.
+
+
+MORE
+----
+- Long-form guide: see DOCKER_SETUP.md
+- Branch/release process: see GIT_WORKFLOW.md
