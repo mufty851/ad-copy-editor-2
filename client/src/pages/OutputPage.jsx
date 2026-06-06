@@ -1,10 +1,64 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import AdSetCard from '../components/output/AdSetCard';
 import TagPicker from '../components/ui/TagPicker';
 import SitelinkSection from '../components/output/SitelinkSection';
 import ExportPanel from '../components/output/ExportPanel';
 import PolicyChecker from '../components/output/PolicyChecker';
+
+function InlineNotes({ taskId, initialNotes }) {
+  const [notes, setNotes] = useState(initialNotes || '');
+  const [editing, setEditing] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const textareaRef = useRef(null);
+
+  useEffect(() => {
+    if (editing && textareaRef.current) textareaRef.current.focus();
+  }, [editing]);
+
+  async function handleBlur() {
+    setEditing(false);
+    try {
+      await fetch(`/api/history/${taskId}/notes`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ notes }),
+      });
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2000);
+    } catch (e) {
+      console.error('Failed to save notes', e);
+    }
+  }
+
+  if (editing) {
+    return (
+      <textarea
+        ref={textareaRef}
+        value={notes}
+        onChange={e => setNotes(e.target.value)}
+        onBlur={handleBlur}
+        rows={3}
+        className="w-full text-sm text-gray-700 border border-gray-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-1 focus:ring-brand-300 bg-white"
+        placeholder="Add notes about this ad copy — client context, revision history, special instructions…"
+      />
+    );
+  }
+
+  return (
+    <div
+      onClick={() => setEditing(true)}
+      className="text-sm cursor-text group flex items-start gap-1"
+    >
+      {notes ? (
+        <span className="text-gray-600 group-hover:text-gray-800 whitespace-pre-wrap">{notes}</span>
+      ) : (
+        <span className="text-gray-400 italic group-hover:text-gray-500">Add notes…</span>
+      )}
+      {saved && <span className="text-xs text-green-500 ml-2 mt-0.5 flex-shrink-0">Saved</span>}
+    </div>
+  );
+}
 
 export default function OutputPage() {
   const { taskId } = useParams();
@@ -20,23 +74,17 @@ export default function OutputPage() {
   const [exclusions, setExclusions] = useState([]);
   const [generatingLabel, setGeneratingLabel] = useState(null);
   const [numVariantsToGenerate, setNumVariantsToGenerate] = useState(1);
-  const [notes, setNotes] = useState('');
-  const [notesSaved, setNotesSaved] = useState(false);
-  const [savingNotes, setSavingNotes] = useState(false);
 
   useEffect(() => {
     fetch(`/api/history/${taskId}`)
       .then(r => r.json())
       .then(data => {
-        if (data.error) { setError(data.error); } else { setTask(data); setNotes(data.notes || ''); }
+        if (data.error) { setError(data.error); } else { setTask(data); }
         setLoading(false);
       })
       .catch(e => { setError(e.message); setLoading(false); });
-  }, [taskId]);
-
-  useEffect(() => {
     fetchExclusions();
-  }, []);
+  }, [taskId]);
 
   async function fetchExclusions() {
     try {
@@ -85,7 +133,6 @@ export default function OutputPage() {
           reason: `Added on ${new Date().toLocaleDateString()}`
         })
       });
-
       const data = await response.json();
       if (!response.ok) {
         alert(`Error: ${data.error || 'Failed to add exclusion'}`);
@@ -94,26 +141,7 @@ export default function OutputPage() {
         await fetchExclusions();
       }
     } catch (e) {
-      console.error('Add exclusion error:', e);
       alert(`Error: ${e.message}`);
-    }
-  }
-
-  async function saveNotes() {
-    setSavingNotes(true);
-    setNotesSaved(false);
-    try {
-      await fetch(`/api/history/${taskId}/notes`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ notes }),
-      });
-      setNotesSaved(true);
-      setTimeout(() => setNotesSaved(false), 2000);
-    } catch (e) {
-      alert('Failed to save notes');
-    } finally {
-      setSavingNotes(false);
     }
   }
 
@@ -123,27 +151,18 @@ export default function OutputPage() {
       const response = await fetch('/api/generate/variations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          taskId,
-          numNewVariants
-        })
+        body: JSON.stringify({ taskId, numNewVariants })
       });
-
       const data = await response.json();
       if (!response.ok) {
         alert(`Error: ${data.error || 'Failed to generate variations'}`);
       } else {
-        // Update the task with new sets appended
         setTask(prev => ({
           ...prev,
-          output: {
-            ...prev.output,
-            sets: data.allSets
-          }
+          output: { ...prev.output, sets: data.allSets }
         }));
       }
     } catch (e) {
-      console.error('Generate variations error:', e);
       alert(`Error: ${e.message}`);
     } finally {
       setGeneratingLabel(null);
@@ -172,173 +191,116 @@ export default function OutputPage() {
   const callouts = output.callouts || [];
 
   function scrollToSet(label) {
-    const element = document.getElementById(`set-${label}`);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    document.getElementById(`set-${label}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      {/* Header */}
-      <div className="flex items-start justify-between mb-6">
-        <div>
-          <button onClick={() => navigate('/')} className="text-gray-400 hover:text-gray-600 text-sm mb-2 block" title="Back to history">← Back to History</button>
-          <h1 className="text-2xl font-bold text-gray-900">
-            {task.segment_name || 'Ad Copy Output'}
-          </h1>
-          <div className="flex items-center gap-3 mt-1">
-            <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
-              task.workflow_type === 'matchcraft' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'
-            }`}>
-              {task.workflow_type === 'matchcraft' ? '🔗 Matchcraft' : '✏️ Manual'}
-            </span>
-            {task.order_id && <span className="text-xs text-gray-400">Order: {task.order_id}</span>}
-            <span className="text-xs text-gray-400">
-              {new Date(task.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-            </span>
-          </div>
-        </div>
-      </div>
 
-      {/* Context summary */}
-      {(task.business_focus || task.campaign_focus || task.landing_page) && (
-        <div className="card p-4 mb-6 bg-blue-50 border-blue-200 overflow-hidden">
-          <p className="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-2">Brief Summary</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-blue-900">
-            {task.business_focus && (
-              <div className="overflow-hidden">
-                <span className="font-medium">Business:</span>
-                <p className="truncate">{task.business_focus}</p>
-              </div>
-            )}
-            {task.campaign_focus && (
-              <div className="overflow-hidden">
-                <span className="font-medium">Campaign:</span>
-                <p className="truncate">{task.campaign_focus}</p>
-              </div>
-            )}
-            {task.ctas && (
-              <div className="overflow-hidden">
-                <span className="font-medium">CTAs:</span>
-                <p className="truncate">{task.ctas}</p>
-              </div>
-            )}
-            {task.landing_page && (
-              <div className="overflow-hidden">
-                <span className="font-medium">URL:</span>
-                <p className="font-mono truncate text-blue-700">{task.landing_page}</p>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Generate More Variations Section */}
-      <div className="card p-4 mb-6 bg-green-50 border-green-200">
-        <p className="text-xs font-semibold text-green-700 uppercase tracking-wide mb-3">Generate More Variations</p>
-        <div className="flex items-center gap-4 flex-wrap">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-gray-700">Create</span>
-            <div className="flex gap-1">
-              {[1, 2, 3, 4, 5].map(n => (
-                <button
-                  key={n}
-                  onClick={() => setNumVariantsToGenerate(n)}
-                  className={`w-10 h-10 rounded text-sm font-medium transition-colors ${
-                    numVariantsToGenerate === n
-                      ? 'bg-green-600 text-white border border-green-600'
-                      : 'bg-white text-gray-700 border border-gray-300 hover:border-green-400'
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
+      {/* ── Header ─────────────────────────────────────────────── */}
+      <div className="mb-2">
+        <button onClick={() => navigate('/')} className="text-gray-400 hover:text-gray-600 text-sm mb-2 block">
+          ← Back to Library
+        </button>
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">
+              {task.segment_name || 'Ad Copy Output'}
+            </h1>
+            <div className="flex items-center gap-3 mt-1 flex-wrap">
+              <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
+                task.workflow_type === 'matchcraft' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'
+              }`}>
+                {task.workflow_type === 'matchcraft' ? '🔗 Matchcraft' : '✏️ Manual'}
+              </span>
+              {task.order_id && <span className="text-xs text-gray-400">Order: {task.order_id}</span>}
+              <span className="text-xs text-gray-400">
+                {new Date(task.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              </span>
             </div>
-            <span className="text-sm text-gray-700">more set{numVariantsToGenerate > 1 ? 's' : ''}</span>
           </div>
-          <button
-            onClick={() => handleGenerateMoreVariations(numVariantsToGenerate)}
-            disabled={generatingLabel === 'generating'}
-            className="px-4 py-2 text-sm font-medium text-white bg-green-600 border border-green-600 rounded hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-          >
-            {generatingLabel === 'generating' ? (
-              <>
-                <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" strokeWidth="4"/>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
-                </svg>
-                Generating…
-              </>
-            ) : (
-              <>✨ Generate</>
-            )}
-          </button>
         </div>
       </div>
 
-      {/* Tags */}
-      <div className="card p-4 mb-4">
-        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Tags</p>
+      {/* ── Tags (inline, no card) ─────────────────────────────── */}
+      <div className="mb-4">
         <TagPicker taskId={taskId} />
       </div>
 
-      {/* Notes */}
-      <div className="card p-4 mb-6 bg-yellow-50 border-yellow-200">
-        <p className="text-xs font-semibold text-yellow-700 uppercase tracking-wide mb-2">Notes</p>
-        <textarea
-          className="w-full text-sm text-gray-800 bg-white border border-yellow-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-yellow-300"
-          rows={3}
-          placeholder="Add notes about this ad copy — client context, revision history, special instructions…"
-          value={notes}
-          onChange={e => setNotes(e.target.value)}
-        />
-        <div className="flex items-center gap-3 mt-2">
+      {/* ── Notes (inline click-to-edit) ───────────────────────── */}
+      <div className="mb-5 pb-5 border-b border-gray-100">
+        <InlineNotes taskId={taskId} initialNotes={task.notes || ''} />
+      </div>
+
+      {/* ── Brief Summary (collapsed) ──────────────────────────── */}
+      {(task.business_focus || task.campaign_focus || task.landing_page || task.ctas) && (
+        <details className="mb-4 card p-3">
+          <summary className="text-xs font-semibold text-gray-500 uppercase tracking-wide cursor-pointer select-none hover:text-gray-700">
+            Brief Summary
+          </summary>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-700 mt-3">
+            {task.business_focus && (
+              <div><span className="font-medium text-gray-500">Business:</span> {task.business_focus}</div>
+            )}
+            {task.campaign_focus && (
+              <div><span className="font-medium text-gray-500">Campaign:</span> {task.campaign_focus}</div>
+            )}
+            {task.ctas && (
+              <div><span className="font-medium text-gray-500">CTAs:</span> {task.ctas}</div>
+            )}
+            {task.landing_page && (
+              <div><span className="font-medium text-gray-500">URL:</span>{' '}
+                <span className="font-mono text-gray-600">{task.landing_page}</span>
+              </div>
+            )}
+          </div>
+        </details>
+      )}
+
+      {/* ── Generate More (compact row) ────────────────────────── */}
+      <div className="flex items-center gap-2 mb-6 flex-wrap">
+        <span className="text-xs text-gray-500">Generate</span>
+        {[1, 2, 3, 4, 5].map(n => (
           <button
-            onClick={saveNotes}
-            disabled={savingNotes}
-            className="text-sm px-3 py-1.5 rounded bg-yellow-500 text-white hover:bg-yellow-600 transition-colors disabled:opacity-50"
+            key={n}
+            onClick={() => setNumVariantsToGenerate(n)}
+            className={`w-7 h-7 rounded text-xs font-medium transition-colors border ${
+              numVariantsToGenerate === n
+                ? 'bg-brand-600 text-white border-brand-600'
+                : 'bg-white text-gray-600 border-gray-300 hover:border-brand-400'
+            }`}
           >
-            {savingNotes ? 'Saving…' : 'Save Notes'}
+            {n}
           </button>
-          {notesSaved && <span className="text-xs text-green-600 font-medium">Saved</span>}
-        </div>
+        ))}
+        <span className="text-xs text-gray-500">more set{numVariantsToGenerate > 1 ? 's' : ''}</span>
+        <button
+          onClick={() => handleGenerateMoreVariations(numVariantsToGenerate)}
+          disabled={generatingLabel === 'generating'}
+          className="ml-1 px-3 py-1 text-xs font-medium text-white bg-brand-600 rounded hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+        >
+          {generatingLabel === 'generating' ? (
+            <>
+              <svg className="animate-spin h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle className="opacity-25" cx="12" cy="12" r="10" strokeWidth="4"/>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+              </svg>
+              Generating…
+            </>
+          ) : '✨ Generate'}
+        </button>
       </div>
 
-      {/* Export panel */}
-      <div className="card p-4 mb-6">
-        <ExportPanel
-          sets={sets}
-          sitelinks={editedSitelinks || sitelinks}
-          callouts={editedCallouts || callouts}
-          segmentName={task.segment_name}
-          editedSets={editedSets}
-          getDisplayValue={getDisplayValue}
-        />
-      </div>
-
-      {/* Policy Checker */}
-      <div className="mb-6">
-        <PolicyChecker
-          sets={sets}
-          sitelinks={editedSitelinks || sitelinks}
-          callouts={editedCallouts || callouts}
-          onClose={() => {}}
-          onViolationsFound={setViolations}
-        />
-      </div>
-
-      {/* Set Navigation (if multiple sets) */}
+      {/* ── Set Navigation ─────────────────────────────────────── */}
       {sets.length > 1 && (
-        <div className="sticky top-4 z-10 card p-4 mb-6 bg-gray-50 border-gray-200 shadow-md">
-          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Quick Jump</p>
-          <div className="flex flex-wrap gap-2">
+        <div className="sticky top-4 z-10 card p-3 mb-6 bg-gray-50 border-gray-200 shadow-sm">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-xs text-gray-400 mr-1">Jump:</span>
             {sets.map(set => (
               <button
                 key={set.label}
                 onClick={() => scrollToSet(set.label)}
-                className="px-3 py-1.5 rounded text-sm font-medium bg-white border border-gray-300 text-gray-700 hover:bg-brand-50 hover:border-brand-300 transition-colors"
+                className="px-2.5 py-1 rounded text-xs font-medium bg-white border border-gray-300 text-gray-700 hover:bg-brand-50 hover:border-brand-300 transition-colors"
               >
                 Set {set.label}
               </button>
@@ -347,7 +309,7 @@ export default function OutputPage() {
         </div>
       )}
 
-      {/* Ad sets */}
+      {/* ── Ad Sets (primary content) ──────────────────────────── */}
       <div className="space-y-4 mb-6">
         {sets.map(set => (
           <div key={set.label} id={`set-${set.label}`}>
@@ -368,21 +330,46 @@ export default function OutputPage() {
         ))}
       </div>
 
-      {/* Sitelinks + callouts */}
+      {/* ── Sitelinks + Callouts ───────────────────────────────── */}
       {(sitelinks.length > 0 || callouts.length > 0) && (
-        <SitelinkSection
-          sitelinks={editedSitelinks || sitelinks}
-          callouts={editedCallouts || callouts}
-          onSitelinksChange={setEditedSitelinks}
-          onCalloutsChange={setEditedCallouts}
-          violations={violations}
-          ignoredViolations={ignoredViolations}
-          onIgnoreViolation={handleIgnoreViolation}
-        />
+        <div className="mb-6">
+          <SitelinkSection
+            sitelinks={editedSitelinks || sitelinks}
+            callouts={editedCallouts || callouts}
+            onSitelinksChange={setEditedSitelinks}
+            onCalloutsChange={setEditedCallouts}
+            violations={violations}
+            ignoredViolations={ignoredViolations}
+            onIgnoreViolation={handleIgnoreViolation}
+          />
+        </div>
       )}
 
-      {/* Raw output toggle */}
-      <details className="mt-6 card p-4">
+      {/* ── Export ─────────────────────────────────────────────── */}
+      <div className="card p-4 mb-6">
+        <ExportPanel
+          sets={sets}
+          sitelinks={editedSitelinks || sitelinks}
+          callouts={editedCallouts || callouts}
+          segmentName={task.segment_name}
+          editedSets={editedSets}
+          getDisplayValue={getDisplayValue}
+        />
+      </div>
+
+      {/* ── Policy Checker ─────────────────────────────────────── */}
+      <div className="mb-6">
+        <PolicyChecker
+          sets={sets}
+          sitelinks={editedSitelinks || sitelinks}
+          callouts={editedCallouts || callouts}
+          onClose={() => {}}
+          onViolationsFound={setViolations}
+        />
+      </div>
+
+      {/* ── Raw Output ─────────────────────────────────────────── */}
+      <details className="card p-4">
         <summary className="text-sm text-gray-500 cursor-pointer select-none hover:text-gray-700">
           View raw Gemini output
         </summary>
@@ -390,6 +377,7 @@ export default function OutputPage() {
           {output.adCopyRaw}
         </pre>
       </details>
+
     </div>
   );
 }
