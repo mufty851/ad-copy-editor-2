@@ -5,9 +5,22 @@ import PolicyExclusions from '../components/settings/PolicyExclusions';
 function DataTransferTab() {
   const [importing, setImporting] = useState(false);
   const [importStatus, setImportStatus] = useState(null);
+  const [clearStatus, setClearStatus] = useState(null);
 
   function handleExport() {
     window.location.href = '/api/data/export';
+  }
+
+  async function handleClearAll() {
+    if (!confirm('Delete ALL entries from your Copy Library? This cannot be undone.')) return;
+    if (!confirm('Are you sure? Every saved ad copy will be permanently deleted.')) return;
+    try {
+      const res = await fetch('/api/history/clear-all', { method: 'DELETE' });
+      if (!res.ok) throw new Error('Failed to clear library');
+      setClearStatus({ type: 'success', msg: 'Copy Library cleared. All entries have been deleted.' });
+    } catch (e) {
+      setClearStatus({ type: 'error', msg: e.message });
+    }
   }
 
   async function handleImport(e) {
@@ -39,13 +52,19 @@ function DataTransferTab() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-gray-900 mb-1">Import / Export</h2>
-        <p className="text-sm text-gray-500">Move your Copy Library between devices or create a backup.</p>
+        <h2 className="text-lg font-semibold text-gray-900 mb-1">Library Management</h2>
+        <p className="text-sm text-gray-500">Manage, back up, and transfer your Copy Library.</p>
       </div>
 
       {importStatus && (
         <div className={`p-3 rounded-lg text-sm border ${importStatus.type === 'success' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}>
           {importStatus.msg}
+        </div>
+      )}
+
+      {clearStatus && (
+        <div className={`p-3 rounded-lg text-sm border ${clearStatus.type === 'success' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}>
+          {clearStatus.msg}
         </div>
       )}
 
@@ -76,6 +95,17 @@ function DataTransferTab() {
             disabled={importing}
           />
         </label>
+      </div>
+
+      <div className="card p-5 space-y-3 border-red-100">
+        <h3 className="font-semibold text-gray-900">Clear Library</h3>
+        <p className="text-sm text-gray-500">
+          Permanently delete all entries from your Copy Library. This cannot be undone.
+          Export a backup first if you want to keep your data.
+        </p>
+        <button onClick={handleClearAll} className="btn-danger">
+          Delete All Entries
+        </button>
       </div>
     </div>
   );
@@ -306,7 +336,7 @@ export default function SettingsPage() {
             { id: 'gemini', label: 'Gemini Config' },
             { id: 'exclusions', label: 'Policy Exclusions' },
             { id: 'credentials', label: 'API Credentials' },
-            { id: 'data', label: 'Import / Export' },
+            { id: 'data', label: 'Library Management' },
           ].map(tab => (
             <button
               key={tab.id}

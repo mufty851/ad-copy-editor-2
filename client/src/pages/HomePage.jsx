@@ -217,15 +217,6 @@ export default function HomePage() {
     setTasks(t => t.filter(x => x.id !== id));
   }
 
-  async function handleClearAll() {
-    if (!confirm('Delete ALL entries? This cannot be undone.')) return;
-    if (!confirm('Really delete everything from your Copy Library?')) return;
-    try {
-      await fetch('/api/history/clear-all', { method: 'DELETE' });
-      setTasks([]);
-    } catch { alert('Failed to clear library'); }
-  }
-
   const isFiltered = dateFilter !== 'all' || typeFilter !== 'all' || tagFilter !== '';
 
   if (loading) return (
@@ -244,11 +235,6 @@ export default function HomePage() {
           <p className="text-sm text-gray-500 mt-0.5">All your saved ad copy</p>
         </div>
         <div className="flex items-center gap-2">
-          {tasks.length > 0 && (
-            <button onClick={handleClearAll} className="text-sm px-3 py-1.5 rounded border border-red-200 text-red-600 hover:bg-red-50 transition-colors">
-              Clear All
-            </button>
-          )}
           <Link to="/new" className="btn-primary">+ New</Link>
         </div>
       </div>
