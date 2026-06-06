@@ -143,7 +143,10 @@ export default function HomePage() {
   const [filteredTasks, setFilteredTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dateFilter, setDateFilter] = useState('all');
+  const [customFrom, setCustomFrom] = useState('');
+  const [customTo, setCustomTo] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
+  const [campaignFilter, setCampaignFilter] = useState('all');
   const [tagFilter, setTagFilter] = useState('');
   const [allTags, setAllTags] = useState([]);
   const [sortKey, setSortKey] = useState('date');
@@ -170,7 +173,16 @@ export default function HomePage() {
     if (dateFilter === 'today') filtered = filtered.filter(t => new Date(t.created_at) >= today);
     else if (dateFilter === 'week') filtered = filtered.filter(t => new Date(t.created_at) >= weekAgo);
     else if (dateFilter === 'month') filtered = filtered.filter(t => new Date(t.created_at) >= monthAgo);
+    else if (dateFilter === 'custom') {
+      if (customFrom) filtered = filtered.filter(t => new Date(t.created_at) >= new Date(customFrom));
+      if (customTo) {
+        const end = new Date(customTo);
+        end.setHours(23, 59, 59, 999);
+        filtered = filtered.filter(t => new Date(t.created_at) <= end);
+      }
+    }
     if (typeFilter !== 'all') filtered = filtered.filter(t => t.workflow_type === typeFilter);
+    if (campaignFilter !== 'all') filtered = filtered.filter(t => t.campaign_type === campaignFilter);
     if (tagFilter) {
       const id = parseInt(tagFilter);
       filtered = filtered.filter(t => t.tags && t.tags.some(tag => tag.id === id));
@@ -194,7 +206,7 @@ export default function HomePage() {
     });
 
     setFilteredTasks(filtered);
-  }, [tasks, dateFilter, typeFilter, tagFilter, sortKey, sortAsc]);
+  }, [tasks, dateFilter, customFrom, customTo, typeFilter, campaignFilter, tagFilter, sortKey, sortAsc]);
 
   function toggleSort(key) {
     if (sortKey === key) setSortAsc(a => !a);
@@ -217,7 +229,7 @@ export default function HomePage() {
     setTasks(t => t.filter(x => x.id !== id));
   }
 
-  const isFiltered = dateFilter !== 'all' || typeFilter !== 'all' || tagFilter !== '';
+  const isFiltered = dateFilter !== 'all' || typeFilter !== 'all' || campaignFilter !== 'all' || tagFilter !== '';
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
@@ -242,17 +254,47 @@ export default function HomePage() {
       {/* Filter bar */}
       {tasks.length > 0 && (
         <div className="flex items-center gap-2 mb-5 flex-wrap">
-          <select value={dateFilter} onChange={e => setDateFilter(e.target.value)} className={selectCls}>
+          <select value={dateFilter} onChange={e => { setDateFilter(e.target.value); setCustomFrom(''); setCustomTo(''); }} className={selectCls}>
             <option value="all">All Dates</option>
             <option value="today">Today</option>
             <option value="week">This Week</option>
             <option value="month">This Month</option>
+            <option value="custom">Custom Range…</option>
           </select>
+
+          {dateFilter === 'custom' && (
+            <>
+              <input
+                type="date"
+                value={customFrom}
+                onChange={e => setCustomFrom(e.target.value)}
+                className={selectCls}
+                title="From"
+              />
+              <span className="text-xs text-gray-400">–</span>
+              <input
+                type="date"
+                value={customTo}
+                onChange={e => setCustomTo(e.target.value)}
+                className={selectCls}
+                title="To"
+              />
+            </>
+          )}
+
           <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)} className={selectCls}>
             <option value="all">All Types</option>
             <option value="matchcraft">Matchcraft</option>
             <option value="manual">Manual</option>
           </select>
+
+          <select value={campaignFilter} onChange={e => setCampaignFilter(e.target.value)} className={selectCls}>
+            <option value="all">All Campaigns</option>
+            <option value="GOOGLE_CONNECT_SEARCH">Search</option>
+            <option value="GOOGLE_CONNECT_PERFORMANCE_MAX">Performance Max</option>
+            <option value="GOOGLE_CONNECT_DISPLAY">Display</option>
+          </select>
+
           {allTags.length > 0 && (
             <select value={tagFilter} onChange={e => setTagFilter(e.target.value)} className={selectCls}>
               <option value="">All Tags</option>
@@ -263,7 +305,7 @@ export default function HomePage() {
           )}
           {isFiltered && (
             <button
-              onClick={() => { setDateFilter('all'); setTypeFilter('all'); setTagFilter(''); }}
+              onClick={() => { setDateFilter('all'); setCustomFrom(''); setCustomTo(''); setTypeFilter('all'); setCampaignFilter('all'); setTagFilter(''); }}
               className="text-xs text-gray-400 hover:text-gray-600 transition-colors"
             >
               × Clear
