@@ -1,17 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 
-const PRESET_COLORS = [
-  '#6366f1', '#0ea5e9', '#10b981', '#f59e0b',
-  '#ef4444', '#ec4899', '#8b5cf6', '#64748b',
-];
-
 export default function TagPicker({ taskId, onChange }) {
   const [allTags, setAllTags] = useState([]);
   const [selectedIds, setSelectedIds] = useState([]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [creating, setCreating] = useState(false);
   const [newName, setNewName] = useState('');
-  const [newColor, setNewColor] = useState(PRESET_COLORS[0]);
   const [saving, setSaving] = useState(false);
   const dropdownRef = useRef(null);
   const newNameRef = useRef(null);
@@ -78,7 +72,7 @@ export default function TagPicker({ taskId, onChange }) {
       const res = await fetch('/api/tags', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: newName.trim(), color: newColor }),
+        body: JSON.stringify({ name: newName.trim(), color: '#6366f1' }),
       });
       const tag = await res.json();
       if (!res.ok) { alert(tag.error); return; }
@@ -98,18 +92,17 @@ export default function TagPicker({ taskId, onChange }) {
 
   return (
     <div className="flex items-center gap-1.5 flex-wrap">
-      {/* Applied tags as pills with × */}
+      {/* Applied tags as neutral pills with × */}
       {selectedTags.map(tag => (
         <span
           key={tag.id}
-          className="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-0.5 rounded-full text-xs font-medium text-white"
-          style={{ backgroundColor: tag.color }}
+          className="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200"
         >
           {tag.name}
           <button
             type="button"
             onClick={() => removeTag(tag.id)}
-            className="hover:opacity-70 transition-opacity leading-none font-bold"
+            className="opacity-50 hover:opacity-100 transition-opacity leading-none font-bold"
             title={`Remove ${tag.name}`}
           >
             ×
@@ -122,7 +115,7 @@ export default function TagPicker({ taskId, onChange }) {
         <button
           type="button"
           onClick={() => { setDropdownOpen(o => !o); setCreating(false); setNewName(''); }}
-          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium text-gray-500 border border-dashed border-gray-300 hover:border-brand-400 hover:text-brand-600 transition-colors"
+          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium text-gray-400 border border-dashed border-gray-300 hover:border-brand-400 hover:text-brand-600 transition-colors"
         >
           + Add tag
         </button>
@@ -137,7 +130,6 @@ export default function TagPicker({ taskId, onChange }) {
                   onClick={() => addTag(tag.id)}
                   className="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center gap-2 transition-colors"
                 >
-                  <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: tag.color }} />
                   <span className="text-gray-700">{tag.name}</span>
                 </button>
               ))
@@ -147,7 +139,6 @@ export default function TagPicker({ taskId, onChange }) {
               )
             )}
 
-            {/* Divider + create */}
             <div className="border-t border-gray-100 mt-1 pt-1">
               {!creating ? (
                 <button
@@ -165,19 +156,11 @@ export default function TagPicker({ taskId, onChange }) {
                     placeholder="Tag name"
                     value={newName}
                     onChange={e => setNewName(e.target.value)}
-                    onKeyDown={e => { if (e.key === 'Enter') createTag(); if (e.key === 'Escape') { setCreating(false); setNewName(''); } }}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter') createTag();
+                      if (e.key === 'Escape') { setCreating(false); setNewName(''); }
+                    }}
                   />
-                  <div className="flex gap-1 flex-wrap">
-                    {PRESET_COLORS.map(c => (
-                      <button
-                        key={c}
-                        type="button"
-                        onClick={() => setNewColor(c)}
-                        className={`w-5 h-5 rounded-full border-2 transition-all ${newColor === c ? 'border-gray-700 scale-110' : 'border-transparent'}`}
-                        style={{ backgroundColor: c }}
-                      />
-                    ))}
-                  </div>
                   <div className="flex gap-1">
                     <button
                       type="button"

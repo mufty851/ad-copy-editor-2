@@ -24,10 +24,7 @@ const selectCls =
 
 function TagBadge({ tag }) {
   return (
-    <span
-      className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-white whitespace-nowrap"
-      style={{ backgroundColor: tag.color }}
-    >
+    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap bg-gray-100 text-gray-500 border border-gray-200">
       {tag.name}
     </span>
   );
@@ -374,7 +371,6 @@ export default function HomePage() {
                       onSaved={name => updateTask(task.id, { segment_name: name })}
                     />
                     <p className="text-xs text-gray-400 mt-0.5">
-                      {task.workflow_type === 'matchcraft' ? '🔗' : '✏️'}{' '}
                       {task.workflow_type === 'matchcraft' ? 'Matchcraft' : 'Manual'}
                     </p>
                   </td>
