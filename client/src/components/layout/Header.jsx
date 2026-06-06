@@ -17,7 +17,7 @@ export default function Header() {
               loc.pathname === '/' ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
-            History
+            Copy Library
           </Link>
           <Link
             to="/new"

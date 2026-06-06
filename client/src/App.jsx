@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/layout/Header';
 import HomePage from './pages/HomePage';
 import NewTaskPage from './pages/NewTaskPage';
@@ -20,6 +20,7 @@ export default function App() {
             <Route path="/new/manual" element={<ManualFlowPage />} />
             <Route path="/output/:taskId" element={<OutputPage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/history" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
       </div>

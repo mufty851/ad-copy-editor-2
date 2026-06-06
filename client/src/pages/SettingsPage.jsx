@@ -2,6 +2,85 @@ import { useState, useEffect } from 'react';
 import GeminiConfig from '../components/settings/GeminiConfig';
 import PolicyExclusions from '../components/settings/PolicyExclusions';
 
+function DataTransferTab() {
+  const [importing, setImporting] = useState(false);
+  const [importStatus, setImportStatus] = useState(null);
+
+  function handleExport() {
+    window.location.href = '/api/data/export';
+  }
+
+  async function handleImport(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    e.target.value = '';
+    setImporting(true);
+    setImportStatus(null);
+    try {
+      const text = await file.text();
+      let data;
+      try { data = JSON.parse(text); } catch { throw new Error('Invalid file — must be a JSON export from this app.'); }
+      if (!data.version || !Array.isArray(data.tasks)) throw new Error('Unrecognised format. Please use an export file from this app.');
+      const res = await fetch('/api/data/import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || 'Import failed');
+      setImportStatus({ type: 'success', msg: `Imported successfully. ${data.tasks.length} entries merged.` });
+    } catch (err) {
+      setImportStatus({ type: 'error', msg: err.message });
+    } finally {
+      setImporting(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-lg font-semibold text-gray-900 mb-1">Import / Export</h2>
+        <p className="text-sm text-gray-500">Move your Copy Library between devices or create a backup.</p>
+      </div>
+
+      {importStatus && (
+        <div className={`p-3 rounded-lg text-sm border ${importStatus.type === 'success' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}>
+          {importStatus.msg}
+        </div>
+      )}
+
+      <div className="card p-5 space-y-3">
+        <h3 className="font-semibold text-gray-900">Export</h3>
+        <p className="text-sm text-gray-500">
+          Downloads all your ad copy, tags, and policy exclusions as a single JSON file.
+          Use it to back up your library or move it to another machine.
+        </p>
+        <button onClick={handleExport} className="btn-primary">
+          Download Export File
+        </button>
+      </div>
+
+      <div className="card p-5 space-y-3">
+        <h3 className="font-semibold text-gray-900">Import</h3>
+        <p className="text-sm text-gray-500">
+          Upload an export file to merge its contents into this device's library.
+          Existing entries are kept — duplicates are skipped automatically.
+        </p>
+        <label className={`btn-secondary cursor-pointer inline-flex items-center gap-2 ${importing ? 'opacity-50 pointer-events-none' : ''}`}>
+          {importing ? 'Importing…' : 'Choose Export File'}
+          <input
+            type="file"
+            accept=".json,application/json"
+            className="hidden"
+            onChange={handleImport}
+            disabled={importing}
+          />
+        </label>
+      </div>
+    </div>
+  );
+}
+
 function CredentialForm({ credential, onSubmit, onCancel, submitting }) {
   const [form, setForm] = useState(credential || {
     name: '',
@@ -226,7 +305,8 @@ export default function SettingsPage() {
           {[
             { id: 'gemini', label: 'Gemini Config' },
             { id: 'exclusions', label: 'Policy Exclusions' },
-            { id: 'credentials', label: 'API Credentials' }
+            { id: 'credentials', label: 'API Credentials' },
+            { id: 'data', label: 'Import / Export' },
           ].map(tab => (
             <button
               key={tab.id}
@@ -254,6 +334,10 @@ export default function SettingsPage() {
         <div className="mb-8">
           <PolicyExclusions />
         </div>
+      )}
+
+      {activeTab === 'data' && (
+        <DataTransferTab />
       )}
 
       {activeTab === 'credentials' && (

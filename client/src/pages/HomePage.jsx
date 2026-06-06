@@ -2,6 +2,17 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { formatLocalTime } from '../utils/formatTime';
 
+function TagBadge({ tag }) {
+  return (
+    <span
+      className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-white"
+      style={{ backgroundColor: tag.color }}
+    >
+      {tag.name}
+    </span>
+  );
+}
+
 function WorkflowBadge({ type }) {
   return (
     <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
@@ -16,8 +27,10 @@ export default function HomePage() {
   const [tasks, setTasks] = useState([]);
   const [filteredTasks, setFilteredTasks] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [dateFilter, setDateFilter] = useState('all'); // all, today, week, month
-  const [typeFilter, setTypeFilter] = useState('all'); // all, matchcraft, manual
+  const [dateFilter, setDateFilter] = useState('all');
+  const [typeFilter, setTypeFilter] = useState('all');
+  const [tagFilter, setTagFilter] = useState(null); // tag id or null
+  const [allTags, setAllTags] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -25,6 +38,9 @@ export default function HomePage() {
       .then(r => r.json())
       .then(data => { setTasks(data); setLoading(false); applyFilters(data); })
       .catch(() => setLoading(false));
+    fetch('/api/tags')
+      .then(r => r.json())
+      .then(data => setAllTags(Array.isArray(data) ? data : []));
   }, []);
 
   function applyFilters(tasksToFilter = tasks) {
@@ -57,12 +73,17 @@ export default function HomePage() {
       filtered = filtered.filter(t => t.workflow_type === typeFilter);
     }
 
+    // Apply tag filter
+    if (tagFilter !== null) {
+      filtered = filtered.filter(t => t.tags && t.tags.some(tag => tag.id === tagFilter));
+    }
+
     setFilteredTasks(filtered);
   }
 
   useEffect(() => {
     applyFilters(tasks);
-  }, [dateFilter, typeFilter, tasks]);
+  }, [dateFilter, typeFilter, tagFilter, tasks]);
 
   async function handleDelete(e, id) {
     e.stopPropagation();
@@ -72,15 +93,15 @@ export default function HomePage() {
   }
 
   async function handleClearAll() {
-    if (!confirm('Are you sure you want to delete ALL tasks? This action cannot be undone.')) return;
-    if (!confirm('Really delete all tasks? This will permanently remove your entire history.')) return;
+    if (!confirm('Are you sure you want to delete ALL entries? This action cannot be undone.')) return;
+    if (!confirm('Really delete everything? This will permanently remove your entire Copy Library.')) return;
 
     try {
       await fetch('/api/history/clear-all', { method: 'DELETE' });
       setTasks([]);
       setFilteredTasks([]);
     } catch (e) {
-      alert('Failed to clear history');
+      alert('Failed to clear library');
     }
   }
 
@@ -94,8 +115,8 @@ export default function HomePage() {
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Task History</h1>
-          <p className="text-sm text-gray-500 mt-0.5">All your generated ad copy sessions</p>
+          <h1 className="text-2xl font-bold text-gray-900">Copy Library</h1>
+          <p className="text-sm text-gray-500 mt-0.5">All your saved ad copy</p>
         </div>
         <div className="flex items-center gap-2">
           {tasks.length > 0 && (
@@ -160,6 +181,35 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
+          {allTags.length > 0 && (
+            <div className="mt-4 pt-4 border-t border-gray-200">
+              <p className="text-xs text-gray-600 mb-2 font-medium">By Tag</p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => setTagFilter(null)}
+                  className={`text-xs px-2.5 py-1.5 rounded transition-colors ${
+                    tagFilter === null
+                      ? 'bg-brand-600 text-white border border-brand-600'
+                      : 'bg-white text-gray-700 border border-gray-300 hover:border-brand-400'
+                  }`}
+                >
+                  All Tags
+                </button>
+                {allTags.map(tag => (
+                  <button
+                    key={tag.id}
+                    onClick={() => setTagFilter(tagFilter === tag.id ? null : tag.id)}
+                    className={`text-xs px-2.5 py-1.5 rounded-full transition-all border font-medium ${
+                      tagFilter === tag.id ? 'text-white border-transparent' : 'bg-white text-gray-600 border-gray-300 hover:border-gray-400'
+                    }`}
+                    style={tagFilter === tag.id ? { backgroundColor: tag.color, borderColor: tag.color } : {}}
+                  >
+                    {tag.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           </div>
         </div>
       )}
@@ -167,9 +217,9 @@ export default function HomePage() {
       {tasks.length === 0 ? (
         <div className="card p-12 text-center">
           <div className="text-5xl mb-4">✍️</div>
-          <h2 className="text-lg font-semibold text-gray-700 mb-2">No tasks yet</h2>
-          <p className="text-sm text-gray-500 mb-6">Start by creating a new task to generate Google Search Ad copy.</p>
-          <Link to="/new" className="btn-primary">Create Your First Task</Link>
+          <h2 className="text-lg font-semibold text-gray-700 mb-2">Your Copy Library is empty</h2>
+          <p className="text-sm text-gray-500 mb-6">Generate your first ad copy to start building your library.</p>
+          <Link to="/new" className="btn-primary">Create Your First Entry</Link>
         </div>
       ) : (
         <div>
@@ -194,9 +244,19 @@ export default function HomePage() {
                   <p className="text-xs text-gray-400 mt-0.5">
                     {formatLocalTime(task.created_at)}
                   </p>
+                  {task.notes && (
+                    <p className="text-xs text-yellow-700 mt-0.5 truncate max-w-xs" title={task.notes}>
+                      📝 {task.notes}
+                    </p>
+                  )}
                 </div>
               </div>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
+                {task.tags && task.tags.length > 0 && (
+                  <div className="flex gap-1 flex-wrap">
+                    {task.tags.map(tag => <TagBadge key={tag.id} tag={tag} />)}
+                  </div>
+                )}
                 <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
                   {task.num_variants} variant{task.num_variants !== 1 ? 's' : ''}
                 </span>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import AdSetCard from '../components/output/AdSetCard';
+import TagPicker from '../components/ui/TagPicker';
 import SitelinkSection from '../components/output/SitelinkSection';
 import ExportPanel from '../components/output/ExportPanel';
 import PolicyChecker from '../components/output/PolicyChecker';
@@ -19,12 +20,15 @@ export default function OutputPage() {
   const [exclusions, setExclusions] = useState([]);
   const [generatingLabel, setGeneratingLabel] = useState(null);
   const [numVariantsToGenerate, setNumVariantsToGenerate] = useState(1);
+  const [notes, setNotes] = useState('');
+  const [notesSaved, setNotesSaved] = useState(false);
+  const [savingNotes, setSavingNotes] = useState(false);
 
   useEffect(() => {
     fetch(`/api/history/${taskId}`)
       .then(r => r.json())
       .then(data => {
-        if (data.error) { setError(data.error); } else { setTask(data); }
+        if (data.error) { setError(data.error); } else { setTask(data); setNotes(data.notes || ''); }
         setLoading(false);
       })
       .catch(e => { setError(e.message); setLoading(false); });
@@ -92,6 +96,24 @@ export default function OutputPage() {
     } catch (e) {
       console.error('Add exclusion error:', e);
       alert(`Error: ${e.message}`);
+    }
+  }
+
+  async function saveNotes() {
+    setSavingNotes(true);
+    setNotesSaved(false);
+    try {
+      await fetch(`/api/history/${taskId}/notes`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ notes }),
+      });
+      setNotesSaved(true);
+      setTimeout(() => setNotesSaved(false), 2000);
+    } catch (e) {
+      alert('Failed to save notes');
+    } finally {
+      setSavingNotes(false);
     }
   }
 
@@ -253,6 +275,34 @@ export default function OutputPage() {
               <>✨ Generate</>
             )}
           </button>
+        </div>
+      </div>
+
+      {/* Tags */}
+      <div className="card p-4 mb-4">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Tags</p>
+        <TagPicker taskId={taskId} />
+      </div>
+
+      {/* Notes */}
+      <div className="card p-4 mb-6 bg-yellow-50 border-yellow-200">
+        <p className="text-xs font-semibold text-yellow-700 uppercase tracking-wide mb-2">Notes</p>
+        <textarea
+          className="w-full text-sm text-gray-800 bg-white border border-yellow-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-yellow-300"
+          rows={3}
+          placeholder="Add notes about this ad copy — client context, revision history, special instructions…"
+          value={notes}
+          onChange={e => setNotes(e.target.value)}
+        />
+        <div className="flex items-center gap-3 mt-2">
+          <button
+            onClick={saveNotes}
+            disabled={savingNotes}
+            className="text-sm px-3 py-1.5 rounded bg-yellow-500 text-white hover:bg-yellow-600 transition-colors disabled:opacity-50"
+          >
+            {savingNotes ? 'Saving…' : 'Save Notes'}
+          </button>
+          {notesSaved && <span className="text-xs text-green-600 font-medium">Saved</span>}
         </div>
       </div>
 
