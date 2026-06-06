@@ -1,10 +1,56 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import AdSetCard from '../components/output/AdSetCard';
 import TagPicker from '../components/ui/TagPicker';
 import SitelinkSection from '../components/output/SitelinkSection';
 import ExportPanel from '../components/output/ExportPanel';
 import PolicyChecker from '../components/output/PolicyChecker';
+
+function InlineTitle({ taskId, initialName, onSaved }) {
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(initialName || '');
+  const inputRef = useRef(null);
+
+  useEffect(() => { if (editing && inputRef.current) inputRef.current.select(); }, [editing]);
+
+  async function save() {
+    setEditing(false);
+    const trimmed = value.trim();
+    if (trimmed === (initialName || '')) return;
+    await fetch(`/api/history/${taskId}/name`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: trimmed || null }),
+    });
+    if (onSaved) onSaved(trimmed || null);
+  }
+
+  if (editing) {
+    return (
+      <input
+        ref={inputRef}
+        className="text-2xl font-bold text-gray-900 border-b-2 border-brand-400 focus:outline-none bg-transparent w-full max-w-lg"
+        value={value}
+        onChange={e => setValue(e.target.value)}
+        onBlur={save}
+        onKeyDown={e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') { setValue(initialName || ''); setEditing(false); } }}
+      />
+    );
+  }
+
+  return (
+    <h1
+      className="text-2xl font-bold text-gray-900 cursor-text hover:text-brand-700 transition-colors group flex items-center gap-2"
+      onClick={() => setEditing(true)}
+      title="Click to rename"
+    >
+      {value || <span className="text-gray-400 italic font-normal">Untitled</span>}
+      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-300 group-hover:text-brand-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+      </svg>
+    </h1>
+  );
+}
 
 function InlineNotes({ taskId, initialNotes }) {
   const [notes, setNotes] = useState(initialNotes || '');
@@ -64,6 +110,7 @@ export default function OutputPage() {
   const { taskId } = useParams();
   const navigate = useNavigate();
   const [task, setTask] = useState(null);
+  const [taskName, setTaskName] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [editedSets, setEditedSets] = useState({});
@@ -79,7 +126,7 @@ export default function OutputPage() {
     fetch(`/api/history/${taskId}`)
       .then(r => r.json())
       .then(data => {
-        if (data.error) { setError(data.error); } else { setTask(data); }
+        if (data.error) { setError(data.error); } else { setTask(data); setTaskName(data.segment_name || ''); }
         setLoading(false);
       })
       .catch(e => { setError(e.message); setLoading(false); });
@@ -204,9 +251,11 @@ export default function OutputPage() {
         </button>
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
-              {task.segment_name || 'Ad Copy Output'}
-            </h1>
+            <InlineTitle
+              taskId={taskId}
+              initialName={taskName || task.segment_name || 'Ad Copy Output'}
+              onSaved={name => setTaskName(name || '')}
+            />
             <div className="flex items-center gap-3 mt-1 flex-wrap">
               <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
                 task.workflow_type === 'matchcraft' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'

@@ -1,6 +1,26 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { formatLocalTime } from '../utils/formatTime';
+
+const ROW_COLORS = [
+  { label: 'Indigo',  value: '#6366f1' },
+  { label: 'Sky',     value: '#0ea5e9' },
+  { label: 'Green',   value: '#10b981' },
+  { label: 'Amber',   value: '#f59e0b' },
+  { label: 'Red',     value: '#ef4444' },
+  { label: 'Pink',    value: '#ec4899' },
+  { label: 'Purple',  value: '#8b5cf6' },
+  { label: 'Slate',   value: '#64748b' },
+];
+
+const CAMPAIGN_LABELS = {
+  GOOGLE_CONNECT_SEARCH: 'Search',
+  GOOGLE_CONNECT_PERFORMANCE_MAX: 'PMax',
+  GOOGLE_CONNECT_DISPLAY: 'Display',
+};
+
+const selectCls =
+  'text-sm border border-gray-200 rounded-lg px-3 pr-8 py-1.5 bg-white text-gray-700 focus:outline-none focus:ring-1 focus:ring-brand-300 cursor-pointer';
 
 function TagBadge({ tag }) {
   return (
@@ -13,14 +33,113 @@ function TagBadge({ tag }) {
   );
 }
 
-const selectCls =
-  'text-sm border border-gray-200 rounded-lg px-3 pr-8 py-1.5 bg-white text-gray-700 focus:outline-none focus:ring-1 focus:ring-brand-300 cursor-pointer';
+/* Inline editable name cell */
+function InlineName({ taskId, initial, onSaved }) {
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(initial || '');
+  const inputRef = useRef(null);
 
-const CAMPAIGN_LABELS = {
-  GOOGLE_CONNECT_SEARCH: 'Search',
-  GOOGLE_CONNECT_PERFORMANCE_MAX: 'PMax',
-  GOOGLE_CONNECT_DISPLAY: 'Display',
-};
+  useEffect(() => { if (editing && inputRef.current) inputRef.current.select(); }, [editing]);
+
+  async function save() {
+    setEditing(false);
+    const trimmed = value.trim();
+    if (trimmed === (initial || '')) return;
+    await fetch(`/api/history/${taskId}/name`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: trimmed || null }),
+    });
+    onSaved(trimmed || null);
+  }
+
+  if (editing) {
+    return (
+      <input
+        ref={inputRef}
+        className="w-full text-sm font-medium text-gray-900 border border-brand-300 rounded px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-brand-400"
+        value={value}
+        onChange={e => setValue(e.target.value)}
+        onBlur={save}
+        onKeyDown={e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') { setValue(initial || ''); setEditing(false); } }}
+        onClick={e => e.stopPropagation()}
+      />
+    );
+  }
+
+  return (
+    <span
+      className="font-medium text-gray-900 group-hover:text-brand-700 cursor-text"
+      title="Click to rename"
+      onClick={e => { e.stopPropagation(); setEditing(true); }}
+    >
+      {value || <span className="text-gray-400 italic">Untitled</span>}
+    </span>
+  );
+}
+
+/* Row color dot + picker */
+function ColorPicker({ taskId, initial, onSaved }) {
+  const [open, setOpen] = useState(false);
+  const [color, setColor] = useState(initial || null);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    function outside(e) { if (ref.current && !ref.current.contains(e.target)) setOpen(false); }
+    document.addEventListener('mousedown', outside);
+    return () => document.removeEventListener('mousedown', outside);
+  }, []);
+
+  async function pick(val) {
+    setColor(val);
+    setOpen(false);
+    await fetch(`/api/history/${taskId}/color`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ color: val }),
+    });
+    onSaved(val);
+  }
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={e => { e.stopPropagation(); setOpen(o => !o); }}
+        className="w-4 h-4 rounded-full border border-gray-200 flex-shrink-0 transition-transform hover:scale-125"
+        style={{ backgroundColor: color || '#e5e7eb' }}
+        title="Set row color"
+      />
+      {open && (
+        <div className="absolute left-0 top-full mt-1 z-50 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-1.5 min-w-[110px]"
+          onClick={e => e.stopPropagation()}
+        >
+          <div className="flex flex-wrap gap-1.5">
+            {ROW_COLORS.map(c => (
+              <button
+                key={c.value}
+                type="button"
+                onClick={() => pick(c.value)}
+                className={`w-5 h-5 rounded-full border-2 transition-all hover:scale-110 ${color === c.value ? 'border-gray-700' : 'border-transparent'}`}
+                style={{ backgroundColor: c.value }}
+                title={c.label}
+              />
+            ))}
+          </div>
+          {color && (
+            <button
+              type="button"
+              onClick={() => pick(null)}
+              className="text-xs text-gray-400 hover:text-gray-600 text-left transition-colors"
+            >
+              × Remove color
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function HomePage() {
   const [tasks, setTasks] = useState([]);
@@ -54,15 +173,20 @@ export default function HomePage() {
     if (dateFilter === 'today') filtered = filtered.filter(t => new Date(t.created_at) >= today);
     else if (dateFilter === 'week') filtered = filtered.filter(t => new Date(t.created_at) >= weekAgo);
     else if (dateFilter === 'month') filtered = filtered.filter(t => new Date(t.created_at) >= monthAgo);
-
     if (typeFilter !== 'all') filtered = filtered.filter(t => t.workflow_type === typeFilter);
-
     if (tagFilter) {
       const id = parseInt(tagFilter);
       filtered = filtered.filter(t => t.tags && t.tags.some(tag => tag.id === id));
     }
 
     filtered.sort((a, b) => {
+      if (sortKey === 'color') {
+        const ac = a.color || 'zzz';
+        const bc = b.color || 'zzz';
+        if (ac < bc) return sortAsc ? -1 : 1;
+        if (ac > bc) return sortAsc ? 1 : -1;
+        return 0;
+      }
       let av, bv;
       if (sortKey === 'date') { av = new Date(a.created_at); bv = new Date(b.created_at); }
       else if (sortKey === 'name') { av = (a.segment_name || '').toLowerCase(); bv = (b.segment_name || '').toLowerCase(); }
@@ -81,8 +205,12 @@ export default function HomePage() {
   }
 
   function SortIcon({ col }) {
-    if (sortKey !== col) return <span className="text-gray-300 ml-1">↕</span>;
-    return <span className="text-brand-500 ml-1">{sortAsc ? '↑' : '↓'}</span>;
+    if (sortKey !== col) return <span className="text-gray-300 ml-0.5 text-xs">↕</span>;
+    return <span className="text-brand-500 ml-0.5 text-xs">{sortAsc ? '↑' : '↓'}</span>;
+  }
+
+  function updateTask(id, patch) {
+    setTasks(prev => prev.map(t => t.id === id ? { ...t, ...patch } : t));
   }
 
   async function handleDelete(e, id) {
@@ -98,9 +226,7 @@ export default function HomePage() {
     try {
       await fetch('/api/history/clear-all', { method: 'DELETE' });
       setTasks([]);
-    } catch {
-      alert('Failed to clear library');
-    }
+    } catch { alert('Failed to clear library'); }
   }
 
   const isFiltered = dateFilter !== 'all' || typeFilter !== 'all' || tagFilter !== '';
@@ -112,7 +238,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
+    <div className="max-w-7xl mx-auto px-4 py-8">
 
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
@@ -139,13 +265,11 @@ export default function HomePage() {
             <option value="week">This Week</option>
             <option value="month">This Month</option>
           </select>
-
           <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)} className={selectCls}>
             <option value="all">All Types</option>
             <option value="matchcraft">Matchcraft</option>
             <option value="manual">Manual</option>
           </select>
-
           {allTags.length > 0 && (
             <select value={tagFilter} onChange={e => setTagFilter(e.target.value)} className={selectCls}>
               <option value="">All Tags</option>
@@ -154,7 +278,6 @@ export default function HomePage() {
               ))}
             </select>
           )}
-
           {isFiltered && (
             <button
               onClick={() => { setDateFilter('all'); setTypeFilter('all'); setTagFilter(''); }}
@@ -163,7 +286,6 @@ export default function HomePage() {
               × Clear
             </button>
           )}
-
           <span className="text-xs text-gray-400 ml-auto">
             {filteredTasks.length} {filteredTasks.length === 1 ? 'entry' : 'entries'}
           </span>
@@ -184,37 +306,47 @@ export default function HomePage() {
         </div>
       ) : (
 
-        /* ── Table ──────────────────────────────────────────────── */
+        /* ── Table ─────────────────────────────────────────────── */
         <div className="card overflow-hidden">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-gray-100 bg-gray-50 text-left">
-                <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide w-8"></th>
+                {/* Color sort column */}
                 <th
-                  className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide cursor-pointer hover:text-gray-700 select-none"
+                  className="px-3 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide w-8 cursor-pointer hover:text-gray-700 select-none"
+                  onClick={() => toggleSort('color')}
+                  title="Sort by color"
+                >
+                  <SortIcon col="color" />
+                </th>
+                <th
+                  className="px-3 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide cursor-pointer hover:text-gray-700 select-none"
                   onClick={() => toggleSort('name')}
                 >
                   Name <SortIcon col="name" />
                 </th>
-                <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">
+                <th className="px-3 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">
                   Tags
                 </th>
-                <th className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden md:table-cell">
+                <th className="px-3 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden lg:table-cell">
+                  Notes
+                </th>
+                <th className="px-3 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden md:table-cell">
                   Campaign
                 </th>
                 <th
-                  className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide cursor-pointer hover:text-gray-700 select-none hidden sm:table-cell"
+                  className="px-3 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide cursor-pointer hover:text-gray-700 select-none hidden sm:table-cell"
                   onClick={() => toggleSort('date')}
                 >
                   Date <SortIcon col="date" />
                 </th>
                 <th
-                  className="px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide cursor-pointer hover:text-gray-700 select-none text-center"
+                  className="px-3 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide cursor-pointer hover:text-gray-700 select-none text-center"
                   onClick={() => toggleSort('sets')}
                 >
                   Sets <SortIcon col="sets" />
                 </th>
-                <th className="px-4 py-2.5 w-8"></th>
+                <th className="px-3 py-2.5 w-8"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -223,31 +355,32 @@ export default function HomePage() {
                   key={task.id}
                   onClick={() => navigate(`/output/${task.id}`)}
                   className="cursor-pointer hover:bg-brand-50 transition-colors group"
+                  style={task.color ? { borderLeft: `3px solid ${task.color}` } : { borderLeft: '3px solid transparent' }}
                 >
-                  {/* Workflow type dot */}
-                  <td className="px-4 py-3">
-                    <span
-                      className={`inline-block w-2 h-2 rounded-full ${
-                        task.workflow_type === 'matchcraft' ? 'bg-blue-400' : 'bg-purple-400'
-                      }`}
-                      title={task.workflow_type === 'matchcraft' ? 'Matchcraft' : 'Manual'}
+                  {/* Color picker */}
+                  <td className="px-3 py-3">
+                    <ColorPicker
+                      taskId={task.id}
+                      initial={task.color}
+                      onSaved={val => updateTask(task.id, { color: val })}
                     />
                   </td>
 
-                  {/* Name + notes preview */}
-                  <td className="px-4 py-3 max-w-xs">
-                    <p className="font-medium text-gray-900 group-hover:text-brand-700 truncate">
-                      {task.segment_name || task.order_id || 'Manual Entry'}
+                  {/* Name (inline edit) */}
+                  <td className="px-3 py-3 max-w-[180px]">
+                    <InlineName
+                      taskId={task.id}
+                      initial={task.segment_name || task.order_id || ''}
+                      onSaved={name => updateTask(task.id, { segment_name: name })}
+                    />
+                    <p className="text-xs text-gray-400 mt-0.5">
+                      {task.workflow_type === 'matchcraft' ? '🔗' : '✏️'}{' '}
+                      {task.workflow_type === 'matchcraft' ? 'Matchcraft' : 'Manual'}
                     </p>
-                    {task.notes && (
-                      <p className="text-xs text-gray-400 truncate mt-0.5 italic" title={task.notes}>
-                        {task.notes}
-                      </p>
-                    )}
                   </td>
 
                   {/* Tags */}
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3">
                     <div className="flex gap-1 flex-wrap">
                       {task.tags && task.tags.length > 0
                         ? task.tags.map(tag => <TagBadge key={tag.id} tag={tag} />)
@@ -256,27 +389,35 @@ export default function HomePage() {
                     </div>
                   </td>
 
+                  {/* Notes */}
+                  <td className="px-3 py-3 hidden lg:table-cell max-w-[200px]">
+                    {task.notes
+                      ? <span className="text-xs text-gray-500 italic line-clamp-2">{task.notes}</span>
+                      : <span className="text-gray-300 text-xs">—</span>
+                    }
+                  </td>
+
                   {/* Campaign type */}
-                  <td className="px-4 py-3 hidden md:table-cell">
+                  <td className="px-3 py-3 hidden md:table-cell">
                     <span className="text-xs text-gray-500">
                       {CAMPAIGN_LABELS[task.campaign_type] || '—'}
                     </span>
                   </td>
 
                   {/* Date */}
-                  <td className="px-4 py-3 text-xs text-gray-400 whitespace-nowrap hidden sm:table-cell">
+                  <td className="px-3 py-3 text-xs text-gray-400 whitespace-nowrap hidden sm:table-cell">
                     {formatLocalTime(task.created_at)}
                   </td>
 
-                  {/* Sets count */}
-                  <td className="px-4 py-3 text-center">
+                  {/* Sets */}
+                  <td className="px-3 py-3 text-center">
                     <span className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
                       {task.num_variants}
                     </span>
                   </td>
 
                   {/* Delete */}
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-3 py-3 text-right">
                     <button
                       onClick={e => handleDelete(e, task.id)}
                       className="text-gray-200 hover:text-red-400 transition-colors text-lg leading-none opacity-0 group-hover:opacity-100"

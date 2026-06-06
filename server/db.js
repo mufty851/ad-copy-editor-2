@@ -96,6 +96,10 @@ try {
     db.exec("ALTER TABLE tasks ADD COLUMN notes TEXT");
     console.log('Migration: Added notes column to tasks table');
   }
+  if (!columns.some(col => col.name === 'color')) {
+    db.exec("ALTER TABLE tasks ADD COLUMN color TEXT");
+    console.log('Migration: Added color column to tasks table');
+  }
 } catch (e) {
   console.error('Tasks migration error (non-fatal):', e.message);
 }

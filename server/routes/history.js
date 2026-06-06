@@ -4,7 +4,8 @@ const db = require('../db');
 
 router.get('/', (req, res) => {
   const rows = db.prepare(`
-    SELECT id, created_at, workflow_type, order_id, segment_name, num_variants, notes
+    SELECT id, created_at, workflow_type, order_id, segment_name, campaign_type,
+           num_variants, notes, color
     FROM tasks ORDER BY created_at DESC
   `).all();
   const getTagsForTask = db.prepare(`
@@ -32,6 +33,7 @@ router.get('/:id', (req, res) => {
     keywords: row.keywords ? JSON.parse(row.keywords) : [],
     output: row.output_json ? JSON.parse(row.output_json) : null,
     notes: row.notes || '',
+    color: row.color || null,
   });
 });
 
@@ -68,6 +70,18 @@ router.post('/', (req, res) => {
 router.patch('/:id/notes', (req, res) => {
   const { notes } = req.body;
   db.prepare('UPDATE tasks SET notes = ? WHERE id = ?').run(notes ?? null, req.params.id);
+  res.json({ success: true });
+});
+
+router.patch('/:id/name', (req, res) => {
+  const { name } = req.body;
+  db.prepare('UPDATE tasks SET segment_name = ? WHERE id = ?').run(name ?? null, req.params.id);
+  res.json({ success: true });
+});
+
+router.patch('/:id/color', (req, res) => {
+  const { color } = req.body;
+  db.prepare('UPDATE tasks SET color = ? WHERE id = ?').run(color ?? null, req.params.id);
   res.json({ success: true });
 });
 
