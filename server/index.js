@@ -17,6 +17,8 @@ app.use('/api/rewrite', require('./routes/rewrite'));
 app.use('/api/policy-check', require('./routes/policyCheck'));
 app.use('/api/policy-exclusions', require('./routes/policyExclusions'));
 app.use('/api/history', require('./routes/history'));
+app.use('/api/tags', require('./routes/tags'));
+app.use('/api/data', require('./routes/dataTransfer'));
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 

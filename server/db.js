@@ -68,6 +68,23 @@ db.exec(`
   );
 `);
 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS tags (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    color TEXT NOT NULL DEFAULT '#6366f1',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
+`);
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS task_tags (
+    task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
+    tag_id INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
+    PRIMARY KEY (task_id, tag_id)
+  );
+`);
+
 // Migration: Add brief_json column if it doesn't exist
 try {
   const columns = db.prepare("PRAGMA table_info(tasks)").all();
@@ -75,8 +92,16 @@ try {
     db.exec("ALTER TABLE tasks ADD COLUMN brief_json TEXT");
     console.log('Migration: Added brief_json column to tasks table');
   }
+  if (!columns.some(col => col.name === 'notes')) {
+    db.exec("ALTER TABLE tasks ADD COLUMN notes TEXT");
+    console.log('Migration: Added notes column to tasks table');
+  }
+  if (!columns.some(col => col.name === 'color')) {
+    db.exec("ALTER TABLE tasks ADD COLUMN color TEXT");
+    console.log('Migration: Added color column to tasks table');
+  }
 } catch (e) {
-  console.error('Brief JSON migration error (non-fatal):', e.message);
+  console.error('Tasks migration error (non-fatal):', e.message);
 }
 
 // Migration: Move old credentials table to new schema if it exists
