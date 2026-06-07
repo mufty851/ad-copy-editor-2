@@ -17,6 +17,9 @@ const CAMPAIGN_LABELS = {
   GOOGLE_CONNECT_SEARCH: 'Search',
   GOOGLE_CONNECT_PERFORMANCE_MAX: 'PMax',
   GOOGLE_CONNECT_DISPLAY: 'Display',
+  META_SINGLE_IMAGE: 'Meta · Single',
+  META_CAROUSEL: 'Meta · Carousel',
+  META_STORY: 'Meta · Story',
 };
 
 const selectCls =
@@ -290,9 +293,16 @@ export default function HomePage() {
 
           <select value={campaignFilter} onChange={e => setCampaignFilter(e.target.value)} className={selectCls}>
             <option value="all">All Campaigns</option>
-            <option value="GOOGLE_CONNECT_SEARCH">Search</option>
-            <option value="GOOGLE_CONNECT_PERFORMANCE_MAX">Performance Max</option>
-            <option value="GOOGLE_CONNECT_DISPLAY">Display</option>
+            <optgroup label="Google Ads">
+              <option value="GOOGLE_CONNECT_SEARCH">Search</option>
+              <option value="GOOGLE_CONNECT_PERFORMANCE_MAX">Performance Max</option>
+              <option value="GOOGLE_CONNECT_DISPLAY">Display</option>
+            </optgroup>
+            <optgroup label="Meta Ads">
+              <option value="META_SINGLE_IMAGE">Single Image / Video</option>
+              <option value="META_CAROUSEL">Carousel</option>
+              <option value="META_STORY">Story &amp; Reels</option>
+            </optgroup>
           </select>
 
           {allTags.length > 0 && (
@@ -399,7 +409,9 @@ export default function HomePage() {
                       onSaved={name => updateTask(task.id, { segment_name: name })}
                     />
                     <p className="text-xs text-gray-400 mt-0.5">
-                      {task.workflow_type === 'matchcraft' ? 'Matchcraft' : 'Manual'}
+                      {task.campaign_type?.startsWith('META_')
+                        ? 'Meta'
+                        : task.workflow_type === 'matchcraft' ? 'Matchcraft' : 'Manual'}
                     </p>
                   </td>
 

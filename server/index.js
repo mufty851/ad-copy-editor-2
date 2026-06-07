@@ -12,6 +12,7 @@ app.use('/api/credentials', require('./routes/credentials'));
 app.use('/api/roar', require('./routes/roar'));
 app.use('/api/gemini', require('./routes/gemini'));
 app.use('/api/generate/variations', require('./routes/generateVariations'));
+app.use('/api/generate/meta', require('./routes/generateMeta'));
 app.use('/api/generate', require('./routes/generate'));
 app.use('/api/rewrite', require('./routes/rewrite'));
 app.use('/api/policy-check', require('./routes/policyCheck'));

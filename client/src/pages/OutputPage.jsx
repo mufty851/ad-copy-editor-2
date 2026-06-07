@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import AdSetCard from '../components/output/AdSetCard';
+import MetaAdCard from '../components/output/MetaAdCard';
 import TagPicker from '../components/ui/TagPicker';
 import SitelinkSection from '../components/output/SitelinkSection';
 import ExportPanel from '../components/output/ExportPanel';
@@ -121,12 +122,20 @@ export default function OutputPage() {
   const [exclusions, setExclusions] = useState([]);
   const [generatingLabel, setGeneratingLabel] = useState(null);
   const [numVariantsToGenerate, setNumVariantsToGenerate] = useState(1);
+  const [metaSets, setMetaSets] = useState(null); // local editable state for Meta variants
 
   useEffect(() => {
     fetch(`/api/history/${taskId}`)
       .then(r => r.json())
       .then(data => {
-        if (data.error) { setError(data.error); } else { setTask(data); setTaskName(data.segment_name || ''); }
+        if (data.error) { setError(data.error); } else {
+          setTask(data);
+          setTaskName(data.segment_name || '');
+          // Initialise local editable Meta sets
+          if (data.output?.platform === 'meta') {
+            setMetaSets(data.output.sets || []);
+          }
+        }
         setLoading(false);
       })
       .catch(e => { setError(e.message); setLoading(false); });
@@ -216,6 +225,35 @@ export default function OutputPage() {
     }
   }
 
+  async function handleGenerateMoreMeta(numMore) {
+    setGeneratingLabel('generating');
+    try {
+      const response = await fetch('/api/generate/meta/more', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ taskId, numMore })
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        alert(`Error: ${data.error || 'Failed to generate more variants'}`);
+      } else {
+        setMetaSets(data.allSets);
+        setTask(prev => ({
+          ...prev,
+          output: { ...prev.output, sets: data.allSets }
+        }));
+      }
+    } catch (e) {
+      alert(`Error: ${e.message}`);
+    } finally {
+      setGeneratingLabel(null);
+    }
+  }
+
+  function updateMetaVariant(idx, updatedVariant) {
+    setMetaSets(prev => prev.map((v, i) => i === idx ? updatedVariant : v));
+  }
+
   if (loading) return (
     <div className="flex items-center justify-center h-64">
       <div className="text-gray-400">Loading…</div>
@@ -233,7 +271,9 @@ export default function OutputPage() {
   );
 
   const { output } = task;
-  const sets = output.sets || [];
+  const isMeta = output.platform === 'meta';
+  const adFormat = output.adFormat || 'META_SINGLE_IMAGE';
+  const sets = isMeta ? (metaSets || output.sets || []) : (output.sets || []);
   const sitelinks = output.sitelinks || [];
   const callouts = output.callouts || [];
 
@@ -249,25 +289,41 @@ export default function OutputPage() {
         <button onClick={() => navigate('/')} className="text-gray-400 hover:text-gray-600 text-sm mb-2 block">
           ← Back to Library
         </button>
-        <div className="flex items-start justify-between">
-          <div>
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex-1 min-w-0">
             <InlineTitle
               taskId={taskId}
               initialName={taskName || task.segment_name || 'Ad Copy Output'}
               onSaved={name => setTaskName(name || '')}
             />
             <div className="flex items-center gap-3 mt-1 flex-wrap">
-              <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
-                task.workflow_type === 'matchcraft' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'
-              }`}>
-                {task.workflow_type === 'matchcraft' ? '🔗 Matchcraft' : '✏️ Manual'}
-              </span>
+              {isMeta ? (
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">
+                  📱 Meta
+                </span>
+              ) : (
+                <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
+                  task.workflow_type === 'matchcraft' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'
+                }`}>
+                  {task.workflow_type === 'matchcraft' ? '🔗 Matchcraft' : '✏️ Manual'}
+                </span>
+              )}
               {task.order_id && <span className="text-xs text-gray-400">Order: {task.order_id}</span>}
               <span className="text-xs text-gray-400">
                 {new Date(task.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               </span>
             </div>
           </div>
+          {/* Adapt to Meta — only shown on Google tasks */}
+          {!isMeta && (
+            <button
+              onClick={() => navigate(`/new/meta?from=${taskId}`)}
+              className="btn-secondary text-xs flex-shrink-0 flex items-center gap-1.5"
+              title="Adapt this Google copy for Meta (Facebook / Instagram)"
+            >
+              <span>📱</span> Adapt to Meta
+            </button>
+          )}
         </div>
       </div>
 
@@ -328,9 +384,9 @@ export default function OutputPage() {
             {n}
           </button>
         ))}
-        <span className="text-xs text-gray-500">more set{numVariantsToGenerate > 1 ? 's' : ''}</span>
+        <span className="text-xs text-gray-500">more {isMeta ? 'variant' : 'set'}{numVariantsToGenerate > 1 ? 's' : ''}</span>
         <button
-          onClick={() => handleGenerateMoreVariations(numVariantsToGenerate)}
+          onClick={() => isMeta ? handleGenerateMoreMeta(numVariantsToGenerate) : handleGenerateMoreVariations(numVariantsToGenerate)}
           disabled={generatingLabel === 'generating'}
           className="ml-1 px-3 py-1 text-xs font-medium text-white bg-brand-600 rounded hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
         >
@@ -346,47 +402,59 @@ export default function OutputPage() {
         </button>
       </div>
 
-      {/* ── Set Navigation ─────────────────────────────────────── */}
+      {/* ── Set / Variant Navigation ───────────────────────────── */}
       {sets.length > 1 && (
         <div className="sticky top-4 z-10 card p-3 mb-6 bg-gray-50 border-gray-200 shadow-sm">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs text-gray-400 mr-1">Jump:</span>
-            {sets.map(set => (
+            {sets.map(s => (
               <button
-                key={set.label}
-                onClick={() => scrollToSet(set.label)}
+                key={s.label}
+                onClick={() => scrollToSet(s.label)}
                 className="px-2.5 py-1 rounded text-xs font-medium bg-white border border-gray-300 text-gray-700 hover:bg-brand-50 hover:border-brand-300 transition-colors"
               >
-                Set {set.label}
+                {isMeta ? 'Variant' : 'Set'} {s.label}
               </button>
             ))}
           </div>
         </div>
       )}
 
-      {/* ── Ad Sets (primary content) ──────────────────────────── */}
+      {/* ── Ad Sets / Meta Variants (primary content) ─────────── */}
       <div className="space-y-4 mb-6">
-        {sets.map(set => (
-          <div key={set.label} id={`set-${set.label}`}>
-            <AdSetCard
-              set={set}
-              editedSets={editedSets}
-              updateEditedSet={updateEditedSet}
-              getDisplayValue={getDisplayValue}
-              violations={violations}
-              ignoredViolations={ignoredViolations}
-              onIgnoreViolation={handleIgnoreViolation}
-              onAddExclusion={handleAddExclusion}
-              exclusions={exclusions}
-              onGenerateMoreVariations={handleGenerateMoreVariations}
-              generatingLabel={generatingLabel}
-            />
-          </div>
-        ))}
+        {isMeta ? (
+          sets.map((variant, idx) => (
+            <div key={variant.label} id={`set-${variant.label}`}>
+              <MetaAdCard
+                variant={variant}
+                adFormat={adFormat}
+                onUpdate={updated => updateMetaVariant(idx, updated)}
+              />
+            </div>
+          ))
+        ) : (
+          sets.map(set => (
+            <div key={set.label} id={`set-${set.label}`}>
+              <AdSetCard
+                set={set}
+                editedSets={editedSets}
+                updateEditedSet={updateEditedSet}
+                getDisplayValue={getDisplayValue}
+                violations={violations}
+                ignoredViolations={ignoredViolations}
+                onIgnoreViolation={handleIgnoreViolation}
+                onAddExclusion={handleAddExclusion}
+                exclusions={exclusions}
+                onGenerateMoreVariations={handleGenerateMoreVariations}
+                generatingLabel={generatingLabel}
+              />
+            </div>
+          ))
+        )}
       </div>
 
-      {/* ── Sitelinks + Callouts ───────────────────────────────── */}
-      {(sitelinks.length > 0 || callouts.length > 0) && (
+      {/* ── Sitelinks + Callouts (Google only) ────────────────── */}
+      {!isMeta && (sitelinks.length > 0 || callouts.length > 0) && (
         <div className="mb-6">
           <SitelinkSection
             sitelinks={editedSitelinks || sitelinks}
@@ -400,28 +468,32 @@ export default function OutputPage() {
         </div>
       )}
 
-      {/* ── Export ─────────────────────────────────────────────── */}
-      <div className="card p-4 mb-6">
-        <ExportPanel
-          sets={sets}
-          sitelinks={editedSitelinks || sitelinks}
-          callouts={editedCallouts || callouts}
-          segmentName={task.segment_name}
-          editedSets={editedSets}
-          getDisplayValue={getDisplayValue}
-        />
-      </div>
+      {/* ── Export (Google only) ───────────────────────────────── */}
+      {!isMeta && (
+        <div className="card p-4 mb-6">
+          <ExportPanel
+            sets={sets}
+            sitelinks={editedSitelinks || sitelinks}
+            callouts={editedCallouts || callouts}
+            segmentName={task.segment_name}
+            editedSets={editedSets}
+            getDisplayValue={getDisplayValue}
+          />
+        </div>
+      )}
 
-      {/* ── Policy Checker ─────────────────────────────────────── */}
-      <div className="mb-6">
-        <PolicyChecker
-          sets={sets}
-          sitelinks={editedSitelinks || sitelinks}
-          callouts={editedCallouts || callouts}
-          onClose={() => {}}
-          onViolationsFound={setViolations}
-        />
-      </div>
+      {/* ── Policy Checker (Google only) ──────────────────────── */}
+      {!isMeta && (
+        <div className="mb-6">
+          <PolicyChecker
+            sets={sets}
+            sitelinks={editedSitelinks || sitelinks}
+            callouts={editedCallouts || callouts}
+            onClose={() => {}}
+            onViolationsFound={setViolations}
+          />
+        </div>
+      )}
 
       {/* ── Raw Output ─────────────────────────────────────────── */}
       <details className="card p-4">
@@ -429,7 +501,7 @@ export default function OutputPage() {
           View raw Gemini output
         </summary>
         <pre className="mt-3 text-xs text-gray-600 whitespace-pre-wrap font-mono bg-gray-50 p-3 rounded overflow-x-auto">
-          {output.adCopyRaw}
+          {output.rawText || output.adCopyRaw}
         </pre>
       </details>
 
