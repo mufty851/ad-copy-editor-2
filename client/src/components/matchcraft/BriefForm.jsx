@@ -127,7 +127,7 @@ export default function BriefForm({ initialKeywords = [], initialLandingPage = '
           />
           <div className="flex justify-between items-center">
             <div className="text-xs font-medium text-gray-600">
-              {form.websiteVerbageLevel < 33 ? '🔇 Minimal' : form.websiteVerbageLevel < 67 ? '🔉 Medium' : '🔊 Maximum'}
+  {form.websiteVerbageLevel < 33 ? 'Minimal' : form.websiteVerbageLevel < 67 ? 'Medium' : 'Maximum'}
             </div>
             <div className="text-sm text-gray-500">{form.websiteVerbageLevel}%</div>
           </div>

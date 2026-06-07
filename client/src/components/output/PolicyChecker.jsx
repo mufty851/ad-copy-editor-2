@@ -165,7 +165,10 @@ export default function PolicyChecker({ sets, sitelinks, callouts, onClose, onVi
         <div className="flex items-center justify-between">
           <div>
             {violations.compliant ? (
-              <p className="text-sm font-medium text-green-700">✓ Compliant! Your ad copy meets Google Ads standards.</p>
+              <p className="text-sm font-medium text-green-700 flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                Compliant — your ad copy meets Google Ads standards.
+              </p>
             ) : (
               <p className="text-sm font-medium text-gray-700">
                 {errorCount > 0 && <span className="text-red-700">{errorCount} error{errorCount !== 1 ? 's' : ''}</span>}
@@ -175,7 +178,9 @@ export default function PolicyChecker({ sets, sitelinks, callouts, onClose, onVi
               </p>
             )}
           </div>
-          <button onClick={() => setViolations(null)} className="text-gray-400 hover:text-gray-600">✕</button>
+          <button onClick={() => setViolations(null)} className="text-gray-400 hover:text-gray-600">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
         </div>
       </div>
 

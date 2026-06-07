@@ -9,24 +9,39 @@ const META_CTA_OPTIONS = [
 
 const OBJECTIVES = ['Awareness', 'Traffic', 'Engagement', 'Leads', 'Sales'];
 const TONES = ['Professional', 'Friendly', 'Urgent', 'Inspirational', 'Humorous'];
+const FORMAT_ICONS = {
+  META_SINGLE_IMAGE: (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+    </svg>
+  ),
+  META_CAROUSEL: (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 4.5v15m6-15v15m-10.875 0h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125z" />
+    </svg>
+  ),
+  META_STORY: (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18h3" />
+    </svg>
+  ),
+};
+
 const AD_FORMATS = [
   {
     id: 'META_SINGLE_IMAGE',
     label: 'Single Image / Video',
     desc: 'One image or video with Primary Text, Headline, and Description. Most versatile format.',
-    icon: '🖼️',
   },
   {
     id: 'META_CAROUSEL',
     label: 'Carousel',
     desc: '3–5 scrollable cards, each with its own Headline and Description. Great for multiple products or steps.',
-    icon: '🎠',
   },
   {
     id: 'META_STORY',
     label: 'Story & Reels',
     desc: 'Full-screen vertical format. Short, punchy copy optimised for Stories and Reels placements.',
-    icon: '📱',
   },
 ];
 
@@ -160,7 +175,10 @@ export default function MetaFlowPage() {
     <div className="max-w-2xl mx-auto px-4 py-8">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
-        <button onClick={() => navigate('/new')} className="text-gray-400 hover:text-gray-600 text-sm">← Back</button>
+        <button onClick={() => navigate('/new')} className="text-gray-400 hover:text-brand-700 flex items-center gap-1 text-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+          Back
+        </button>
         <div>
           <h1 className="text-xl font-bold text-gray-900">Meta Ads</h1>
           {adaptSource && (
@@ -194,7 +212,7 @@ export default function MetaFlowPage() {
                     : 'border-gray-200 hover:border-brand-300'
                 }`}
               >
-                <span className="text-2xl mt-0.5">{fmt.icon}</span>
+                <span className={`mt-0.5 flex-shrink-0 ${form.adFormat === fmt.id ? 'text-brand-600' : 'text-gray-400'}`}>{FORMAT_ICONS[fmt.id]}</span>
                 <div>
                   <p className={`text-sm font-semibold ${form.adFormat === fmt.id ? 'text-brand-700' : 'text-gray-900'}`}>
                     {fmt.label}

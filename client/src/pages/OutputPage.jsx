@@ -133,7 +133,10 @@ function InlineNotes({ taskId, initialNotes }) {
       ) : (
         <span className="text-gray-400 italic group-hover:text-gray-500">Add notes…</span>
       )}
-      {saved && <span className="text-xs text-green-500 ml-2 mt-0.5 flex-shrink-0">Saved ✓</span>}
+      {saved && <span className="text-xs text-green-500 ml-2 mt-0.5 flex-shrink-0 flex items-center gap-0.5">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+        Saved
+      </span>}
     </div>
   );
 }
@@ -317,8 +320,9 @@ export default function OutputPage() {
 
       {/* ── Header ─────────────────────────────────────────────── */}
       <div className="mb-2">
-        <button onClick={() => navigate('/')} className="text-gray-400 hover:text-gray-600 text-sm mb-2 block">
-          ← Back to Library
+        <button onClick={() => navigate('/')} className="text-gray-400 hover:text-brand-700 flex items-center gap-1 text-sm mb-2">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+          Back to Library
         </button>
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1 min-w-0">
@@ -329,14 +333,19 @@ export default function OutputPage() {
             />
             <div className="flex items-center gap-3 mt-1 flex-wrap">
               {isMeta ? (
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-brand-100 text-brand-700">
-                  📱 Meta
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-brand-100 text-brand-700">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18h3"/></svg>
+                  Meta
                 </span>
               ) : (
-                <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
+                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium ${
                   task.workflow_type === 'matchcraft' ? 'bg-brand-100 text-brand-700' : 'bg-brand-50 text-brand-800 border border-brand-200'
                 }`}>
-                  {task.workflow_type === 'matchcraft' ? '🔗 Matchcraft' : '✏️ Manual'}
+                  {task.workflow_type === 'matchcraft' ? (
+                    <><svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>Matchcraft</>
+                  ) : (
+                    <><svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125"/></svg>Manual</>
+                  )}
                 </span>
               )}
               {task.order_id && <span className="text-xs text-gray-400">Order: {task.order_id}</span>}
@@ -352,7 +361,8 @@ export default function OutputPage() {
               className="btn-secondary text-xs flex-shrink-0 flex items-center gap-1.5"
               title="Adapt this Google copy for Meta (Facebook / Instagram)"
             >
-              <span>📱</span> Adapt to Meta
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18h3"/></svg>
+              Adapt to Meta
             </button>
           )}
         </div>
