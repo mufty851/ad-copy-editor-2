@@ -1,5 +1,57 @@
 const express = require('express');
 const router = express.Router();
+const https = require('https');
+const http = require('http');
+
+// ─── Landing page scraper ─────────────────────────────────────────────────────
+
+function fetchUrl(url, redirectsLeft = 3) {
+  return new Promise((resolve) => {
+    try {
+      const mod = url.startsWith('https') ? https : http;
+      const req = mod.get(url, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdCopyBot/1.0)' },
+      }, (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirectsLeft > 0) {
+          return resolve(fetchUrl(res.headers.location, redirectsLeft - 1));
+        }
+        let body = '';
+        res.setEncoding('utf8');
+        res.on('data', chunk => { body += chunk; if (body.length > 80000) res.destroy(); });
+        res.on('end', () => resolve(body));
+        res.on('error', () => resolve(''));
+      });
+      req.setTimeout(6000, () => { req.destroy(); resolve(''); });
+      req.on('error', () => resolve(''));
+    } catch {
+      resolve('');
+    }
+  });
+}
+
+function extractText(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<nav[\s\S]*?<\/nav>/gi, '')
+    .replace(/<footer[\s\S]*?<\/footer>/gi, '')
+    .replace(/<\/(p|div|h[1-6]|li|br|section|article)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&#\d+;/g, '')
+    .replace(/[ \t]+/g, ' ')
+    .split('\n').map(l => l.trim()).filter(l => l.length > 20).join('\n')
+    .slice(0, 1800);
+}
+
+async function getLandingPageContext(url) {
+  if (!url || !/^https?:\/\//i.test(url)) return '';
+  try {
+    const html = await fetchUrl(url);
+    return extractText(html);
+  } catch {
+    return '';
+  }
+}
 
 // ─── Output format builder ────────────────────────────────────────────────────
 
@@ -32,7 +84,7 @@ function buildOutputFormat(numVariants, adFormat, cta, cardsPerCarousel, startIn
 
 // ─── Prompt builders ──────────────────────────────────────────────────────────
 
-function buildMetaPrompt({ businessFocus, campaignFocus, audience, objective, tone, cta, numVariants, adFormat, cardsPerCarousel = 3, existingGoogleCopy, startIndex = 0 }) {
+function buildMetaPrompt({ businessFocus, campaignFocus, audience, objective, tone, cta, numVariants, adFormat, cardsPerCarousel = 3, existingGoogleCopy, landingPageContext, landingPage, startIndex = 0 }) {
   const resolvedCta = cta || 'Learn More';
   const formatLabel = adFormat === 'META_CAROUSEL' ? 'Carousel' : adFormat === 'META_STORY' ? 'Story / Reels' : 'Single Image / Video';
   const outputFormat = buildOutputFormat(numVariants, adFormat, resolvedCta, cardsPerCarousel, startIndex);
@@ -88,7 +140,8 @@ Campaign Focus / Offer: ${campaignFocus || 'Not specified'}
 Target Audience: ${audience || 'General audience'}
 Campaign Objective: ${objective || 'Traffic'}
 Tone: ${tone || 'Professional'}
-${adaptSection}
+${landingPage ? `Landing Page URL: ${landingPage}` : ''}
+${adaptSection}${landingPageContext ? `\nLANDING PAGE CONTENT (extract key messaging, value propositions, and phrases from this page to inspire authentic ad copy — do NOT copy verbatim):\n${landingPageContext}\n` : ''}
 OUTPUT FORMAT — follow exactly, no extra text, headers, or explanation:
 
 ${outputFormat}`;
@@ -189,7 +242,7 @@ router.post('/', async (req, res) => {
   const {
     businessFocus, campaignFocus, audience, objective, tone, cta,
     numVariants = 1, adFormat = 'META_SINGLE_IMAGE', cardsPerCarousel = 3,
-    existingGoogleCopy,
+    existingGoogleCopy, landingPage,
   } = req.body;
 
   try {
@@ -198,9 +251,13 @@ router.post('/', async (req, res) => {
     const modelName = geminiConfig.gemini_model || 'gemini-2.5-flash';
     const model = genAI.getGenerativeModel({ model: modelName });
 
+    // Fetch landing page content to ground the prompt in real page copy
+    const landingPageContext = await getLandingPageContext(landingPage);
+
     const prompt = buildMetaPrompt({
       businessFocus, campaignFocus, audience, objective, tone, cta,
-      numVariants, adFormat, cardsPerCarousel, existingGoogleCopy, startIndex: 0,
+      numVariants, adFormat, cardsPerCarousel, existingGoogleCopy,
+      landingPage, landingPageContext, startIndex: 0,
     });
 
     const result = await model.generateContent(prompt);
@@ -254,6 +311,9 @@ router.post('/more', async (req, res) => {
     const modelName = geminiConfig.gemini_model || 'gemini-2.5-flash';
     const model = genAI.getGenerativeModel({ model: modelName });
 
+    // Re-fetch landing page for fresh context (non-blocking failure is fine)
+    const landingPageContext = await getLandingPageContext(brief.landingPage);
+
     const prompt = buildMetaPrompt({
       businessFocus: brief.businessFocus || brief.business_focus,
       campaignFocus: brief.campaignFocus || brief.campaign_focus,
@@ -264,6 +324,8 @@ router.post('/more', async (req, res) => {
       numVariants: numMore,
       adFormat,
       cardsPerCarousel,
+      landingPage: brief.landingPage,
+      landingPageContext,
       startIndex: existingCount,
     });
 

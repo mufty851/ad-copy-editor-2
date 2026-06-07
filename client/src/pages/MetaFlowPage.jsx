@@ -39,6 +39,7 @@ export default function MetaFlowPage() {
     businessFocus: '',
     campaignFocus: '',
     audience: '',
+    landingPage: '',
     objective: 'Traffic',
     tone: 'Professional',
     cta: 'Learn More',
@@ -103,6 +104,7 @@ export default function MetaFlowPage() {
         businessFocus: form.businessFocus,
         campaignFocus: form.campaignFocus,
         audience: form.audience,
+        landingPage: form.landingPage || undefined,
         objective: form.objective,
         tone: form.tone,
         cta: form.cta,
@@ -135,6 +137,7 @@ export default function MetaFlowPage() {
             businessFocus: form.businessFocus,
             campaignFocus: form.campaignFocus,
             audience: form.audience,
+            landingPage: form.landingPage || null,
             objective: form.objective,
             tone: form.tone,
             cta: form.cta,
@@ -260,6 +263,19 @@ export default function MetaFlowPage() {
               value={form.audience}
               onChange={e => set('audience', e.target.value)}
               placeholder="e.g. Homeowners aged 30–55 in suburban areas worried about plumbing emergencies"
+            />
+          </div>
+
+          <div>
+            <label className="label">
+              Landing Page URL <span className="text-gray-400 font-normal">(optional — Gemini will read the page for messaging ideas)</span>
+            </label>
+            <input
+              className="input font-mono text-sm"
+              type="url"
+              value={form.landingPage}
+              onChange={e => set('landingPage', e.target.value)}
+              placeholder="https://example.com/your-offer"
             />
           </div>
 

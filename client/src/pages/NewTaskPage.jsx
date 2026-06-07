@@ -113,7 +113,7 @@ export default function NewTaskPage() {
           onClick={() => navigate(option.path)}
           className="btn-primary px-10 py-3 text-base"
         >
-          Proceed with {option.label} →
+          Proceed →
         </button>
       </div>
     </div>

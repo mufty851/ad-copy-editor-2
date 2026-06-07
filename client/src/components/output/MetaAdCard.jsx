@@ -267,10 +267,6 @@ export default function MetaAdCard({ variant, adFormat, onUpdate }) {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          {/* CTA badge */}
-          <span className="text-xs bg-gray-100 text-gray-600 border border-gray-200 px-2.5 py-1 rounded-full font-medium">
-            {variant.cta}
-          </span>
           <button
             onClick={handleCopy}
             className={`btn-secondary text-xs flex items-center gap-1.5 ${copied ? 'text-green-600 border-green-300' : ''}`}

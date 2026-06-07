@@ -55,40 +55,71 @@ function InlineTitle({ taskId, initialName, onSaved }) {
 
 function InlineNotes({ taskId, initialNotes }) {
   const [notes, setNotes] = useState(initialNotes || '');
+  const [draft, setDraft] = useState('');
   const [editing, setEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const textareaRef = useRef(null);
 
   useEffect(() => {
-    if (editing && textareaRef.current) textareaRef.current.focus();
+    if (editing) {
+      setDraft(notes);
+      setTimeout(() => textareaRef.current?.focus(), 0);
+    }
   }, [editing]);
 
-  async function handleBlur() {
-    setEditing(false);
+  async function handleSave() {
+    setSaving(true);
     try {
       await fetch(`/api/history/${taskId}/notes`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ notes }),
+        body: JSON.stringify({ notes: draft }),
       });
+      setNotes(draft);
       setSaved(true);
       setTimeout(() => setSaved(false), 2000);
     } catch (e) {
       console.error('Failed to save notes', e);
+    } finally {
+      setSaving(false);
+      setEditing(false);
     }
+  }
+
+  function handleCancel() {
+    setDraft('');
+    setEditing(false);
   }
 
   if (editing) {
     return (
-      <textarea
-        ref={textareaRef}
-        value={notes}
-        onChange={e => setNotes(e.target.value)}
-        onBlur={handleBlur}
-        rows={3}
-        className="w-full text-sm text-gray-700 border border-gray-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-1 focus:ring-brand-300 bg-white"
-        placeholder="Add notes about this ad copy — client context, revision history, special instructions…"
-      />
+      <div>
+        <textarea
+          ref={textareaRef}
+          value={draft}
+          onChange={e => setDraft(e.target.value)}
+          rows={3}
+          className="w-full text-sm text-gray-700 border border-gray-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-1 focus:ring-brand-300 bg-white"
+          placeholder="Add notes about this ad copy — client context, revision history, special instructions…"
+          onKeyDown={e => { if (e.key === 'Escape') handleCancel(); }}
+        />
+        <div className="flex items-center gap-2 mt-2">
+          <button
+            onClick={handleSave}
+            disabled={saving}
+            className="px-3 py-1 text-xs font-medium text-white bg-brand-600 rounded hover:bg-brand-700 disabled:opacity-50 transition-colors"
+          >
+            {saving ? 'Saving…' : 'Save'}
+          </button>
+          <button
+            onClick={handleCancel}
+            className="px-3 py-1 text-xs font-medium text-gray-600 bg-gray-100 rounded hover:bg-gray-200 transition-colors"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
     );
   }
 
@@ -102,7 +133,7 @@ function InlineNotes({ taskId, initialNotes }) {
       ) : (
         <span className="text-gray-400 italic group-hover:text-gray-500">Add notes…</span>
       )}
-      {saved && <span className="text-xs text-green-500 ml-2 mt-0.5 flex-shrink-0">Saved</span>}
+      {saved && <span className="text-xs text-green-500 ml-2 mt-0.5 flex-shrink-0">Saved ✓</span>}
     </div>
   );
 }
