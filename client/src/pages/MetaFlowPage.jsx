@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavGuardOwner } from '../components/NavGuard';
 
 const META_CTA_OPTIONS = [
   'Learn More', 'Shop Now', 'Sign Up', 'Get Quote',
@@ -47,6 +48,7 @@ const AD_FORMATS = [
 
 export default function MetaFlowPage() {
   const navigate = useNavigate();
+  const { setDirty, confirmNavigate } = useNavGuardOwner();
   const [searchParams] = useSearchParams();
   const adaptFromId = searchParams.get('from');
 
@@ -66,17 +68,8 @@ export default function MetaFlowPage() {
   const [adaptSource, setAdaptSource] = useState(null); // { name, googleCopy }
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState('');
-  const [isDirty, setIsDirty] = useState(false);
 
-  const set = (k, v) => { setIsDirty(true); setForm(f => ({ ...f, [k]: v })); };
-
-  // Warn on browser refresh / tab close when form is dirty
-  useEffect(() => {
-    if (!isDirty) return;
-    const handler = e => { e.preventDefault(); e.returnValue = ''; };
-    window.addEventListener('beforeunload', handler);
-    return () => window.removeEventListener('beforeunload', handler);
-  }, [isDirty]);
+  const set = (k, v) => { setDirty(true); setForm(f => ({ ...f, [k]: v })); };
 
   // ── "Adapt from Google" mode ───────────────────────────────────────────────
   useEffect(() => {
@@ -162,7 +155,7 @@ export default function MetaFlowPage() {
         }),
       });
       const hist = await histRes.json();
-      setIsDirty(false); // clear guard before navigating
+      setDirty(false);
       navigate(`/output/${hist.id}`);
     } catch (e) {
       setError(e.message);
@@ -175,7 +168,7 @@ export default function MetaFlowPage() {
     <div className="max-w-2xl mx-auto px-4 py-8">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
-        <button onClick={() => navigate('/new')} className="text-gray-400 hover:text-brand-700 flex items-center gap-1 text-sm">
+        <button onClick={() => confirmNavigate('/new')} className="text-gray-400 hover:text-brand-700 flex items-center gap-1 text-sm">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
           Back
         </button>

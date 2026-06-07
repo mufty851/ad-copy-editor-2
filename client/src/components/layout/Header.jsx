@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { GuardedLink } from '../NavGuard';
 
 export default function Header() {
   const loc = useLocation();
@@ -6,27 +7,27 @@ export default function Header() {
   return (
     <header className="bg-white border-b border-brand-200 sticky top-0 z-10">
       <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 font-bold text-brand-700 text-lg">
+        <GuardedLink to="/" className="flex items-center gap-2 font-bold text-brand-700 text-lg">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
           </svg>
           Ad Copy Editor
-        </Link>
+        </GuardedLink>
         <nav className="flex items-center gap-1">
-          <Link
+          <GuardedLink
             to="/"
             className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
               loc.pathname === '/' ? 'bg-brand-100 text-brand-700 border border-brand-200' : 'text-gray-600 hover:text-brand-700 hover:bg-brand-50'
             }`}
           >
             Copy Library
-          </Link>
-          <Link
+          </GuardedLink>
+          <GuardedLink
             to="/new"
             className="btn-primary ml-2"
           >
             + New Task
-          </Link>
+          </GuardedLink>
           <a
             href="/settings"
             target="_blank"
