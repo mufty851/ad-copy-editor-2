@@ -342,7 +342,7 @@ export default function HomePage() {
         <div className="card overflow-hidden">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-100 bg-gray-50 text-left">
+              <tr className="border-b border-brand-100 bg-brand-50 text-left">
                 {/* Color sort column */}
                 <th
                   className="px-3 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide w-8 cursor-pointer hover:text-gray-700 select-none"
@@ -381,7 +381,7 @@ export default function HomePage() {
                 <th className="px-3 py-2.5 w-8"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-50">
+            <tbody className="divide-y divide-brand-100">
               {filteredTasks.map(task => (
                 <tr
                   key={task.id}

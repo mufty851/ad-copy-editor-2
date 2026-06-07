@@ -101,7 +101,7 @@ export default function PolicyChecker({ sets, sitelinks, callouts, onClose, onVi
 
   if (!violations) {
     return (
-      <div className="p-4 border border-blue-200 rounded-lg bg-blue-50">
+      <div className="p-4 border border-brand-200 rounded-lg bg-brand-50">
         <p className="text-sm text-gray-700 mb-3">
           Check your generated ad copy against Google Ads policies using AI compliance review.
         </p>
@@ -131,16 +131,16 @@ export default function PolicyChecker({ sets, sitelinks, callouts, onClose, onVi
         </button>
         {loading && (
           <div className="mt-4">
-            <div className="w-full bg-blue-200 rounded-full h-2 overflow-hidden">
+            <div className="w-full bg-brand-100 rounded-full h-2 overflow-hidden">
               <div
-                className="bg-blue-600 h-full rounded-full"
+                className="bg-brand-500 h-full rounded-full"
                 style={{
                   width: '100%',
                   animation: 'progress 2s ease-in-out infinite',
                 }}
               ></div>
             </div>
-            <p className="text-xs text-blue-600 mt-2 text-center">Scanning ad copy for policy violations...</p>
+            <p className="text-xs text-brand-700 mt-2 text-center">Scanning ad copy for policy violations...</p>
           </div>
         )}
         <style>{`
@@ -159,7 +159,7 @@ export default function PolicyChecker({ sets, sitelinks, callouts, onClose, onVi
   const hasViolations = errorCount > 0 || warningCount > 0;
 
   return (
-    <div className={`p-4 rounded-lg border ${violations.compliant ? 'bg-green-50 border-green-200' : (hasViolations ? 'bg-yellow-50 border-yellow-200' : 'bg-blue-50 border-blue-200')}`}>
+    <div className={`p-4 rounded-lg border ${violations.compliant ? 'bg-green-50 border-green-200' : (hasViolations ? 'bg-yellow-50 border-yellow-200' : 'bg-brand-50 border-brand-200')}`}>
       {/* Brief Summary */}
       <div className="mb-4 p-3 rounded bg-white border border-gray-200">
         <div className="flex items-center justify-between">

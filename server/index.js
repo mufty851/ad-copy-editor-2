@@ -33,7 +33,7 @@ if (fs.existsSync(clientDistPath)) {
   });
 }
 
-const PORT = process.env.SERVER_PORT || 3001;
+const PORT = process.env.PORT || process.env.SERVER_PORT || 3001;
 const server = app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
 
 // Graceful shutdown so SQLite checkpoints the WAL into the main .db file

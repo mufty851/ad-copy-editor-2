@@ -22,7 +22,7 @@ export default function AdCopyItem({
   if (isViolated) {
     bgColor = 'bg-red-50 border-red-200';
   } else if (edited || ignored) {
-    bgColor = 'bg-blue-50 border-blue-200';
+    bgColor = 'bg-brand-50 border-brand-200';
   }
 
   const handleSaveEdit = () => {
@@ -45,7 +45,7 @@ export default function AdCopyItem({
             type="text"
             value={editText}
             onChange={(e) => setEditText(e.target.value)}
-            className="flex-1 px-2 py-1 border border-blue-300 rounded text-sm font-mono"
+            className="flex-1 px-2 py-1 border border-brand-300 rounded text-sm font-mono focus:outline-none focus:ring-1 focus:ring-brand-400"
           />
           <button
             onClick={handleSaveEdit}
@@ -73,7 +73,7 @@ export default function AdCopyItem({
           <div className="flex items-center gap-1.5 ml-3">
             <button
               onClick={() => setIsEditing(true)}
-              className="text-xs px-1.5 py-0.5 text-blue-600 hover:bg-blue-50 rounded"
+              className="text-xs px-1.5 py-0.5 text-brand-700 hover:bg-brand-50 rounded"
               title="Edit"
             >
               ✎
@@ -103,7 +103,7 @@ export default function AdCopyItem({
                 </button>
                 <button
                   onClick={() => setIsEditing(true)}
-                  className="text-xs px-2 py-1 bg-blue-200 text-blue-700 hover:bg-blue-300 rounded"
+                  className="text-xs px-2 py-1 bg-brand-100 text-brand-700 hover:bg-brand-200 rounded"
                 >
                   ✎ Edit
                 </button>
@@ -115,7 +115,7 @@ export default function AdCopyItem({
 
       {/* Status indicator */}
       {(ignored || edited) && (
-        <div className="mt-2 text-xs text-blue-600 font-semibold">
+        <div className="mt-2 text-xs text-brand-700 font-semibold">
           {edited ? '✓ Edited' : '✓ Ignored'}
         </div>
       )}

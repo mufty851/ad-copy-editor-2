@@ -262,7 +262,7 @@ export default function MetaAdCard({ variant, adFormat, onUpdate }) {
               NEW
             </span>
           )}
-          <span className="text-xs bg-blue-100 text-blue-600 border border-blue-200 px-2 py-0.5 rounded-full">
+          <span className="text-xs bg-brand-100 text-brand-700 border border-brand-200 px-2 py-0.5 rounded-full">
             {formatLabel}
           </span>
         </div>

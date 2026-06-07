@@ -164,7 +164,7 @@ export default function MetaFlowPage() {
         <div>
           <h1 className="text-xl font-bold text-gray-900">Meta Ads</h1>
           {adaptSource && (
-            <p className="text-xs text-blue-600 mt-0.5">
+            <p className="text-xs text-brand-700 mt-0.5">
               Adapting from Google: <span className="font-medium">{adaptSource.name}</span>
             </p>
           )}
@@ -327,7 +327,7 @@ export default function MetaFlowPage() {
 
         {/* Adapt notice */}
         {adaptSource && (
-          <div className="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm text-blue-700">
+          <div className="bg-brand-50 border border-brand-200 rounded-lg px-4 py-3 text-sm text-brand-800">
             <span className="font-semibold">Adapting from Google:</span> existing headlines and descriptions will be used as reference copy. The AI agent will rewrite them in Meta's conversational style.
           </div>
         )}

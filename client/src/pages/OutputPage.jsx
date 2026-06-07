@@ -329,12 +329,12 @@ export default function OutputPage() {
             />
             <div className="flex items-center gap-3 mt-1 flex-wrap">
               {isMeta ? (
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-brand-100 text-brand-700">
                   📱 Meta
                 </span>
               ) : (
                 <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
-                  task.workflow_type === 'matchcraft' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'
+                  task.workflow_type === 'matchcraft' ? 'bg-brand-100 text-brand-700' : 'bg-brand-50 text-brand-800 border border-brand-200'
                 }`}>
                   {task.workflow_type === 'matchcraft' ? '🔗 Matchcraft' : '✏️ Manual'}
                 </span>

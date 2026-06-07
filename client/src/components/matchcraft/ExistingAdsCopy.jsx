@@ -87,13 +87,13 @@ export default function ExistingAdsCopy({ ads = [], sitelinks = [], callouts = [
           </summary>
           <div className="p-4 space-y-3">
             {Object.entries(groupedAds).map(([groupName, groupAds]) => (
-              <div key={groupName} className="border border-gray-200 rounded-lg p-3 bg-blue-50">
-                <p className="text-xs font-semibold text-blue-700 mb-3">Ad Group: {groupName} ({groupAds.length} ads)</p>
+              <div key={groupName} className="border border-brand-200 rounded-lg p-3 bg-brand-50">
+                <p className="text-xs font-semibold text-brand-700 mb-3">Ad Group: {groupName} ({groupAds.length} ads)</p>
                 <div className="space-y-3">
                   {groupAds.map((ad, i) => {
                     const adIndex = ads.indexOf(ad);
                     return (
-                    <div key={i} className="border-l-4 border-blue-200 pl-4 py-2">
+                    <div key={i} className="border-l-4 border-brand-300 pl-4 py-2">
                       <div className="flex-1">
                       <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Ad {i + 1}</p>
 
