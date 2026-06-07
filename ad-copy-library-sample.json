@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-30T18:00:00.000Z",
+  "tags": [
+    { "id": 101, "name": "Gray TV", "color": "#0ea5e9", "created_at": "2026-04-01T10:00:00" },
+    { "id": 102, "name": "Client A", "color": "#10b981", "created_at": "2026-04-05T10:00:00" },
+    { "id": 103, "name": "Client B", "color": "#f59e0b", "created_at": "2026-04-10T10:00:00" },
+    { "id": 104, "name": "Draft", "color": "#64748b", "created_at": "2026-04-15T10:00:00" }
+  ],
+  "tasks": [
+    {
+      "id": 9001,
+      "created_at": "2026-05-10T14:23:00",
+      "workflow_type": "matchcraft",
+      "order_id": "ORD-4421",
+      "segment_name": "ABC Plumbing — Emergency Services",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH",
+      "credential_id": 1,
+      "num_variants": 2,
+      "business_focus": "Local plumbing services in Austin TX",
+      "campaign_focus": "Emergency drain repair and water heater installation",
+      "ctas": "Call Now, Book Online, Get Free Quote",
+      "landing_page": "https://abcplumbing.com/emergency",
+      "notes": "Client prefers urgent/action CTAs. Avoid 'affordable' — they compete on speed not price. Reviewed and approved by client on May 12.",
+      "keywords": ["emergency plumber", "drain repair", "water heater install", "burst pipe", "plumber near me"],
+      "brief": {
+        "business_focus": "Local plumbing services in Austin TX",
+        "campaign_focus": "Emergency drain repair and water heater installation",
+        "ctas": "Call Now, Book Online, Get Free Quote",
+        "landing_page": "https://abcplumbing.com/emergency",
+        "keywords": ["emergency plumber", "drain repair", "water heater install", "burst pipe", "plumber near me"]
+      },
+      "output": {
+        "sets": [
+          {
+            "label": "A",
+            "headlines": [
+              { "text": "24/7 Emergency Plumbing", "pin": "0" },
+              { "text": "Fast Local Plumbers", "pin": "0" },
+              { "text": "Licensed & Insured", "pin": "0" },
+              { "text": "Same-Day Service", "pin": "0" },
+              { "text": "Drain Repair Experts", "pin": "0" },
+              { "text": "Water Heater Service", "pin": "0" },
+              { "text": "Free Estimates", "pin": "0" },
+              { "text": "Call For Fast Help", "pin": "0" },
+              { "text": "Trusted Local Plumbers", "pin": "0" },
+              { "text": "Pipe Repair Pros", "pin": "0" },
+              { "text": "Clog & Leak Experts", "pin": "0" },
+              { "text": "Expert Plumbing", "pin": "0" },
+              { "text": "Book Online Today", "pin": "0" },
+              { "text": "Local Plumbing Pros", "pin": "0" },
+              { "text": "Emergency Drain Repair", "pin": "0" }
+            ],
+            "descriptions": [
+              { "text": "Our licensed plumbers are available around the clock for any plumbing emergency.", "pin": "0" },
+              { "text": "Get a free estimate today. We fix drains, leaks, water heaters and more.", "pin": "0" },
+              { "text": "Trusted by local homeowners for over 20 years. Call us for fast service.", "pin": "0" },
+              { "text": "Book online or call now. Same-day service available for urgent repairs.", "pin": "0" }
+            ]
+          },
+          {
+            "label": "B",
+            "headlines": [
+              { "text": "Plumbing Help When You Need", "pin": "0" },
+              { "text": "No Job Too Big Or Small", "pin": "0" },
+              { "text": "Hot Water Heater Install", "pin": "0" },
+              { "text": "Burst Pipe Repair Fast", "pin": "0" },
+              { "text": "Plumbing Done Right", "pin": "0" },
+              { "text": "Upfront Flat-Rate Pricing", "pin": "0" },
+              { "text": "Service You Can Trust", "pin": "0" },
+              { "text": "Visit Our Website Now", "pin": "0" },
+              { "text": "Skilled Certified Plumbers", "pin": "0" },
+              { "text": "Top-Rated Plumbing Co", "pin": "0" },
+              { "text": "Quick Response Plumbers", "pin": "0" },
+              { "text": "Leak Detection Service", "pin": "0" },
+              { "text": "Sewer Line Specialists", "pin": "0" },
+              { "text": "Learn More Online", "pin": "0" },
+              { "text": "Schedule Service Today", "pin": "0" }
+            ],
+            "descriptions": [
+              { "text": "Fast, reliable plumbing for homes and businesses. Available 7 days a week.", "pin": "0" },
+              { "text": "From leaky faucets to full repiping, we handle it all. Free quotes available.", "pin": "0" },
+              { "text": "We take pride in clean, professional work. Satisfaction guaranteed every job.", "pin": "0" },
+              { "text": "Schedule your service online in minutes. Our team is ready to help you today.", "pin": "0" }
+            ]
+          }
+        ],
+        "sitelinks": [
+          {
+            "title": "Emergency Services",
+            "desc1": "We Are Available 24/7.",
+            "desc2": "Call Anytime Day Or Night",
+            "url": "https://abcplumbing.com/emergency"
+          },
+          {
+            "title": "Get A Free Estimate",
+            "desc1": "Free No-Obligation Quote.",
+            "desc2": "Online Or Over The Phone",
+            "url": "https://abcplumbing.com/estimate"
+          },
+          {
+            "title": "About Our Plumbers",
+            "desc1": "Licensed, Insured & Local.",
+            "desc2": "20+ Years Of Local Service",
+            "url": "https://abcplumbing.com/about"
+          },
+          {
+            "title": "Book Online Now",
+            "desc1": "Schedule In 2 Minutes.",
+            "desc2": "Same-Day Slots Available",
+            "url": "https://abcplumbing.com/book"
+          }
+        ],
+        "callouts": [
+          "Licensed & Insured",
+          "Same-Day Service",
+          "Free Estimates",
+          "24/7 Availability",
+          "No Hidden Fees",
+          "Local Experts"
+        ]
+      }
+    },
+    {
+      "id": 9002,
+      "created_at": "2026-05-15T09:45:00",
+      "workflow_type": "manual",
+      "order_id": null,
+      "segment_name": null,
+      "campaign_type": "GOOGLE_CONNECT_SEARCH",
+      "credential_id": 1,
+      "num_variants": 1,
+      "business_focus": "Residential HVAC repair and installation in Denver CO",
+      "campaign_focus": "Summer AC tune-up and new unit installation",
+      "ctas": "Schedule Now, Call Today, Get A Quote",
+      "landing_page": "https://coolairhvac.com/ac-service",
+      "notes": "Draft — pending client approval. They want to push the summer promo hard. Revisit headline 7.",
+      "keywords": ["AC repair", "air conditioning service", "HVAC tune-up", "new AC unit", "cooling system"],
+      "brief": {
+        "business_focus": "Residential HVAC repair and installation in Denver CO",
+        "campaign_focus": "Summer AC tune-up and new unit installation",
+        "ctas": "Schedule Now, Call Today, Get A Quote",
+        "landing_page": "https://coolairhvac.com/ac-service",
+        "keywords": ["AC repair", "air conditioning service", "HVAC tune-up", "new AC unit", "cooling system"]
+      },
+      "output": {
+        "sets": [
+          {
+            "label": "A",
+            "headlines": [
+              { "text": "AC Tune-Up This Summer", "pin": "0" },
+              { "text": "Stay Cool All Season", "pin": "0" },
+              { "text": "Licensed HVAC Experts", "pin": "0" },
+              { "text": "Fast AC Repair Service", "pin": "0" },
+              { "text": "New AC Units Installed", "pin": "0" },
+              { "text": "Same-Day HVAC Service", "pin": "0" },
+              { "text": "Summer Special Pricing", "pin": "0" },
+              { "text": "Cooling System Experts", "pin": "0" },
+              { "text": "Free AC Estimate", "pin": "0" },
+              { "text": "Trusted HVAC Company", "pin": "0" },
+              { "text": "Book Your Tune-Up Now", "pin": "0" },
+              { "text": "Energy-Efficient AC Units", "pin": "0" },
+              { "text": "Visit Us Online Today", "pin": "0" },
+              { "text": "Denver's HVAC Pros", "pin": "0" },
+              { "text": "Call For AC Help Now", "pin": "0" }
+            ],
+            "descriptions": [
+              { "text": "Keep your home cool this summer. Our HVAC techs are certified and ready to help.", "pin": "0" },
+              { "text": "AC tune-ups starting at a flat rate. Book online and get same-day availability.", "pin": "0" },
+              { "text": "New unit installations and emergency repairs. Free estimates on all services.", "pin": "0" },
+              { "text": "Serving Denver homes for 15+ years. Call now or schedule online in minutes.", "pin": "0" }
+            ]
+          }
+        ],
+        "sitelinks": [],
+        "callouts": []
+      }
+    },
+    {
+      "id": 9003,
+      "created_at": "2026-05-20T11:30:00",
+      "workflow_type": "matchcraft",
+      "order_id": "ORD-5890",
+      "segment_name": "TopRoof — Roof Replacement",
+      "campaign_type": "GOOGLE_CONNECT_PERFORMANCE_MAX",
+      "credential_id": 1,
+      "num_variants": 2,
+      "business_focus": "Residential roofing contractor in Houston TX",
+      "campaign_focus": "Storm damage roof replacement and free inspections",
+      "ctas": "Get Free Inspection, Call Now, Learn More",
+      "landing_page": "https://toproofhouston.com/storm-damage",
+      "notes": null,
+      "keywords": ["roof replacement", "storm damage roof", "roofing contractor", "free roof inspection", "new roof"],
+      "brief": {
+        "business_focus": "Residential roofing contractor in Houston TX",
+        "campaign_focus": "Storm damage roof replacement and free inspections",
+        "ctas": "Get Free Inspection, Call Now, Learn More",
+        "landing_page": "https://toproofhouston.com/storm-damage",
+        "keywords": ["roof replacement", "storm damage roof", "roofing contractor", "free roof inspection", "new roof"]
+      },
+      "output": {
+        "sets": [
+          {
+            "label": "A",
+            "headlines": [
+              { "text": "Free Roof Inspection", "pin": "0" },
+              { "text": "Storm Damage? We Can Help", "pin": "0" },
+              { "text": "Licensed Roof Contractor", "pin": "0" },
+              { "text": "Roof Replacement Experts", "pin": "0" },
+              { "text": "Houston's Top Roofers", "pin": "0" },
+              { "text": "Hail & Wind Damage Pros", "pin": "0" },
+              { "text": "Insurance Claims Assisted", "pin": "0" },
+              { "text": "Same-Day Inspections", "pin": "0" },
+              { "text": "Quality Roofing Work", "pin": "0" },
+              { "text": "New Roof Installed Fast", "pin": "0" },
+              { "text": "Certified Roofing Team", "pin": "0" },
+              { "text": "Get Your Free Quote", "pin": "0" },
+              { "text": "Protect Your Home Now", "pin": "0" },
+              { "text": "Visit Our Website", "pin": "0" },
+              { "text": "Call Us Today", "pin": "0" }
+            ],
+            "longHeadlines": [
+              { "text": "Free Storm Damage Roof Inspection — No Obligation, Same-Day Available", "pin": "0" },
+              { "text": "Houston's Trusted Roofing Contractor For Replacement & Repair", "pin": "0" },
+              { "text": "Insurance Claim Assistance Included With Every Roof Replacement", "pin": "0" },
+              { "text": "Quality Roofing Work Backed By A 10-Year Workmanship Warranty", "pin": "0" },
+              { "text": "Get A Free Estimate Online Or By Calling Our Local Houston Team", "pin": "0" }
+            ],
+            "descriptions": [
+              { "text": "Storm damage to your roof? We offer free inspections and work directly with insurance.", "pin": "0" },
+              { "text": "Certified roofers serving Houston for over 18 years. Call now for a free estimate.", "pin": "0" },
+              { "text": "Fast, clean roof replacements with premium materials. Satisfaction guaranteed.", "pin": "0" },
+              { "text": "We help you navigate your insurance claim. No out-of-pocket surprises.", "pin": "0" },
+              { "text": "Schedule your free inspection online today. Our team responds within the hour.", "pin": "0" }
+            ]
+          },
+          {
+            "label": "B",
+            "headlines": [
+              { "text": "Is Your Roof Storm Damaged?", "pin": "0" },
+              { "text": "Roof Repair & Replacement", "pin": "0" },
+              { "text": "We Work With Insurance", "pin": "0" },
+              { "text": "Trusted Houston Roofers", "pin": "0" },
+              { "text": "Protect Your Investment", "pin": "0" },
+              { "text": "10-Year Workmanship Warranty", "pin": "0" },
+              { "text": "Top-Rated Roofing Co", "pin": "0" },
+              { "text": "Fast Free Inspections", "pin": "0" },
+              { "text": "Expert Roof Assessment", "pin": "0" },
+              { "text": "Premium Roofing Materials", "pin": "0" },
+              { "text": "Financing Available", "pin": "0" },
+              { "text": "Learn More Online Today", "pin": "0" },
+              { "text": "Get Started In Minutes", "pin": "0" },
+              { "text": "Serving All Of Houston", "pin": "0" },
+              { "text": "Book Your Inspection Now", "pin": "0" }
+            ],
+            "longHeadlines": [
+              { "text": "Don't Wait On Storm Damage — Get Your Free Roof Inspection Today", "pin": "0" },
+              { "text": "We Replace & Repair Roofs Across Houston With Premium Materials", "pin": "0" },
+              { "text": "10-Year Warranty On All Workmanship — Your Home Is In Good Hands", "pin": "0" },
+              { "text": "Our Team Works Directly With Your Insurance So You Don't Have To", "pin": "0" },
+              { "text": "Financing Options Available — New Roof With No Money Down Possible", "pin": "0" }
+            ],
+            "descriptions": [
+              { "text": "Don't wait on storm damage. A free inspection today could save you thousands.", "pin": "0" },
+              { "text": "From minor repairs to full replacements, we do it all. Get your free quote online.", "pin": "0" },
+              { "text": "Our crews are fully insured and work fast to protect your home from further damage.", "pin": "0" },
+              { "text": "Flexible financing options available. New roof with low monthly payments possible.", "pin": "0" },
+              { "text": "Hundreds of 5-star reviews from Houston homeowners. See our work online.", "pin": "0" }
+            ]
+          }
+        ],
+        "sitelinks": [],
+        "callouts": []
+      }
+    },
+    {
+      "id": 9004,
+      "created_at": "2026-05-28T16:00:00",
+      "workflow_type": "manual",
+      "order_id": null,
+      "segment_name": null,
+      "campaign_type": "GOOGLE_CONNECT_SEARCH",
+      "credential_id": 1,
+      "num_variants": 1,
+      "business_focus": "Family dental practice in Phoenix AZ",
+      "campaign_focus": "New patient specials and general dentistry",
+      "ctas": "Book Online, Call Us, New Patient Special",
+      "landing_page": "https://smilebrightaz.com/new-patients",
+      "notes": "Client approved. Watch the healthcare policy checker — 'Smile Brighter' was flagged before but it's excluded now.",
+      "keywords": ["dentist near me", "family dentist", "dental cleaning", "new patient dental", "teeth cleaning Phoenix"],
+      "brief": {
+        "business_focus": "Family dental practice in Phoenix AZ",
+        "campaign_focus": "New patient specials and general dentistry",
+        "ctas": "Book Online, Call Us, New Patient Special",
+        "landing_page": "https://smilebrightaz.com/new-patients",
+        "keywords": ["dentist near me", "family dentist", "dental cleaning", "new patient dental", "teeth cleaning Phoenix"]
+      },
+      "output": {
+        "sets": [
+          {
+            "label": "A",
+            "headlines": [
+              { "text": "New Patient Special Offer", "pin": "0" },
+              { "text": "Family Dentist In Phoenix", "pin": "0" },
+              { "text": "Accepting New Patients", "pin": "0" },
+              { "text": "Smile Brighter Today", "pin": "0" },
+              { "text": "Gentle & Caring Dentistry", "pin": "0" },
+              { "text": "Book Your Cleaning Online", "pin": "0" },
+              { "text": "Trusted Local Dentist", "pin": "0" },
+              { "text": "Same-Week Appointments", "pin": "0" },
+              { "text": "Most Insurance Accepted", "pin": "0" },
+              { "text": "Kids Welcome Too", "pin": "0" },
+              { "text": "Convenient Online Booking", "pin": "0" },
+              { "text": "Affordable Dental Care", "pin": "0" },
+              { "text": "Visit Our Dental Website", "pin": "0" },
+              { "text": "5-Star Rated Practice", "pin": "0" },
+              { "text": "Call To Book Today", "pin": "0" }
+            ],
+            "descriptions": [
+              { "text": "New patients receive a special rate on their first exam and cleaning. Book online.", "pin": "0" },
+              { "text": "Caring for Phoenix families for over 12 years. Most major insurance plans accepted.", "pin": "0" },
+              { "text": "From cleanings to crowns, we offer complete family dentistry in a relaxed setting.", "pin": "0" },
+              { "text": "Easy online booking, same-week availability. Call us or schedule at our website.", "pin": "0" }
+            ]
+          }
+        ],
+        "sitelinks": [
+          {
+            "title": "New Patient Special",
+            "desc1": "First Exam & Clean Offer.",
+            "desc2": "Book Online To Redeem",
+            "url": "https://smilebrightaz.com/new-patients"
+          },
+          {
+            "title": "Our Services",
+            "desc1": "Cleanings, Crowns & More.",
+            "desc2": "Family Care All Ages",
+            "url": "https://smilebrightaz.com/services"
+          },
+          {
+            "title": "Book An Appointment",
+            "desc1": "Online Booking Available.",
+            "desc2": "Same-Week Slots Open",
+            "url": "https://smilebrightaz.com/book"
+          },
+          {
+            "title": "Insurance We Accept",
+            "desc1": "Most Major Plans Welcome.",
+            "desc2": "Ask Us About Coverage",
+            "url": "https://smilebrightaz.com/insurance"
+          }
+        ],
+        "callouts": [
+          "New Patient Specials",
+          "Most Insurance Accepted",
+          "Online Booking",
+          "Same-Week Appointments",
+          "Kids Welcome",
+          "Family Dentistry"
+        ]
+      }
+    }
+  ],
+  "task_tags": [
+    { "task_id": 9001, "tag_id": 101 },
+    { "task_id": 9002, "tag_id": 101 },
+    { "task_id": 9002, "tag_id": 104 },
+    { "task_id": 9003, "tag_id": 103 },
+    { "task_id": 9004, "tag_id": 102 }
+  ],
+  "policy_exclusions": [
+    {
+      "id": 201,
+      "rule": "Industry-Specific Restrictions",
+      "message": "Possible cosmetic/healthcare language",
+      "exclusion_text": "Smile Brighter Today",
+      "reason": "General cosmetic language for a dental practice, not a medical claim",
+      "created_at": "2026-05-28T16:30:00"
+    },
+    {
+      "id": 202,
+      "rule": "Industry-Specific Restrictions",
+      "message": "Possible healthcare reference",
+      "exclusion_text": "Dental Cleaning",
+      "reason": "Standard dental service description, not a prescription or treatment claim",
+      "created_at": "2026-05-28T16:31:00"
+    }
+  ]
+}

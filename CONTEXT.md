@@ -10,7 +10,7 @@ A web app for generating Google Ads and Meta (Facebook/Instagram) ad copy for th
 
 **Runs as a Docker container** for cross-OS compatibility. Cloud-migration-ready (Railway/Render).
 
-**Active branch:** `feature/meta-ads` (ahead of `main` which is at v1.4.0)
+**Active branch:** `feature/nav-guard` → merging to `main` at v2.1.0. `main` was tagged v2.0.0 (Meta Ads + Arctic Teal) on 2026-06-06.
 
 ---
 
@@ -345,10 +345,38 @@ Top → bottom:
 
 ## Important Constraints
 
-- **`useBlocker` is banned** — it calls `useDataRouterContext` internally, throws invariant with `<BrowserRouter>`, causes blank screen. Use `window.beforeunload` + `isDirty` state guard instead.
+- **`useBlocker` is banned** — it calls `useDataRouterContext` internally, throws invariant with `<BrowserRouter>`, causes blank screen. The replacement is the `NavGuardProvider` in `client/src/components/NavGuard.jsx` (see Navigation Guard below).
 - **node-fetch v3 is ESM-only** — cannot `require()` in CommonJS server. Use Node built-in `https`/`http` for URL fetching.
 - **Route ordering matters** — `/api/generate/meta` must be registered before `/api/generate` in Express.
 - **`startIndex` parameter** — passed to Meta prompt builder so additional variants label correctly (A,B,C → D,E...).
+
+---
+
+## Navigation Guard (v2.1.0)
+
+Warns users before discarding an in-progress brief on the three flow pages (Manual / Matchcraft / Meta).
+
+**Architecture** — `client/src/components/NavGuard.jsx`:
+- `NavGuardProvider` — wraps the routes inside `BrowserRouter`. Holds a single `dirty` boolean and attaches one `beforeunload` listener while dirty.
+- `useNavGuard()` — returns `{ dirty, setDirty, confirmNavigate }`. Use in non-owner consumers (e.g. Header).
+- `useNavGuardOwner()` — same shape, but clears `dirty` on unmount. Flow pages use this so the flag never leaks between routes.
+- `GuardedLink` — drop-in `<Link>` replacement. Renders `<a href>` so right-click "Open in new tab" still works; intercepts left-click and routes through `confirmNavigate`.
+
+**Wiring**:
+- Header logo + "Copy Library" + "+ New Task" are `GuardedLink`s.
+- Each flow page's "← Back" button calls `confirmNavigate('/new')`.
+- On any form field change → `setDirty(true)`. On successful generate → `setDirty(false)` immediately before `navigate('/output/:id')` so the redirect is silent.
+- MatchcraftFlowPage marks dirty when a segment is selected (the first real progress step).
+
+**Behavior table**:
+
+| Trigger | Dirty state | Result |
+|---|---|---|
+| Header link click | clean | silent SPA nav |
+| Header link click | dirty | `window.confirm("Leave page? Data will be lost.")` |
+| ← Back button | dirty | same confirm |
+| Refresh / tab close | dirty | native browser "Changes you made may not be saved" sheet |
+| Successful Generate | n/a | guard cleared, redirect silent |
 
 ---
 
@@ -383,10 +411,10 @@ Sortable table: Color · Name · Tags · Notes · Campaign · Date · Sets
 
 ## Current Status
 
-### v1.4.0 (main branch) ✅
+### v1.4.0 ✅
 Docker · Matchcraft workflow · Manual workflow · Copy Library · Tags · Notes · Row color coding · Inline rename · Import/Export · Generate more variations · Policy Checker · Policy Exclusions · Rewrite buttons · Export panel
 
-### feature/meta-ads (current branch) ✅
+### v2.0.0 ✅ (Meta Ads + Arctic Teal)
 - **Meta Ads** — Single Image/Video, Carousel (3–5 cards), Story & Reels
 - **Multi-variant** generation (1–5 variants) for Meta
 - **Landing page scraping** — server fetches URL, strips HTML, injects into prompt
@@ -398,6 +426,15 @@ Docker · Matchcraft workflow · Manual workflow · Copy Library · Tags · Note
 - **Notes** — explicit Save/Cancel buttons (no auto-save on blur)
 - **AI language** — no "Gemini" in UI copy
 - **Play icon** — generate buttons use triangle SVG (no ✨)
+- **STYLE_GUIDE.md** — portable Arctic Teal design system doc
+
+### v2.1.0 ✅ (Navigation Guard)
+- **NavGuardProvider** — shared `dirty` state + single `beforeunload` listener
+- **GuardedLink** — header logo, Copy Library, + New Task all confirm before discarding work
+- **useNavGuardOwner** — flow pages clear dirty on unmount, no cross-route leak
+- Confirm dialog ("Leave page? Data will be lost.") fires on: header nav, ← Back button, in-app routing
+- Native browser sheet fires on: tab close / refresh
+- Successful generate clears the guard before redirect — output page loads silently
 
 ## Known Issues
 

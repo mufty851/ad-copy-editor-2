@@ -1,0 +1,1168 @@
+{
+  "version": 1,
+  "exported_at": "2026-06-06T10:00:00.000Z",
+  "tags": [
+    { "id": 201, "name": "Gray TV",   "color": "#0ea5e9", "created_at": "2026-01-01T00:00:00" },
+    { "id": 202, "name": "Client A",  "color": "#10b981", "created_at": "2026-01-01T00:00:00" },
+    { "id": 203, "name": "Client B",  "color": "#f59e0b", "created_at": "2026-01-01T00:00:00" },
+    { "id": 204, "name": "Draft",     "color": "#64748b", "created_at": "2026-01-01T00:00:00" },
+    { "id": 205, "name": "Approved",  "color": "#10b981", "created_at": "2026-01-01T00:00:00" },
+    { "id": 206, "name": "Revision",  "color": "#ef4444", "created_at": "2026-01-01T00:00:00" },
+    { "id": 207, "name": "Client C",  "color": "#8b5cf6", "created_at": "2026-01-01T00:00:00" },
+    { "id": 208, "name": "Seasonal",  "color": "#ec4899", "created_at": "2026-01-01T00:00:00" }
+  ],
+  "tasks": [
+    {
+      "id": 8001, "created_at": "2026-01-05T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1001", "segment_name": "ABC Plumbing — Emergency Services",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 2,
+      "business_focus": "Local plumbing in Austin TX", "campaign_focus": "Emergency drain repair",
+      "ctas": "Call Now, Book Online", "landing_page": "https://abcplumbing.com/emergency",
+      "notes": "Client prefers urgency CTAs. Approved May 12.",
+      "keywords": ["emergency plumber", "drain repair", "plumber near me"],
+      "brief": { "business_focus": "Local plumbing in Austin TX", "campaign_focus": "Emergency drain repair", "ctas": "Call Now, Book Online", "landing_page": "https://abcplumbing.com/emergency", "keywords": ["emergency plumber"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"24/7 Emergency Plumbing","pin":"0"},{"text":"Fast Local Plumbers","pin":"0"},
+          {"text":"Licensed & Insured","pin":"0"},{"text":"Same-Day Service","pin":"0"},
+          {"text":"Drain Repair Experts","pin":"0"},{"text":"Water Heater Service","pin":"0"},
+          {"text":"Free Estimates","pin":"0"},{"text":"Call For Fast Help","pin":"0"},
+          {"text":"Trusted Local Plumbers","pin":"0"},{"text":"Pipe Repair Pros","pin":"0"},
+          {"text":"Clog & Leak Experts","pin":"0"},{"text":"Expert Plumbing","pin":"0"},
+          {"text":"Book Online Today","pin":"0"},{"text":"Local Plumbing Pros","pin":"0"},
+          {"text":"Emergency Drain Repair","pin":"0"}
+        ], "descriptions": [
+          {"text":"Our licensed plumbers are available around the clock for any plumbing emergency.","pin":"0"},
+          {"text":"Get a free estimate today. We fix drains, leaks, water heaters and more.","pin":"0"},
+          {"text":"Trusted by local homeowners for over 20 years. Call us for fast service.","pin":"0"},
+          {"text":"Book online or call now. Same-day service available for urgent repairs.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8002, "created_at": "2026-01-08T10:30:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "Cool Air HVAC — Summer AC",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "HVAC installation and repair in Dallas TX", "campaign_focus": "Summer AC tune-up specials",
+      "ctas": "Schedule Now, Get Quote", "landing_page": "https://coolair.com/ac-service",
+      "notes": "Summer push — expires Aug 31. Emphasize $49 tune-up deal.",
+      "keywords": ["AC repair", "air conditioning service", "HVAC near me"],
+      "brief": { "business_focus": "HVAC Dallas TX", "campaign_focus": "Summer AC tune-up", "ctas": "Schedule Now", "landing_page": "https://coolair.com/ac-service", "keywords": ["AC repair"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"$49 AC Tune-Up Special","pin":"0"},{"text":"Stay Cool This Summer","pin":"0"},
+          {"text":"Expert HVAC Technicians","pin":"0"},{"text":"Same-Day AC Service","pin":"0"},
+          {"text":"Licensed & Certified","pin":"0"},{"text":"All Brands Serviced","pin":"0"},
+          {"text":"Free System Inspection","pin":"0"},{"text":"Beat The Summer Heat","pin":"0"},
+          {"text":"Trusted HVAC Experts","pin":"0"},{"text":"Fast AC Repairs","pin":"0"},
+          {"text":"Schedule Online Today","pin":"0"},{"text":"AC Installation Pros","pin":"0"},
+          {"text":"Affordable HVAC Service","pin":"0"},{"text":"Cool Home Guaranteed","pin":"0"},
+          {"text":"Dallas HVAC Experts","pin":"0"}
+        ], "descriptions": [
+          {"text":"Book your $49 AC tune-up today and stay comfortable all summer long.","pin":"0"},
+          {"text":"Our certified HVAC techs service all brands. Same-day appointments available.","pin":"0"},
+          {"text":"Don't wait for a breakdown. Schedule preventive maintenance and save money.","pin":"0"},
+          {"text":"Serving Dallas homeowners for 15 years. Get your free system inspection now.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8003, "created_at": "2026-01-12T08:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1003", "segment_name": "TopRoof Roofing — Storm Damage",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Roof repair and replacement in Houston TX", "campaign_focus": "Storm damage repair",
+      "ctas": "Get Free Inspection, Call Now", "landing_page": "https://toproof.com/storm",
+      "notes": "Storm season campaign. Insurance claim assistance is a key differentiator.",
+      "keywords": ["roof repair", "storm damage", "roofing contractor"],
+      "brief": { "business_focus": "Roofing Houston TX", "campaign_focus": "Storm damage", "ctas": "Get Free Inspection", "landing_page": "https://toproof.com/storm", "keywords": ["roof repair"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Free Storm Damage Inspection","pin":"0"},{"text":"Insurance Claims Assisted","pin":"0"},
+          {"text":"Licensed Roofing Pros","pin":"0"},{"text":"Hail & Wind Repair Experts","pin":"0"},
+          {"text":"Same-Day Inspections","pin":"0"},{"text":"Quality Roof Repairs","pin":"0"},
+          {"text":"Protect Your Home Now","pin":"0"},{"text":"Houston Roofing Experts","pin":"0"},
+          {"text":"Free Roof Estimate","pin":"0"},{"text":"All Roofing Brands","pin":"0"},
+          {"text":"Storm Ready Roofing","pin":"0"},{"text":"Trusted & Certified","pin":"0"},
+          {"text":"Fast Roof Repairs","pin":"0"},{"text":"Residential Roofing","pin":"0"},
+          {"text":"Call For Inspection","pin":"0"}
+        ], "descriptions": [
+          {"text":"Got storm damage? Our experts inspect, document, and file your insurance claim.","pin":"0"},
+          {"text":"Free roof inspections by certified professionals. Get your estimate today.","pin":"0"},
+          {"text":"We work directly with insurance companies to make the repair process easy.","pin":"0"},
+          {"text":"Serving Houston homeowners since 2005. Call now for a free assessment.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8004, "created_at": "2026-01-15T11:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "SmileBright Dental — New Patients",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Family dental practice in Phoenix AZ", "campaign_focus": "Attract new patients",
+      "ctas": "Book Appointment, Call Us", "landing_page": "https://smilebrightaz.com/new-patient",
+      "notes": "Avoid superlative claims per policy. Focus on family-friendly and convenience.",
+      "keywords": ["dentist near me", "family dentist", "dental checkup"],
+      "brief": { "business_focus": "Family dentist Phoenix AZ", "campaign_focus": "New patients", "ctas": "Book Appointment", "landing_page": "https://smilebrightaz.com/new-patient", "keywords": ["dentist near me"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Accepting New Patients","pin":"0"},{"text":"Family-Friendly Dentist","pin":"0"},
+          {"text":"Gentle Dental Care","pin":"0"},{"text":"Evening & Weekend Hours","pin":"0"},
+          {"text":"All Ages Welcome","pin":"0"},{"text":"Convenient Online Booking","pin":"0"},
+          {"text":"Most Insurance Accepted","pin":"0"},{"text":"Comfortable Dental Office","pin":"0"},
+          {"text":"Trusted Phoenix Dentist","pin":"0"},{"text":"Comprehensive Dental Care","pin":"0"},
+          {"text":"Book Your Visit Online","pin":"0"},{"text":"New Patient Welcome Offer","pin":"0"},
+          {"text":"Modern Dental Technology","pin":"0"},{"text":"Friendly Dental Team","pin":"0"},
+          {"text":"Flexible Appointment Times","pin":"0"}
+        ], "descriptions": [
+          {"text":"Our friendly team makes dental visits comfortable for the whole family.","pin":"0"},
+          {"text":"Open evenings and Saturdays. Book online in minutes and see us this week.","pin":"0"},
+          {"text":"We accept most major insurance plans. New patient offer available now.","pin":"0"},
+          {"text":"Modern equipment, gentle care, and a welcoming team you'll love. Book today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8005, "created_at": "2026-01-18T14:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1005", "segment_name": "LawnPerfect — Lawn Care Service",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Lawn care and landscaping in Nashville TN", "campaign_focus": "Weekly lawn maintenance",
+      "ctas": "Get Quote, Book Now", "landing_page": "https://lawnperfect.com/quote",
+      "notes": null,
+      "keywords": ["lawn care", "landscaping", "grass cutting"],
+      "brief": { "business_focus": "Lawn care Nashville TN", "campaign_focus": "Weekly maintenance", "ctas": "Get Quote", "landing_page": "https://lawnperfect.com/quote", "keywords": ["lawn care"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Weekly Lawn Care Service","pin":"0"},{"text":"Professional Landscaping","pin":"0"},
+          {"text":"Free Lawn Estimates","pin":"0"},{"text":"Reliable & On Time","pin":"0"},
+          {"text":"Trusted Local Lawn Pros","pin":"0"},{"text":"Mowing & Edging Experts","pin":"0"},
+          {"text":"Licensed & Insured Crew","pin":"0"},{"text":"Seasonal Packages Available","pin":"0"},
+          {"text":"Book Online Instantly","pin":"0"},{"text":"Nashville Lawn Experts","pin":"0"},
+          {"text":"Fertilization & Weed Control","pin":"0"},{"text":"Custom Lawn Plans","pin":"0"},
+          {"text":"Satisfaction Guaranteed","pin":"0"},{"text":"Get A Free Quote Today","pin":"0"},
+          {"text":"Year-Round Lawn Care","pin":"0"}
+        ], "descriptions": [
+          {"text":"Let us handle your lawn so you can enjoy your weekends. Free estimates available.","pin":"0"},
+          {"text":"Professional mowing, edging, and fertilization for a perfect lawn every week.","pin":"0"},
+          {"text":"Reliable service with online booking and flexible scheduling. No contracts required.","pin":"0"},
+          {"text":"Trusted by hundreds of Nashville homeowners. Get your free quote today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8006, "created_at": "2026-01-22T09:30:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "QuickFix Auto — Oil Change & Tires",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Auto repair shop in Columbus OH", "campaign_focus": "Oil change and tire specials",
+      "ctas": "Schedule Now, Call Us", "landing_page": "https://quickfixauto.com/services",
+      "notes": "Emphasize speed — under 30 min oil change is their main selling point.",
+      "keywords": ["oil change", "tire rotation", "auto repair near me"],
+      "brief": { "business_focus": "Auto repair Columbus OH", "campaign_focus": "Oil change and tires", "ctas": "Schedule Now", "landing_page": "https://quickfixauto.com/services", "keywords": ["oil change"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Oil Change Under 30 Min","pin":"0"},{"text":"Fast Auto Service","pin":"0"},
+          {"text":"Tire Rotation & Balance","pin":"0"},{"text":"No Appointment Needed","pin":"0"},
+          {"text":"Trusted Auto Technicians","pin":"0"},{"text":"All Makes & Models","pin":"0"},
+          {"text":"Affordable Oil Changes","pin":"0"},{"text":"Quick & Reliable Service","pin":"0"},
+          {"text":"Columbus Auto Experts","pin":"0"},{"text":"Tire Sales & Service","pin":"0"},
+          {"text":"Schedule Online Today","pin":"0"},{"text":"Multi-Point Inspection","pin":"0"},
+          {"text":"Certified Mechanics","pin":"0"},{"text":"Walk-Ins Welcome","pin":"0"},
+          {"text":"Save On Auto Service","pin":"0"}
+        ], "descriptions": [
+          {"text":"In and out in under 30 minutes. No appointment needed for oil changes.","pin":"0"},
+          {"text":"Our certified techs handle oil changes, tires, brakes, and more at fair prices.","pin":"0"},
+          {"text":"Walk-ins always welcome. Most services completed while you wait.","pin":"0"},
+          {"text":"Schedule online or call ahead. Serving Columbus drivers since 2010.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8007, "created_at": "2026-01-25T13:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1007", "segment_name": "PetPal Vet Clinic — Annual Checkups",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Veterinary clinic in Seattle WA", "campaign_focus": "Annual wellness visits",
+      "ctas": "Book Online, Call Now", "landing_page": "https://petpalvet.com/wellness",
+      "notes": "Emphasize affordable wellness plans. Client wants to reduce ER visits messaging.",
+      "keywords": ["vet near me", "veterinarian", "pet checkup", "dog vet"],
+      "brief": { "business_focus": "Vet clinic Seattle WA", "campaign_focus": "Annual wellness", "ctas": "Book Online", "landing_page": "https://petpalvet.com/wellness", "keywords": ["vet near me"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Caring for Pets in Seattle","pin":"0"},{"text":"Annual Wellness Visits","pin":"0"},
+          {"text":"Affordable Pet Care Plans","pin":"0"},{"text":"Experienced Veterinarians","pin":"0"},
+          {"text":"Dogs Cats & More","pin":"0"},{"text":"Online Appointment Booking","pin":"0"},
+          {"text":"Preventive Pet Health","pin":"0"},{"text":"Trusted Local Vet Clinic","pin":"0"},
+          {"text":"Gentle & Caring Staff","pin":"0"},{"text":"Vaccination & Exams","pin":"0"},
+          {"text":"Pet Wellness Programs","pin":"0"},{"text":"New Patient Welcome","pin":"0"},
+          {"text":"Modern Veterinary Care","pin":"0"},{"text":"Same-Day Appointments","pin":"0"},
+          {"text":"Book Your Pet's Visit","pin":"0"}
+        ], "descriptions": [
+          {"text":"Keep your pet healthy year-round with our affordable wellness visit packages.","pin":"0"},
+          {"text":"Our experienced vets provide compassionate care for dogs, cats, and small animals.","pin":"0"},
+          {"text":"Annual exams, vaccinations, and preventive care all in one convenient location.","pin":"0"},
+          {"text":"Book online in minutes. New patients always welcome at PetPal Vet Clinic.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8008, "created_at": "2026-01-28T10:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "CleanSweep Cleaning — Residential",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Residential cleaning service in Denver CO", "campaign_focus": "Weekly and bi-weekly home cleaning",
+      "ctas": "Get Quote, Book Online", "landing_page": "https://cleansweepco.com",
+      "notes": "Client wants eco-friendly messaging front and center.",
+      "keywords": ["house cleaning", "cleaning service", "maid service"],
+      "brief": { "business_focus": "Cleaning service Denver CO", "campaign_focus": "Residential cleaning", "ctas": "Get Quote", "landing_page": "https://cleansweepco.com", "keywords": ["house cleaning"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Eco-Friendly Home Cleaning","pin":"0"},{"text":"Green Cleaning Products","pin":"0"},
+          {"text":"Professional Housecleaners","pin":"0"},{"text":"Weekly & Bi-Weekly Plans","pin":"0"},
+          {"text":"Trusted & Insured Staff","pin":"0"},{"text":"Flexible Scheduling","pin":"0"},
+          {"text":"Online Booking Available","pin":"0"},{"text":"Satisfaction Guaranteed","pin":"0"},
+          {"text":"Serving Denver Since 2015","pin":"0"},{"text":"Safe For Kids & Pets","pin":"0"},
+          {"text":"Background-Checked Cleaners","pin":"0"},{"text":"Custom Cleaning Plans","pin":"0"},
+          {"text":"Get A Free Estimate","pin":"0"},{"text":"Reliable Denver Cleaners","pin":"0"},
+          {"text":"Book Your First Clean","pin":"0"}
+        ], "descriptions": [
+          {"text":"We use only eco-friendly, non-toxic products — safe for your family and pets.","pin":"0"},
+          {"text":"Professional, background-checked cleaners on a schedule that works for you.","pin":"0"},
+          {"text":"Get a free quote online in minutes. Weekly, bi-weekly, and one-time cleans available.","pin":"0"},
+          {"text":"Serving Denver homes since 2015. 100% satisfaction guaranteed on every visit.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8009, "created_at": "2026-02-01T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1009", "segment_name": "BrightHome Electric — Panel Upgrades",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Electrical contractor in Atlanta GA", "campaign_focus": "Panel upgrades and EV charger install",
+      "ctas": "Get Free Quote, Call Now", "landing_page": "https://brighthomeelectric.com",
+      "notes": "EV charger installs trending — push that angle for Q1.",
+      "keywords": ["electrician", "panel upgrade", "EV charger installation", "electrical repair"],
+      "brief": { "business_focus": "Electrician Atlanta GA", "campaign_focus": "Panel upgrades", "ctas": "Get Free Quote", "landing_page": "https://brighthomeelectric.com", "keywords": ["electrician"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Electrical Panel Upgrades","pin":"0"},{"text":"EV Charger Installation","pin":"0"},
+          {"text":"Licensed Electricians","pin":"0"},{"text":"Free Electrical Estimates","pin":"0"},
+          {"text":"Safe & Up To Code","pin":"0"},{"text":"Same-Day Service Available","pin":"0"},
+          {"text":"Residential & Commercial","pin":"0"},{"text":"Trusted Atlanta Electricians","pin":"0"},
+          {"text":"Home Wiring Experts","pin":"0"},{"text":"24/7 Emergency Electric","pin":"0"},
+          {"text":"All Electrical Services","pin":"0"},{"text":"Breaker & Panel Repair","pin":"0"},
+          {"text":"Outlet & Switch Installs","pin":"0"},{"text":"Atlanta Electric Pros","pin":"0"},
+          {"text":"Get Your Free Quote","pin":"0"}
+        ], "descriptions": [
+          {"text":"Upgrade your electrical panel safely. Our licensed electricians handle all permits.","pin":"0"},
+          {"text":"Install a Level 2 EV charger at home. Fast, professional, and up to code.","pin":"0"},
+          {"text":"From panel upgrades to full rewires, we handle all residential electrical work.","pin":"0"},
+          {"text":"Get a free estimate from a trusted Atlanta electrician. Call or book online today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8010, "created_at": "2026-02-05T11:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "FitLife Gym — New Memberships",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Local fitness gym in Portland OR", "campaign_focus": "New Year membership drive",
+      "ctas": "Join Now, Get Free Trial", "landing_page": "https://fitlifegym.com/join",
+      "notes": "Jan-Feb new year campaign. $0 joining fee promo ends Feb 28.",
+      "keywords": ["gym near me", "fitness membership", "workout gym"],
+      "brief": { "business_focus": "Gym Portland OR", "campaign_focus": "New membership", "ctas": "Join Now", "landing_page": "https://fitlifegym.com/join", "keywords": ["gym near me"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"No Joining Fee This Month","pin":"0"},{"text":"Start Your Fitness Journey","pin":"0"},
+          {"text":"State-of-the-Art Equipment","pin":"0"},{"text":"Expert Personal Trainers","pin":"0"},
+          {"text":"Group Classes Included","pin":"0"},{"text":"Open 24/7","pin":"0"},
+          {"text":"Flexible Membership Plans","pin":"0"},{"text":"Free 7-Day Trial Pass","pin":"0"},
+          {"text":"Portland Fitness Community","pin":"0"},{"text":"All Fitness Levels Welcome","pin":"0"},
+          {"text":"Sauna & Cardio Included","pin":"0"},{"text":"Cancel Anytime","pin":"0"},
+          {"text":"Join FitLife Today","pin":"0"},{"text":"Achieve Your Goals","pin":"0"},
+          {"text":"Gym Near You In Portland","pin":"0"}
+        ], "descriptions": [
+          {"text":"Join this month with $0 joining fee and unlimited access to all equipment and classes.","pin":"0"},
+          {"text":"300+ pieces of cardio and strength equipment, group classes, and personal trainers.","pin":"0"},
+          {"text":"Flexible month-to-month memberships — no long-term commitment required.","pin":"0"},
+          {"text":"Get your free 7-day trial pass today and see why Portland loves FitLife.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8011, "created_at": "2026-02-08T13:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1011", "segment_name": "WestEnd Windows — Replacement Windows",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Window and door replacement in Minneapolis MN", "campaign_focus": "Energy-efficient window replacements",
+      "ctas": "Get Free Quote, Schedule Consult", "landing_page": "https://westendwindows.com",
+      "notes": "Energy savings angle resonates in cold climate. Mention 30% energy tax credit.",
+      "keywords": ["window replacement", "energy efficient windows", "new windows"],
+      "brief": { "business_focus": "Window replacement Minneapolis MN", "campaign_focus": "Energy-efficient windows", "ctas": "Get Free Quote", "landing_page": "https://westendwindows.com", "keywords": ["window replacement"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Energy-Efficient Windows","pin":"0"},{"text":"30% Tax Credit Available","pin":"0"},
+          {"text":"Professional Installation","pin":"0"},{"text":"Free In-Home Estimates","pin":"0"},
+          {"text":"Cut Your Heating Bills","pin":"0"},{"text":"Triple-Pane Options","pin":"0"},
+          {"text":"Licensed Window Installers","pin":"0"},{"text":"Trusted MN Window Pros","pin":"0"},
+          {"text":"All Window Styles Available","pin":"0"},{"text":"Custom Sizing Available","pin":"0"},
+          {"text":"Lifetime Warranty Option","pin":"0"},{"text":"Same-Week Installation","pin":"0"},
+          {"text":"New Doors & Windows","pin":"0"},{"text":"Book A Free Consult","pin":"0"},
+          {"text":"Minneapolis Window Experts","pin":"0"}
+        ], "descriptions": [
+          {"text":"Upgrade to energy-efficient windows and qualify for a 30% federal tax credit.","pin":"0"},
+          {"text":"Cut heating costs by up to 40% with triple-pane windows installed by our experts.","pin":"0"},
+          {"text":"Free in-home estimates with no pressure. Professional install, lifetime warranty.","pin":"0"},
+          {"text":"Serving Minneapolis homeowners since 2001. Get your free quote today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8012, "created_at": "2026-02-12T09:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "GoldStar Realty — Home Buyers",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Real estate agency in Las Vegas NV", "campaign_focus": "First-time home buyers",
+      "ctas": "Search Homes, Call Agent", "landing_page": "https://goldstarrealty.com/buy",
+      "notes": "First-time buyer focus. FHA loan expertise is a differentiator.",
+      "keywords": ["homes for sale", "real estate agent", "buy a home"],
+      "brief": { "business_focus": "Real estate Las Vegas NV", "campaign_focus": "Home buyers", "ctas": "Search Homes", "landing_page": "https://goldstarrealty.com/buy", "keywords": ["homes for sale"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Find Your Dream Home","pin":"0"},{"text":"First-Time Buyer Experts","pin":"0"},
+          {"text":"FHA Loan Specialists","pin":"0"},{"text":"Hundreds of Listings","pin":"0"},
+          {"text":"Local Real Estate Pros","pin":"0"},{"text":"Free Buyer Consultation","pin":"0"},
+          {"text":"Las Vegas Homes For Sale","pin":"0"},{"text":"Trusted Realty Team","pin":"0"},
+          {"text":"Search New Listings Daily","pin":"0"},{"text":"No Hidden Fees","pin":"0"},
+          {"text":"Work With A Top Agent","pin":"0"},{"text":"Get Pre-Qualified Today","pin":"0"},
+          {"text":"Move In 60 Days","pin":"0"},{"text":"Start Your Home Search","pin":"0"},
+          {"text":"We Handle Everything","pin":"0"}
+        ], "descriptions": [
+          {"text":"Our agents specialize in first-time buyers and FHA loans. We make it easy.","pin":"0"},
+          {"text":"Browse hundreds of Las Vegas listings and tour homes on your schedule.","pin":"0"},
+          {"text":"From offer to closing, we guide you every step of the way. Free consultation.","pin":"0"},
+          {"text":"Over 500 home sales and counting. Let GoldStar find your perfect home today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8013, "created_at": "2026-02-15T10:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1013", "segment_name": "ProPaint Pros — Interior Painting",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Painting contractor in Charlotte NC", "campaign_focus": "Interior home painting",
+      "ctas": "Get Free Quote, Call Now", "landing_page": "https://propaintpros.com",
+      "notes": "Low VOC / eco paint option should be mentioned. Typical job 2–3 days.",
+      "keywords": ["interior painting", "house painters", "painting contractor"],
+      "brief": { "business_focus": "Painting Charlotte NC", "campaign_focus": "Interior painting", "ctas": "Get Free Quote", "landing_page": "https://propaintpros.com", "keywords": ["interior painting"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Interior Painting Experts","pin":"0"},{"text":"Low-VOC Paint Options","pin":"0"},
+          {"text":"Licensed Painting Pros","pin":"0"},{"text":"Free Color Consultation","pin":"0"},
+          {"text":"Clean & Professional Work","pin":"0"},{"text":"All Rooms & Surfaces","pin":"0"},
+          {"text":"Fast 2-Day Projects","pin":"0"},{"text":"Trusted Charlotte Painters","pin":"0"},
+          {"text":"Premium Paint Brands","pin":"0"},{"text":"No-Mess Guarantee","pin":"0"},
+          {"text":"Get A Free Estimate","pin":"0"},{"text":"Fully Insured Crew","pin":"0"},
+          {"text":"Transform Your Home","pin":"0"},{"text":"Book A Free Walkthrough","pin":"0"},
+          {"text":"Charlotte's Trusted Painters","pin":"0"}
+        ], "descriptions": [
+          {"text":"Professional interior painting with low-VOC paints — safe for your family.","pin":"0"},
+          {"text":"Most interior projects completed in 2 to 3 days with zero mess left behind.","pin":"0"},
+          {"text":"Free color consultation and on-site estimate. We handle prep, paint, and cleanup.","pin":"0"},
+          {"text":"Fully insured and trusted by Charlotte homeowners. Get your free quote today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8014, "created_at": "2026-02-18T11:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "SunRise Solar — Home Solar Install",
+      "campaign_type": "GOOGLE_CONNECT_PERFORMANCE_MAX", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Solar panel installation in San Diego CA", "campaign_focus": "Residential solar for homeowners",
+      "ctas": "Get Free Quote, See Savings", "landing_page": "https://sunrisesolar.com/quote",
+      "notes": "ITC 30% tax credit should be mentioned. Avg payback 6 years in SD.",
+      "keywords": ["solar panels", "home solar", "solar installation", "solar energy"],
+      "brief": { "business_focus": "Solar San Diego CA", "campaign_focus": "Home solar install", "ctas": "Get Free Quote", "landing_page": "https://sunrisesolar.com/quote", "keywords": ["solar panels"] },
+      "output": { "sets": [
+        { "label": "A",
+          "headlines": [
+            {"text":"Go Solar & Save 30%","pin":"0"},{"text":"Federal Tax Credit Available","pin":"0"},
+            {"text":"Free Solar Consultation","pin":"0"},{"text":"San Diego Solar Experts","pin":"0"},
+            {"text":"Zero Down Financing","pin":"0"},{"text":"Cut Your Electric Bill","pin":"0"},
+            {"text":"Licensed Solar Installers","pin":"0"},{"text":"25-Year Panel Warranty","pin":"0"},
+            {"text":"Home Solar Made Simple","pin":"0"},{"text":"Get Your Free Savings Est.","pin":"0"},
+            {"text":"Top-Rated Solar Company","pin":"0"},{"text":"Local Solar Experts","pin":"0"},
+            {"text":"6-Year Average Payback","pin":"0"},{"text":"Trusted By Homeowners","pin":"0"},
+            {"text":"Solar Panels For Less","pin":"0"}
+          ],
+          "long_headlines": [
+            {"text":"Switch to solar and cut your electricity bill by up to 80%","pin":"0"},
+            {"text":"Get a free solar estimate from San Diego's top-rated installers","pin":"0"},
+            {"text":"Qualify for the 30% federal solar tax credit before it changes","pin":"0"},
+            {"text":"Zero down financing available — start saving from day one","pin":"0"},
+            {"text":"25-year panel warranty backed by the most trusted solar brands","pin":"0"}
+          ],
+          "descriptions": [
+            {"text":"Get a free solar estimate and see exactly how much you can save each month.","pin":"0"},
+            {"text":"San Diego homeowners save an average of $150/month after going solar.","pin":"0"},
+            {"text":"30% federal tax credit plus zero down financing makes solar affordable now.","pin":"0"},
+            {"text":"Licensed, local installers with 500+ San Diego installations completed.","pin":"0"},
+            {"text":"25-year panel warranty, 10-year labor warranty. We stand behind our work.","pin":"0"}
+          ]
+        }
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8015, "created_at": "2026-02-22T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1015", "segment_name": "DrainMaster — Drain Cleaning",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Drain and sewer cleaning in Chicago IL", "campaign_focus": "Clogged drain emergency service",
+      "ctas": "Call Now, Book Online", "landing_page": "https://drainmasterchicago.com",
+      "notes": null,
+      "keywords": ["drain cleaning", "clogged drain", "sewer cleaning"],
+      "brief": { "business_focus": "Drain cleaning Chicago IL", "campaign_focus": "Emergency drain service", "ctas": "Call Now", "landing_page": "https://drainmasterchicago.com", "keywords": ["drain cleaning"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"24/7 Drain Cleaning","pin":"0"},{"text":"Same-Day Drain Service","pin":"0"},
+          {"text":"Clogged Drain Experts","pin":"0"},{"text":"Sewer Line Specialists","pin":"0"},
+          {"text":"Flat-Rate Pricing","pin":"0"},{"text":"No Hidden Fees","pin":"0"},
+          {"text":"Licensed Drain Techs","pin":"0"},{"text":"Camera Inspection Available","pin":"0"},
+          {"text":"Chicago Drain Pros","pin":"0"},{"text":"Hydro Jetting Service","pin":"0"},
+          {"text":"Fast Clog Removal","pin":"0"},{"text":"Residential & Commercial","pin":"0"},
+          {"text":"Book Online 24/7","pin":"0"},{"text":"Call For Fast Service","pin":"0"},
+          {"text":"Trusted Drain Cleaning","pin":"0"}
+        ], "descriptions": [
+          {"text":"Clogged drain? Our expert techs arrive fast with all the tools needed to fix it.","pin":"0"},
+          {"text":"Flat-rate pricing, no surprises. Licensed and insured drain specialists.","pin":"0"},
+          {"text":"Camera inspection finds the exact problem. Hydro jetting clears it for good.","pin":"0"},
+          {"text":"Available 24/7 for emergencies. Serving all Chicago neighborhoods since 2008.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8016, "created_at": "2026-02-25T14:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "IronFence — Fence Installation",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Fence company in Tampa FL", "campaign_focus": "Residential fence installation",
+      "ctas": "Get Free Quote, View Gallery", "landing_page": "https://ironfencetampa.com",
+      "notes": "Wood, vinyl, and aluminum all available. Push aluminum for hurricane resistance.",
+      "keywords": ["fence installation", "privacy fence", "fence company"],
+      "brief": { "business_focus": "Fence company Tampa FL", "campaign_focus": "Fence installation", "ctas": "Get Free Quote", "landing_page": "https://ironfencetampa.com", "keywords": ["fence installation"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Fence Installation Experts","pin":"0"},{"text":"Wood Vinyl & Aluminum","pin":"0"},
+          {"text":"Hurricane-Rated Fencing","pin":"0"},{"text":"Free Fence Estimates","pin":"0"},
+          {"text":"Licensed Fence Installers","pin":"0"},{"text":"Privacy & Security Fencing","pin":"0"},
+          {"text":"Tampa Fence Company","pin":"0"},{"text":"Pool & Yard Fencing","pin":"0"},
+          {"text":"Same-Week Installation","pin":"0"},{"text":"Custom Fence Designs","pin":"0"},
+          {"text":"Trusted Local Fence Pros","pin":"0"},{"text":"View Our Project Gallery","pin":"0"},
+          {"text":"Affordable Fence Options","pin":"0"},{"text":"Get Your Quote Today","pin":"0"},
+          {"text":"Fully Insured Crew","pin":"0"}
+        ], "descriptions": [
+          {"text":"Aluminum, wood, and vinyl fencing installed by licensed pros in Tampa FL.","pin":"0"},
+          {"text":"Hurricane-rated aluminum fencing is durable, low-maintenance, and stylish.","pin":"0"},
+          {"text":"View our gallery of completed projects. Get a free estimate in 24 hours.","pin":"0"},
+          {"text":"Trusted by Tampa homeowners for 12 years. Quality fencing at fair prices.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8017, "created_at": "2026-03-01T10:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1017", "segment_name": "ClearVision Optometry — Eye Exams",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Optometry practice in Raleigh NC", "campaign_focus": "Annual eye exams",
+      "ctas": "Book Exam, Call Us", "landing_page": "https://clearvisionoptometry.com",
+      "notes": "Insurance accepted — VSP and EyeMed. Kids exam promotions in back-to-school.",
+      "keywords": ["eye exam", "optometrist near me", "contact lenses", "glasses"],
+      "brief": { "business_focus": "Optometry Raleigh NC", "campaign_focus": "Eye exams", "ctas": "Book Exam", "landing_page": "https://clearvisionoptometry.com", "keywords": ["eye exam"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Annual Eye Exams Available","pin":"0"},{"text":"VSP & EyeMed Accepted","pin":"0"},
+          {"text":"Glasses & Contact Fittings","pin":"0"},{"text":"Same-Day Appointments","pin":"0"},
+          {"text":"Family Eye Care","pin":"0"},{"text":"Kids Eye Exams Welcome","pin":"0"},
+          {"text":"Modern Eye Exam Tech","pin":"0"},{"text":"Raleigh Optometrists","pin":"0"},
+          {"text":"Wide Eyewear Selection","pin":"0"},{"text":"Contact Lens Specialists","pin":"0"},
+          {"text":"Book Online In Minutes","pin":"0"},{"text":"No Referral Required","pin":"0"},
+          {"text":"Digital Eye Strain Help","pin":"0"},{"text":"Evening Hours Available","pin":"0"},
+          {"text":"Trusted Raleigh Eye Care","pin":"0"}
+        ], "descriptions": [
+          {"text":"Book your annual eye exam online. We accept VSP, EyeMed, and most major plans.","pin":"0"},
+          {"text":"Comprehensive exams for the whole family. Kids are always welcome.","pin":"0"},
+          {"text":"Choose from hundreds of frames or update your contact lens prescription today.","pin":"0"},
+          {"text":"Modern equipment, experienced optometrists, and same-day appointments available.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8018, "created_at": "2026-03-04T11:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "PrimePest Control — Termite & Ants",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Pest control in Orlando FL", "campaign_focus": "Termite inspection and treatment",
+      "ctas": "Get Free Inspection, Call Now", "landing_page": "https://primepest.com/termite",
+      "notes": "Termite warranty is 1 year with re-treatment guarantee — mention it.",
+      "keywords": ["termite inspection", "pest control", "termite treatment", "ant control"],
+      "brief": { "business_focus": "Pest control Orlando FL", "campaign_focus": "Termite treatment", "ctas": "Get Free Inspection", "landing_page": "https://primepest.com/termite", "keywords": ["termite inspection"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Free Termite Inspection","pin":"0"},{"text":"1-Year Treatment Warranty","pin":"0"},
+          {"text":"Licensed Pest Pros","pin":"0"},{"text":"Same-Day Service Available","pin":"0"},
+          {"text":"Termite & Ant Experts","pin":"0"},{"text":"Protect Your Home Now","pin":"0"},
+          {"text":"Family-Safe Treatments","pin":"0"},{"text":"Orlando Pest Control","pin":"0"},
+          {"text":"All Pest Types Treated","pin":"0"},{"text":"Eco-Friendly Options","pin":"0"},
+          {"text":"Roach Rodent & More","pin":"0"},{"text":"Annual Pest Plans","pin":"0"},
+          {"text":"Re-Treatment Guarantee","pin":"0"},{"text":"Call For Fast Help","pin":"0"},
+          {"text":"Trusted Pest Experts","pin":"0"}
+        ], "descriptions": [
+          {"text":"Free termite inspection by certified pest pros. Comes with a 1-year warranty.","pin":"0"},
+          {"text":"We eliminate termites, ants, roaches, and rodents — safe for kids and pets.","pin":"0"},
+          {"text":"If pests return within the warranty period, we re-treat at no extra charge.","pin":"0"},
+          {"text":"Serving Orlando homeowners for over 10 years. Get your free inspection today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8019, "created_at": "2026-03-08T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1019", "segment_name": "KeyStone Mortgage — Home Loans",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Mortgage broker in Phoenix AZ", "campaign_focus": "Home purchase loans",
+      "ctas": "Get Pre-Qualified, Apply Now", "landing_page": "https://keystonemortgage.com",
+      "notes": "Cannot claim specific rates per policy. Focus on speed and ease of process.",
+      "keywords": ["home loan", "mortgage broker", "refinance", "FHA loan"],
+      "brief": { "business_focus": "Mortgage broker Phoenix AZ", "campaign_focus": "Home purchase loans", "ctas": "Get Pre-Qualified", "landing_page": "https://keystonemortgage.com", "keywords": ["home loan"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Home Loans Made Simple","pin":"0"},{"text":"Pre-Qualify In Minutes","pin":"0"},
+          {"text":"FHA VA & Conventional","pin":"0"},{"text":"Local Mortgage Experts","pin":"0"},
+          {"text":"Fast Loan Approvals","pin":"0"},{"text":"First-Time Buyer Loans","pin":"0"},
+          {"text":"Trusted Phoenix Lender","pin":"0"},{"text":"Refinance Your Home","pin":"0"},
+          {"text":"Close In 30 Days","pin":"0"},{"text":"Work With A Real Person","pin":"0"},
+          {"text":"Down Payment Assistance","pin":"0"},{"text":"Apply Online Today","pin":"0"},
+          {"text":"No Hidden Lender Fees","pin":"0"},{"text":"Get Pre-Qualified Now","pin":"0"},
+          {"text":"Phoenix Home Loan Pros","pin":"0"}
+        ], "descriptions": [
+          {"text":"Get pre-qualified in minutes. Our local loan officers guide you from start to close.","pin":"0"},
+          {"text":"We offer FHA, VA, conventional, and jumbo loans for all types of buyers.","pin":"0"},
+          {"text":"Fast approvals and clear communication. Close your home loan in 30 days or less.","pin":"0"},
+          {"text":"Work with a real person who knows Phoenix real estate. No call centers.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8020, "created_at": "2026-03-12T10:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "BlueLine Pool Service — Maintenance",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Pool cleaning and maintenance in Scottsdale AZ", "campaign_focus": "Weekly pool maintenance plans",
+      "ctas": "Get Quote, Call Now", "landing_page": "https://bluelinepools.com",
+      "notes": "Spring ramp-up campaign. Pool opening package is $149 — push that.",
+      "keywords": ["pool service", "pool cleaning", "pool maintenance"],
+      "brief": { "business_focus": "Pool service Scottsdale AZ", "campaign_focus": "Pool maintenance", "ctas": "Get Quote", "landing_page": "https://bluelinepools.com", "keywords": ["pool service"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Weekly Pool Maintenance","pin":"0"},{"text":"Pool Opening Package $149","pin":"0"},
+          {"text":"Certified Pool Technicians","pin":"0"},{"text":"Chemical Balancing Done","pin":"0"},
+          {"text":"Scottsdale Pool Experts","pin":"0"},{"text":"Reliable Weekly Service","pin":"0"},
+          {"text":"Equipment Repair & Parts","pin":"0"},{"text":"Pool Cleaning Pros","pin":"0"},
+          {"text":"Get A Free Pool Quote","pin":"0"},{"text":"Filter & Pump Service","pin":"0"},
+          {"text":"Algae & Stain Removal","pin":"0"},{"text":"Licensed & Insured Techs","pin":"0"},
+          {"text":"Pool Ready For Summer","pin":"0"},{"text":"Transparent Pricing","pin":"0"},
+          {"text":"Book Your Service Now","pin":"0"}
+        ], "descriptions": [
+          {"text":"Our certified techs keep your pool clean, balanced, and ready to swim all year.","pin":"0"},
+          {"text":"Spring pool opening package starting at $149. Equipment inspection included.","pin":"0"},
+          {"text":"Weekly chemical testing, brushing, and filter cleaning — we handle everything.","pin":"0"},
+          {"text":"Serving Scottsdale since 2012. Get your free quote from BlueLine Pool Service.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8021, "created_at": "2026-03-16T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1021", "segment_name": "SafeGuard Security — Home Alarms",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Home security company in Denver CO", "campaign_focus": "Smart alarm system installation",
+      "ctas": "Get Free Install, Call Now", "landing_page": "https://safeguardsecurity.com",
+      "notes": "No contract required is the main differentiator vs ADT.",
+      "keywords": ["home security", "alarm system", "security cameras", "smart home security"],
+      "brief": { "business_focus": "Home security Denver CO", "campaign_focus": "Smart alarm systems", "ctas": "Get Free Install", "landing_page": "https://safeguardsecurity.com", "keywords": ["home security"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Smart Home Security","pin":"0"},{"text":"No Contract Required","pin":"0"},
+          {"text":"Free System Installation","pin":"0"},{"text":"24/7 Professional Monitoring","pin":"0"},
+          {"text":"Motion & Door Sensors","pin":"0"},{"text":"HD Security Cameras","pin":"0"},
+          {"text":"Control From Your Phone","pin":"0"},{"text":"Denver Security Experts","pin":"0"},
+          {"text":"Protect Your Family Now","pin":"0"},{"text":"Fast Install Appointments","pin":"0"},
+          {"text":"Smart Locks & Lighting","pin":"0"},{"text":"Month-to-Month Plans","pin":"0"},
+          {"text":"Cancel Anytime","pin":"0"},{"text":"Award-Winning Support","pin":"0"},
+          {"text":"Get Free System Today","pin":"0"}
+        ], "descriptions": [
+          {"text":"Protect your home with a smart security system — installed free, no contract.","pin":"0"},
+          {"text":"24/7 professional monitoring with HD cameras and motion sensors included.","pin":"0"},
+          {"text":"Month-to-month plans with no long-term commitment. Cancel anytime.","pin":"0"},
+          {"text":"Control your entire system from your phone. Professional install in 2 hours.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8022, "created_at": "2026-03-20T11:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "GreenThumb Landscaping — Design",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Landscaping design in Austin TX", "campaign_focus": "Custom landscape design and install",
+      "ctas": "Book Consult, Get Quote", "landing_page": "https://greenthumbaustin.com",
+      "notes": "Drought-tolerant xeriscape is a growing request in Austin. Push that option.",
+      "keywords": ["landscaping", "landscape design", "yard makeover", "xeriscape"],
+      "brief": { "business_focus": "Landscaping Austin TX", "campaign_focus": "Landscape design", "ctas": "Book Consult", "landing_page": "https://greenthumbaustin.com", "keywords": ["landscaping"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Custom Landscape Design","pin":"0"},{"text":"Drought-Tolerant Xeriscape","pin":"0"},
+          {"text":"Free Design Consultation","pin":"0"},{"text":"Austin Landscaping Pros","pin":"0"},
+          {"text":"Irrigation & Planting","pin":"0"},{"text":"Outdoor Living Spaces","pin":"0"},
+          {"text":"Licensed Landscape Team","pin":"0"},{"text":"Curb Appeal Experts","pin":"0"},
+          {"text":"Seasonal Color Installs","pin":"0"},{"text":"Water-Wise Landscaping","pin":"0"},
+          {"text":"Patio & Walkway Design","pin":"0"},{"text":"Garden & Lawn Experts","pin":"0"},
+          {"text":"Get Your Free Quote","pin":"0"},{"text":"Transform Your Yard","pin":"0"},
+          {"text":"Book A Free Consult","pin":"0"}
+        ], "descriptions": [
+          {"text":"Custom landscape design tailored to Austin's climate. Free consultation included.","pin":"0"},
+          {"text":"Xeriscape designs that save water and look beautiful all year round.","pin":"0"},
+          {"text":"Patios, planters, irrigation, and seasonal color — we do it all from design to install.","pin":"0"},
+          {"text":"Trusted by Austin homeowners. Get your free design consultation this week.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8023, "created_at": "2026-03-24T09:30:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1023", "segment_name": "EduPath Tutoring — Math & Science",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Online tutoring service for K-12", "campaign_focus": "Math and science tutoring",
+      "ctas": "Book Free Trial, Get Started", "landing_page": "https://edupathtutor.com",
+      "notes": "Free first session offer ends June 30. SAT/ACT prep is a secondary focus.",
+      "keywords": ["math tutor", "science tutor", "online tutoring", "SAT prep"],
+      "brief": { "business_focus": "Online tutoring K-12", "campaign_focus": "Math and science", "ctas": "Book Free Trial", "landing_page": "https://edupathtutor.com", "keywords": ["math tutor"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Online Math & Science Help","pin":"0"},{"text":"Free First Tutoring Session","pin":"0"},
+          {"text":"K-12 Tutoring Experts","pin":"0"},{"text":"SAT & ACT Prep Available","pin":"0"},
+          {"text":"Learn At Your Own Pace","pin":"0"},{"text":"Certified Online Tutors","pin":"0"},
+          {"text":"1-on-1 Personalized Help","pin":"0"},{"text":"Grades 1 Through 12","pin":"0"},
+          {"text":"Flexible Scheduling","pin":"0"},{"text":"Results Guaranteed","pin":"0"},
+          {"text":"Book Free Session Today","pin":"0"},{"text":"Trusted Online Tutoring","pin":"0"},
+          {"text":"Improve Grades Fast","pin":"0"},{"text":"Parent Progress Reports","pin":"0"},
+          {"text":"Start Learning Today","pin":"0"}
+        ], "descriptions": [
+          {"text":"Your first tutoring session is free. No commitment — just results.","pin":"0"},
+          {"text":"1-on-1 sessions with certified tutors covering math, science, and test prep.","pin":"0"},
+          {"text":"Flexible scheduling means lessons fit around school, sports, and activities.","pin":"0"},
+          {"text":"Trusted by families across the country. Book your free session today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8024, "created_at": "2026-03-28T10:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "CozyCuts Hair Salon — Highlights",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Hair salon in Brooklyn NY", "campaign_focus": "Color and highlights",
+      "ctas": "Book Appointment, Call Us", "landing_page": "https://cozycutsbk.com",
+      "notes": "Balayage trending heavily. Mention Olaplex treatment.",
+      "keywords": ["hair salon", "hair color", "highlights", "balayage"],
+      "brief": { "business_focus": "Hair salon Brooklyn NY", "campaign_focus": "Color and highlights", "ctas": "Book Appointment", "landing_page": "https://cozycutsbk.com", "keywords": ["hair salon"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Balayage & Highlights","pin":"0"},{"text":"Brooklyn Hair Color Experts","pin":"0"},
+          {"text":"Olaplex Treatments","pin":"0"},{"text":"Book Online In Seconds","pin":"0"},
+          {"text":"All Hair Types Welcome","pin":"0"},{"text":"Master Colorists On Staff","pin":"0"},
+          {"text":"Cuts Color & Blowouts","pin":"0"},{"text":"New Client Offer Available","pin":"0"},
+          {"text":"Evening & Weekend Hours","pin":"0"},{"text":"Luxury Salon Experience","pin":"0"},
+          {"text":"Natural & Vivid Color","pin":"0"},{"text":"Walk-Ins Sometimes Avail","pin":"0"},
+          {"text":"Trusted Brooklyn Salon","pin":"0"},{"text":"Book Your Appointment","pin":"0"},
+          {"text":"Refresh Your Look Today","pin":"0"}
+        ], "descriptions": [
+          {"text":"Our master colorists specialize in balayage, highlights, and Olaplex treatments.","pin":"0"},
+          {"text":"Book online and choose your stylist. New client welcome offer available now.","pin":"0"},
+          {"text":"Evening and weekend appointments available. Walk-ins welcome when possible.","pin":"0"},
+          {"text":"Trusted by Brooklyn locals for cuts, color, and blowouts. Book today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8025, "created_at": "2026-04-01T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1025", "segment_name": "FastShip Freight — LTL Shipping",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Freight brokerage and LTL shipping", "campaign_focus": "Small business LTL shipping",
+      "ctas": "Get Freight Quote, Call Now", "landing_page": "https://fastshipfreight.com",
+      "notes": "SMB focus. Real-time tracking and instant quote are key features.",
+      "keywords": ["LTL shipping", "freight broker", "small business shipping", "freight quote"],
+      "brief": { "business_focus": "Freight brokerage LTL", "campaign_focus": "LTL shipping", "ctas": "Get Freight Quote", "landing_page": "https://fastshipfreight.com", "keywords": ["LTL shipping"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"LTL Freight Made Easy","pin":"0"},{"text":"Instant Freight Quotes","pin":"0"},
+          {"text":"Real-Time Shipment Tracking","pin":"0"},{"text":"Small Business Shipping","pin":"0"},
+          {"text":"Nationwide LTL Carriers","pin":"0"},{"text":"No Hidden Freight Fees","pin":"0"},
+          {"text":"Trusted Freight Broker","pin":"0"},{"text":"Save On LTL Rates","pin":"0"},
+          {"text":"Fast Freight Pickup","pin":"0"},{"text":"Dedicated Account Manager","pin":"0"},
+          {"text":"Online Booking Available","pin":"0"},{"text":"All Freight Classes","pin":"0"},
+          {"text":"Insured Freight Shipping","pin":"0"},{"text":"Get Your Quote Now","pin":"0"},
+          {"text":"Compare Carrier Rates","pin":"0"}
+        ], "descriptions": [
+          {"text":"Get an instant LTL freight quote and book online in minutes. No hidden fees.","pin":"0"},
+          {"text":"We compare dozens of carriers so you get the best rate for every shipment.","pin":"0"},
+          {"text":"Real-time tracking, dedicated support, and guaranteed pickup for SMBs.","pin":"0"},
+          {"text":"Thousands of small businesses trust FastShip for their freight needs. Get a quote.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8026, "created_at": "2026-04-04T10:30:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "RiteClean Dry Cleaners — Alterations",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Dry cleaning and tailoring in Chicago IL", "campaign_focus": "Clothing alterations",
+      "ctas": "Book Alteration, Call Us", "landing_page": "https://riteclean.com/alterations",
+      "notes": "Wedding dress alterations are highest margin — push seasonal in April/May.",
+      "keywords": ["clothing alterations", "dry cleaning", "tailor near me"],
+      "brief": { "business_focus": "Dry cleaning Chicago IL", "campaign_focus": "Clothing alterations", "ctas": "Book Alteration", "landing_page": "https://riteclean.com/alterations", "keywords": ["clothing alterations"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Expert Clothing Alterations","pin":"0"},{"text":"Wedding Dress Specialists","pin":"0"},
+          {"text":"Fast Turnaround Available","pin":"0"},{"text":"Suits Jeans & Dresses","pin":"0"},
+          {"text":"Master Tailors On Staff","pin":"0"},{"text":"Chicago Dry Cleaners","pin":"0"},
+          {"text":"Hemming & Resizing","pin":"0"},{"text":"Same-Week Alterations","pin":"0"},
+          {"text":"Pickup & Delivery Option","pin":"0"},{"text":"Trusted Chicago Tailors","pin":"0"},
+          {"text":"Fair & Transparent Pricing","pin":"0"},{"text":"Bridal Alterations Expert","pin":"0"},
+          {"text":"Book Your Fitting Today","pin":"0"},{"text":"All Garment Types Done","pin":"0"},
+          {"text":"Call For A Free Quote","pin":"0"}
+        ], "descriptions": [
+          {"text":"Expert tailoring and alterations for suits, dresses, jeans, and wedding gowns.","pin":"0"},
+          {"text":"Our master tailors ensure the perfect fit every time. Fast turnaround available.","pin":"0"},
+          {"text":"Wedding dress alterations by experienced bridal specialists. Book early.","pin":"0"},
+          {"text":"Pickup and delivery available in Chicago. Fair, transparent pricing guaranteed.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8027, "created_at": "2026-04-08T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1027", "segment_name": "Apex Pressure Wash — Exterior Clean",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Pressure washing in Jacksonville FL", "campaign_focus": "Driveway and house washing",
+      "ctas": "Get Quote, Book Now", "landing_page": "https://apexpressurewash.com",
+      "notes": "Soft wash for roofs — differentiate from competitors using harsh pressure.",
+      "keywords": ["pressure washing", "power washing", "driveway cleaning", "house washing"],
+      "brief": { "business_focus": "Pressure washing Jacksonville FL", "campaign_focus": "Exterior cleaning", "ctas": "Get Quote", "landing_page": "https://apexpressurewash.com", "keywords": ["pressure washing"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Professional Pressure Washing","pin":"0"},{"text":"Soft Wash Roof Cleaning","pin":"0"},
+          {"text":"Driveway & Patio Wash","pin":"0"},{"text":"House Exterior Washing","pin":"0"},
+          {"text":"Free Online Quotes","pin":"0"},{"text":"Licensed & Insured Crew","pin":"0"},
+          {"text":"Same-Week Appointments","pin":"0"},{"text":"No Surface Damage","pin":"0"},
+          {"text":"Eco-Friendly Solutions","pin":"0"},{"text":"Jacksonville Wash Pros","pin":"0"},
+          {"text":"Fence & Deck Cleaning","pin":"0"},{"text":"Curb Appeal Boost","pin":"0"},
+          {"text":"Before & After Photos","pin":"0"},{"text":"Trusted Local Washers","pin":"0"},
+          {"text":"Book Online Today","pin":"0"}
+        ], "descriptions": [
+          {"text":"Soft wash roof cleaning removes algae safely — no damage, no harsh pressure.","pin":"0"},
+          {"text":"Driveways, patios, fences, and house exteriors cleaned to perfection.","pin":"0"},
+          {"text":"Eco-friendly cleaning solutions safe for your family, pets, and landscaping.","pin":"0"},
+          {"text":"Free online quotes and same-week scheduling. Serving Jacksonville since 2014.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8028, "created_at": "2026-04-12T10:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "HomeChef Catering — Corporate Lunches",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Catering company in San Francisco CA", "campaign_focus": "Corporate lunch catering",
+      "ctas": "Get Quote, Call Us", "landing_page": "https://homechefcatering.com/corporate",
+      "notes": "Minimum 10 people per order. Dietary options (vegan, GF) are popular with tech companies.",
+      "keywords": ["corporate catering", "lunch catering", "office catering", "food delivery"],
+      "brief": { "business_focus": "Catering San Francisco CA", "campaign_focus": "Corporate lunches", "ctas": "Get Quote", "landing_page": "https://homechefcatering.com/corporate", "keywords": ["corporate catering"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Corporate Lunch Catering","pin":"0"},{"text":"Vegan & GF Options","pin":"0"},
+          {"text":"10+ Person Minimums","pin":"0"},{"text":"SF Office Catering Pros","pin":"0"},
+          {"text":"Fresh Made Daily Menus","pin":"0"},{"text":"Custom Menu Planning","pin":"0"},
+          {"text":"Reliable On-Time Delivery","pin":"0"},{"text":"Healthy Lunch Options","pin":"0"},
+          {"text":"Get An Instant Quote","pin":"0"},{"text":"Full Setup & Cleanup","pin":"0"},
+          {"text":"Weekly Catering Plans","pin":"0"},{"text":"Trusted By SF Teams","pin":"0"},
+          {"text":"Buffet & Box Lunch Style","pin":"0"},{"text":"Dietary Labels Included","pin":"0"},
+          {"text":"Order Online Today","pin":"0"}
+        ], "descriptions": [
+          {"text":"Fresh, daily-made corporate lunches delivered to your SF office on time.","pin":"0"},
+          {"text":"Vegan, gluten-free, and low-carb options clearly labeled for every order.","pin":"0"},
+          {"text":"Custom menus, full setup, and cleanup. Perfect for teams of 10 to 200+.","pin":"0"},
+          {"text":"Trusted by top SF tech teams. Get an instant catering quote online today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8029, "created_at": "2026-04-16T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1029", "segment_name": "TechGuard IT — Small Biz IT Support",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Managed IT services for small businesses", "campaign_focus": "IT support and cybersecurity",
+      "ctas": "Get Free IT Audit, Call Now", "landing_page": "https://techguardit.com",
+      "notes": "Ransomware protection angle is very relevant right now. Free IT audit offer.",
+      "keywords": ["IT support", "managed IT", "cybersecurity", "small business IT"],
+      "brief": { "business_focus": "Managed IT small business", "campaign_focus": "IT support and cybersecurity", "ctas": "Get Free IT Audit", "landing_page": "https://techguardit.com", "keywords": ["IT support"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Small Biz IT Support","pin":"0"},{"text":"Free IT Security Audit","pin":"0"},
+          {"text":"Ransomware Protection","pin":"0"},{"text":"24/7 IT Helpdesk","pin":"0"},
+          {"text":"Managed IT Services","pin":"0"},{"text":"Cloud Backup & Recovery","pin":"0"},
+          {"text":"Microsoft 365 Experts","pin":"0"},{"text":"Cybersecurity Specialists","pin":"0"},
+          {"text":"No IT Staff Needed","pin":"0"},{"text":"Flat Monthly IT Fee","pin":"0"},
+          {"text":"Remote & On-Site Support","pin":"0"},{"text":"Network Monitoring","pin":"0"},
+          {"text":"Data Protection Plans","pin":"0"},{"text":"Trusted IT Partner","pin":"0"},
+          {"text":"Get Your Free IT Audit","pin":"0"}
+        ], "descriptions": [
+          {"text":"Protect your business from ransomware and cyber threats. Free IT audit included.","pin":"0"},
+          {"text":"Flat monthly fee covers helpdesk, monitoring, backups, and security updates.","pin":"0"},
+          {"text":"We act as your full IT department — remote and on-site support included.","pin":"0"},
+          {"text":"Trusted by 200+ small businesses. Get your free IT security audit today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8030, "created_at": "2026-04-20T10:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "PureWater Filter — Whole Home Water",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Water filtration systems in Phoenix AZ", "campaign_focus": "Whole home water filtration",
+      "ctas": "Get Free Water Test, Call Now", "landing_page": "https://purewaterfilter.com",
+      "notes": "Free water test is the lead gen offer. Hard water is a major pain point in AZ.",
+      "keywords": ["water filter", "whole home water filtration", "water softener", "reverse osmosis"],
+      "brief": { "business_focus": "Water filtration Phoenix AZ", "campaign_focus": "Whole home filtration", "ctas": "Get Free Water Test", "landing_page": "https://purewaterfilter.com", "keywords": ["water filter"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Free Home Water Test","pin":"0"},{"text":"Whole Home Water Filters","pin":"0"},
+          {"text":"Soft Water Solutions","pin":"0"},{"text":"Hard Water Eliminated","pin":"0"},
+          {"text":"Reverse Osmosis Systems","pin":"0"},{"text":"Phoenix Water Experts","pin":"0"},
+          {"text":"Professional Installation","pin":"0"},{"text":"Drink Cleaner Water","pin":"0"},
+          {"text":"Licensed & Insured Team","pin":"0"},{"text":"10-Year System Warranty","pin":"0"},
+          {"text":"No More Scale Buildup","pin":"0"},{"text":"Protect Your Appliances","pin":"0"},
+          {"text":"Book Free Water Test","pin":"0"},{"text":"Trusted AZ Water Pros","pin":"0"},
+          {"text":"Healthy Water For Less","pin":"0"}
+        ], "descriptions": [
+          {"text":"Book a free in-home water test and see exactly what's in your water.","pin":"0"},
+          {"text":"Whole-home filtration and softener systems eliminate hard water for good.","pin":"0"},
+          {"text":"Protect appliances, pipes, and fixtures from scale damage. 10-year warranty.","pin":"0"},
+          {"text":"Serving Phoenix homeowners since 2010. Get your free water test today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8031, "created_at": "2026-04-24T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1031", "segment_name": "SkyHigh Gutters — Gutter Guards",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Gutter installation and guards in Nashville TN", "campaign_focus": "Gutter guard installation",
+      "ctas": "Get Free Estimate, Call Now", "landing_page": "https://skyhighgutters.com",
+      "notes": "Leaf filter brand preferred by client. Spring is peak season.",
+      "keywords": ["gutter guards", "gutter installation", "leaf filter", "gutter cleaning"],
+      "brief": { "business_focus": "Gutters Nashville TN", "campaign_focus": "Gutter guards", "ctas": "Get Free Estimate", "landing_page": "https://skyhighgutters.com", "keywords": ["gutter guards"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Gutter Guard Installation","pin":"0"},{"text":"Never Clean Gutters Again","pin":"0"},
+          {"text":"Free Gutter Estimates","pin":"0"},{"text":"Leaf Filter Specialists","pin":"0"},
+          {"text":"Clog-Free Guarantee","pin":"0"},{"text":"Licensed Gutter Pros","pin":"0"},
+          {"text":"Same-Day Install Avail","pin":"0"},{"text":"Nashville Gutter Experts","pin":"0"},
+          {"text":"Protect Your Foundation","pin":"0"},{"text":"Gutter Cleaning & Repair","pin":"0"},
+          {"text":"Aluminum Steel & More","pin":"0"},{"text":"Trusted Gutter Company","pin":"0"},
+          {"text":"Book A Free Estimate","pin":"0"},{"text":"Spring Install Specials","pin":"0"},
+          {"text":"Gutter Installation Pros","pin":"0"}
+        ], "descriptions": [
+          {"text":"Install gutter guards and never clean clogged gutters again — guaranteed.","pin":"0"},
+          {"text":"Leaf filter systems professionally installed. Free estimate and same-week booking.","pin":"0"},
+          {"text":"Protect your foundation and roof from water damage. Licensed and insured.","pin":"0"},
+          {"text":"Serving Nashville homeowners. Spring specials available — get your free estimate.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8032, "created_at": "2026-04-28T10:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "MoveRight Movers — Local Moving",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Local moving company in Miami FL", "campaign_focus": "Local and long-distance moves",
+      "ctas": "Get Free Quote, Book Now", "landing_page": "https://moverightmovers.com",
+      "notes": "Flat hourly rate is the pitch — no surprise charges. Packing services available.",
+      "keywords": ["moving company", "local movers", "moving service", "packing service"],
+      "brief": { "business_focus": "Moving company Miami FL", "campaign_focus": "Local moving", "ctas": "Get Free Quote", "landing_page": "https://moverightmovers.com", "keywords": ["moving company"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Flat-Rate Local Movers","pin":"0"},{"text":"No Surprise Moving Charges","pin":"0"},
+          {"text":"Licensed & Insured Movers","pin":"0"},{"text":"Packing Service Included","pin":"0"},
+          {"text":"Miami Moving Experts","pin":"0"},{"text":"Get A Free Moving Quote","pin":"0"},
+          {"text":"Careful With Your Stuff","pin":"0"},{"text":"Same-Week Move Dates","pin":"0"},
+          {"text":"Full & Partial Packing","pin":"0"},{"text":"Furniture Assembly Done","pin":"0"},
+          {"text":"Long-Distance Moves Too","pin":"0"},{"text":"Clean Moving Trucks","pin":"0"},
+          {"text":"Book Your Move Today","pin":"0"},{"text":"Trusted Miami Movers","pin":"0"},
+          {"text":"Stress-Free Moving Day","pin":"0"}
+        ], "descriptions": [
+          {"text":"Flat hourly rate — no surprise charges on moving day. Get your free quote now.","pin":"0"},
+          {"text":"Licensed and insured movers who treat your belongings with care.","pin":"0"},
+          {"text":"Packing, moving, unpacking, and furniture assembly all available in one service.","pin":"0"},
+          {"text":"Trusted by Miami families. Same-week availability. Book your move today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8033, "created_at": "2026-05-02T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1033", "segment_name": "CargoTech Storage — Climate Control",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Self-storage facility in Houston TX", "campaign_focus": "Climate-controlled storage units",
+      "ctas": "Reserve Unit, Get Quote", "landing_page": "https://cargotechstorage.com",
+      "notes": "First month 50% off promo. Electronic gate access 24/7 is a key feature.",
+      "keywords": ["self storage", "storage units", "climate controlled storage", "storage near me"],
+      "brief": { "business_focus": "Self-storage Houston TX", "campaign_focus": "Climate-controlled units", "ctas": "Reserve Unit", "landing_page": "https://cargotechstorage.com", "keywords": ["self storage"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Climate-Controlled Storage","pin":"0"},{"text":"First Month 50% Off","pin":"0"},
+          {"text":"24/7 Gate Access","pin":"0"},{"text":"Multiple Unit Sizes","pin":"0"},
+          {"text":"Secure & Monitored Facility","pin":"0"},{"text":"Month-to-Month Leases","pin":"0"},
+          {"text":"Reserve Online Today","pin":"0"},{"text":"Houston Storage Units","pin":"0"},
+          {"text":"No Long-Term Contracts","pin":"0"},{"text":"Drive-Up Units Available","pin":"0"},
+          {"text":"Business Storage Too","pin":"0"},{"text":"Electronic Gate Entry","pin":"0"},
+          {"text":"5x5 to 10x30 Units","pin":"0"},{"text":"Affordable Monthly Rates","pin":"0"},
+          {"text":"Trusted Local Storage","pin":"0"}
+        ], "descriptions": [
+          {"text":"Reserve your climate-controlled unit online and get your first month at 50% off.","pin":"0"},
+          {"text":"24/7 electronic gate access. No long-term contracts — month-to-month leases.","pin":"0"},
+          {"text":"Units from 5x5 to 10x30. Drive-up and climate-controlled options available.","pin":"0"},
+          {"text":"Secure, monitored facility trusted by Houston residents and businesses.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8034, "created_at": "2026-05-06T10:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "FlexSpace Coworking — Desk Rentals",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Coworking space in Austin TX", "campaign_focus": "Hot desks and private offices",
+      "ctas": "Book Free Day Pass, Tour Now", "landing_page": "https://flexspaceaustin.com",
+      "notes": "Day pass is the lead offer. Podcast studio and phone booths are differentiators.",
+      "keywords": ["coworking space", "hot desk", "shared office", "private office rental"],
+      "brief": { "business_focus": "Coworking Austin TX", "campaign_focus": "Desk rentals", "ctas": "Book Free Day Pass", "landing_page": "https://flexspaceaustin.com", "keywords": ["coworking space"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Coworking In Austin TX","pin":"0"},{"text":"Free Day Pass Offer","pin":"0"},
+          {"text":"Hot Desks & Offices","pin":"0"},{"text":"High-Speed WiFi Included","pin":"0"},
+          {"text":"Podcast Studio On-Site","pin":"0"},{"text":"Phone Booths Available","pin":"0"},
+          {"text":"Coffee & Snacks Included","pin":"0"},{"text":"24/7 Building Access","pin":"0"},
+          {"text":"Flexible Membership Plans","pin":"0"},{"text":"Conference Rooms Avail","pin":"0"},
+          {"text":"Downtown Austin Location","pin":"0"},{"text":"No Long-Term Commit","pin":"0"},
+          {"text":"Book A Free Tour","pin":"0"},{"text":"Work Smarter In Austin","pin":"0"},
+          {"text":"Trusted By Freelancers","pin":"0"}
+        ], "descriptions": [
+          {"text":"Get your free day pass and try FlexSpace before you commit to a membership.","pin":"0"},
+          {"text":"Hot desks, private offices, podcast studio, and phone booths — all in one place.","pin":"0"},
+          {"text":"High-speed WiFi, coffee, and meeting rooms included in every membership.","pin":"0"},
+          {"text":"Flexible month-to-month plans. 24/7 access. Downtown Austin. Book a tour today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8035, "created_at": "2026-05-10T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1035", "segment_name": "DreamScape Photography — Weddings",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Wedding photography in Atlanta GA", "campaign_focus": "Wedding day photography packages",
+      "ctas": "Book Consultation, View Gallery", "landing_page": "https://dreamscapephoto.com",
+      "notes": "2026 dates filling fast. Engagement shoots included in full-day packages.",
+      "keywords": ["wedding photographer", "wedding photography", "engagement photos"],
+      "brief": { "business_focus": "Wedding photography Atlanta GA", "campaign_focus": "Wedding photography", "ctas": "Book Consultation", "landing_page": "https://dreamscapephoto.com", "keywords": ["wedding photographer"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Atlanta Wedding Photography","pin":"0"},{"text":"2026 Dates Filling Fast","pin":"0"},
+          {"text":"Full-Day Coverage","pin":"0"},{"text":"Engagement Shoot Included","pin":"0"},
+          {"text":"Edited Photos In 4 Weeks","pin":"0"},{"text":"View Our Gallery Online","pin":"0"},
+          {"text":"Candid & Portrait Style","pin":"0"},{"text":"Trusted Wedding Photographer","pin":"0"},
+          {"text":"Unlimited Photo Delivery","pin":"0"},{"text":"Destination Shoots Too","pin":"0"},
+          {"text":"Book A Free Consult","pin":"0"},{"text":"Online Gallery Access","pin":"0"},
+          {"text":"Second Shooter Available","pin":"0"},{"text":"Award-Winning Photography","pin":"0"},
+          {"text":"Reserve Your Date Now","pin":"0"}
+        ], "descriptions": [
+          {"text":"Capture every moment of your wedding day with timeless, candid photography.","pin":"0"},
+          {"text":"Full-day coverage with an engagement shoot included. 2026 dates booking now.","pin":"0"},
+          {"text":"Edited photos delivered in 4 weeks. Unlimited images in your online gallery.","pin":"0"},
+          {"text":"Award-winning Atlanta wedding photographer. View gallery and book a free consult.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8036, "created_at": "2026-05-14T10:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "IronBody Personal Training — Online",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Online personal training", "campaign_focus": "1-on-1 virtual fitness coaching",
+      "ctas": "Book Free Call, Start Now", "landing_page": "https://ironbodyfit.com",
+      "notes": "Transformation photos are strong ad creative. 12-week program primary offer.",
+      "keywords": ["online personal trainer", "virtual fitness coaching", "weight loss program"],
+      "brief": { "business_focus": "Online personal training", "campaign_focus": "Virtual coaching", "ctas": "Book Free Call", "landing_page": "https://ironbodyfit.com", "keywords": ["online personal trainer"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Online Personal Training","pin":"0"},{"text":"12-Week Body Transform","pin":"0"},
+          {"text":"1-on-1 Coaching Online","pin":"0"},{"text":"Custom Workout Plans","pin":"0"},
+          {"text":"Nutrition Guidance Included","pin":"0"},{"text":"Train From Anywhere","pin":"0"},
+          {"text":"Certified Online Trainer","pin":"0"},{"text":"Real Results Guaranteed","pin":"0"},
+          {"text":"Weekly Check-In Calls","pin":"0"},{"text":"Book A Free Consult","pin":"0"},
+          {"text":"Beginner Friendly Plans","pin":"0"},{"text":"No Gym Required","pin":"0"},
+          {"text":"Start Your Fitness Journey","pin":"0"},{"text":"Accountability Partner","pin":"0"},
+          {"text":"Get Started Today","pin":"0"}
+        ], "descriptions": [
+          {"text":"1-on-1 virtual training with custom workouts and nutrition coaching included.","pin":"0"},
+          {"text":"12-week transformation program — train from home with real accountability.","pin":"0"},
+          {"text":"Weekly check-in calls, daily support, and a plan built around your schedule.","pin":"0"},
+          {"text":"Certified trainer, proven results. Book your free consultation call today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8037, "created_at": "2026-05-18T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1037", "segment_name": "PetGroom Studio — Dog Grooming",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Dog grooming salon in Portland OR", "campaign_focus": "Full-service dog grooming",
+      "ctas": "Book Grooming, Call Now", "landing_page": "https://petgroomstudio.com",
+      "notes": "Cage-free grooming is the differentiator. Appointment only — no walk-in stress.",
+      "keywords": ["dog grooming", "pet grooming salon", "dog bath and haircut"],
+      "brief": { "business_focus": "Dog grooming Portland OR", "campaign_focus": "Full-service grooming", "ctas": "Book Grooming", "landing_page": "https://petgroomstudio.com", "keywords": ["dog grooming"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Cage-Free Dog Grooming","pin":"0"},{"text":"Stress-Free Grooming Salon","pin":"0"},
+          {"text":"Bath Brush & Haircut","pin":"0"},{"text":"All Dog Breeds Welcome","pin":"0"},
+          {"text":"Appointment-Only Studio","pin":"0"},{"text":"Portland Dog Groomers","pin":"0"},
+          {"text":"Gentle & Patient Staff","pin":"0"},{"text":"Natural Grooming Products","pin":"0"},
+          {"text":"Book Online Today","pin":"0"},{"text":"Puppy Intro Baths","pin":"0"},
+          {"text":"Senior Dog Specialists","pin":"0"},{"text":"Nail Trim Included","pin":"0"},
+          {"text":"Express Grooming Option","pin":"0"},{"text":"Trusted By Dog Parents","pin":"0"},
+          {"text":"Your Dog Will Love It","pin":"0"}
+        ], "descriptions": [
+          {"text":"Cage-free, low-stress grooming in a calm and cozy studio environment.","pin":"0"},
+          {"text":"Appointment-only means your dog gets 1-on-1 attention with no waiting.","pin":"0"},
+          {"text":"Natural products, gentle handling, and experienced groomers for all breeds.","pin":"0"},
+          {"text":"Trusted by Portland dog owners. Book online and let your pup shine.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8038, "created_at": "2026-05-22T10:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "CityLegal — Personal Injury Law",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Personal injury law firm in Los Angeles CA", "campaign_focus": "Car accident and injury claims",
+      "ctas": "Free Case Review, Call Now", "landing_page": "https://citylegalla.com",
+      "notes": "No win no fee. Cannot make earnings guarantees. Reviewed by compliance.",
+      "keywords": ["personal injury lawyer", "car accident attorney", "injury claim"],
+      "brief": { "business_focus": "Personal injury law LA CA", "campaign_focus": "Injury claims", "ctas": "Free Case Review", "landing_page": "https://citylegalla.com", "keywords": ["personal injury lawyer"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Free Injury Case Review","pin":"0"},{"text":"No Fee Unless We Win","pin":"0"},
+          {"text":"Car Accident Attorneys","pin":"0"},{"text":"LA Personal Injury Law","pin":"0"},
+          {"text":"Slip & Fall Claims","pin":"0"},{"text":"Call 24/7 For Help","pin":"0"},
+          {"text":"Trusted LA Law Firm","pin":"0"},{"text":"Experienced Trial Lawyers","pin":"0"},
+          {"text":"Speak To An Attorney Now","pin":"0"},{"text":"We Handle The Insurance","pin":"0"},
+          {"text":"Workers Comp Claims","pin":"0"},{"text":"Fast Case Evaluations","pin":"0"},
+          {"text":"You Pay Nothing Upfront","pin":"0"},{"text":"Injury Lawyers Near You","pin":"0"},
+          {"text":"Start Your Case Today","pin":"0"}
+        ], "descriptions": [
+          {"text":"Injured in an accident? Get a free case review from our experienced attorneys.","pin":"0"},
+          {"text":"We work on contingency — you pay nothing unless we win your case.","pin":"0"},
+          {"text":"Our team handles insurance companies so you can focus on your recovery.","pin":"0"},
+          {"text":"Available 24/7. Call now to speak with an LA personal injury attorney today.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8039, "created_at": "2026-05-26T09:00:00", "workflow_type": "matchcraft",
+      "order_id": "ORD-1039", "segment_name": "VitaPharm Compounding Pharmacy",
+      "campaign_type": "GOOGLE_CONNECT_SEARCH", "credential_id": 1, "num_variants": 1,
+      "business_focus": "Compounding pharmacy in Houston TX", "campaign_focus": "Custom medication compounding",
+      "ctas": "Contact Pharmacist, Transfer Rx", "landing_page": "https://vitapharmrx.com",
+      "notes": "Cannot advertise specific medications per Google policy. Focus on custom and personalized.",
+      "keywords": ["compounding pharmacy", "custom medication", "specialty pharmacy"],
+      "brief": { "business_focus": "Compounding pharmacy Houston TX", "campaign_focus": "Custom compounding", "ctas": "Contact Pharmacist", "landing_page": "https://vitapharmrx.com", "keywords": ["compounding pharmacy"] },
+      "output": { "sets": [
+        { "label": "A", "headlines": [
+          {"text":"Custom Compounding Pharmacy","pin":"0"},{"text":"Personalized Medications","pin":"0"},
+          {"text":"Licensed Compounding Team","pin":"0"},{"text":"Unique Dosage Forms","pin":"0"},
+          {"text":"Flavoring For Kids","pin":"0"},{"text":"Transfer Your Rx Today","pin":"0"},
+          {"text":"Houston Compounding Pros","pin":"0"},{"text":"Allergen-Free Formulas","pin":"0"},
+          {"text":"Fast Prescription Service","pin":"0"},{"text":"PCAB Accredited Pharmacy","pin":"0"},
+          {"text":"Capsules Creams & More","pin":"0"},{"text":"Speak To A Pharmacist","pin":"0"},
+          {"text":"Hormone Therapy Support","pin":"0"},{"text":"Custom Pet Medications","pin":"0"},
+          {"text":"Contact Us Today","pin":"0"}
+        ], "descriptions": [
+          {"text":"Custom-formulated medications tailored to your exact dosage and delivery needs.","pin":"0"},
+          {"text":"PCAB accredited. Allergen-free, flavored, and unique formulas available.","pin":"0"},
+          {"text":"From pediatric flavoring to bioidentical hormone therapy — we compound it.","pin":"0"},
+          {"text":"Speak with a licensed pharmacist today. Transfer your prescription easily.","pin":"0"}
+        ]}
+      ], "sitelinks": [], "callouts": [] }
+    },
+    {
+      "id": 8040, "created_at": "2026-05-30T10:00:00", "workflow_type": "manual",
+      "order_id": null, "segment_name": "BuildPro Contractors — Home Additions",
+      "campaign_type": "GOOGLE_CONNECT_PERFORMANCE_MAX", "credential_id": 1, "num_variants": 1,
+      "business_focus": "General contractor in Boston MA", "campaign_focus": "Home additions and remodels",
+      "ctas": "Get Free Estimate, Book Consult", "landing_page": "https://buildproboston.com",
+      "notes": "Permits handled by contractor — push that. ADU additions trending in MA.",
+      "keywords": ["home addition", "home remodel", "general contractor", "ADU builder"],
+      "brief": { "business_focus": "General contractor Boston MA", "campaign_focus": "Home additions", "ctas": "Get Free Estimate", "landing_page": "https://buildproboston.com", "keywords": ["home addition"] },
+      "output": { "sets": [
+        { "label": "A",
+          "headlines": [
+            {"text":"Home Addition Experts","pin":"0"},{"text":"ADU & Room Additions","pin":"0"},
+            {"text":"Permits Handled For You","pin":"0"},{"text":"Free Remodel Estimates","pin":"0"},
+            {"text":"Licensed MA Contractors","pin":"0"},{"text":"Kitchen & Bath Remodels","pin":"0"},
+            {"text":"Boston Remodeling Pros","pin":"0"},{"text":"Finish Your Basement","pin":"0"},
+            {"text":"On-Time & On-Budget","pin":"0"},{"text":"Custom Home Designs","pin":"0"},
+            {"text":"Trusted Local Builders","pin":"0"},{"text":"Full Project Management","pin":"0"},
+            {"text":"Book A Free Consult","pin":"0"},{"text":"View Completed Projects","pin":"0"},
+            {"text":"Transform Your Home","pin":"0"}
+          ],
+          "long_headlines": [
+            {"text":"Expert home additions and ADU builds with all permits handled for you","pin":"0"},
+            {"text":"From design to final inspection — we manage your entire project","pin":"0"},
+            {"text":"Trusted Boston general contractor for additions, remodels, and ADUs","pin":"0"},
+            {"text":"On-time and on-budget delivery backed by years of MA contracting experience","pin":"0"},
+            {"text":"Get a free estimate and see why Boston homeowners choose BuildPro","pin":"0"}
+          ],
+          "descriptions": [
+            {"text":"We handle permits, design, and construction from start to finish. Free estimate.","pin":"0"},
+            {"text":"Room additions, ADUs, kitchen remodels — licensed MA contractor with full insurance.","pin":"0"},
+            {"text":"On-time and on-budget delivery guaranteed. Trusted by Boston homeowners.","pin":"0"},
+            {"text":"Book a free consultation and see completed project photos. Call today.","pin":"0"},
+            {"text":"ADU additions trending in MA. We handle zoning, permits, and construction.","pin":"0"}
+          ]
+        }
+      ], "sitelinks": [], "callouts": [] }
+    }
+  ],
+  "task_tags": [
+    {"task_id": 8001, "tag_id": 201},
+    {"task_id": 8001, "tag_id": 205},
+    {"task_id": 8002, "tag_id": 202},
+    {"task_id": 8002, "tag_id": 208},
+    {"task_id": 8003, "tag_id": 203},
+    {"task_id": 8004, "tag_id": 202},
+    {"task_id": 8004, "tag_id": 205},
+    {"task_id": 8005, "tag_id": 201},
+    {"task_id": 8006, "tag_id": 203},
+    {"task_id": 8006, "tag_id": 204},
+    {"task_id": 8007, "tag_id": 202},
+    {"task_id": 8008, "tag_id": 201},
+    {"task_id": 8008, "tag_id": 205},
+    {"task_id": 8009, "tag_id": 207},
+    {"task_id": 8010, "tag_id": 208},
+    {"task_id": 8011, "tag_id": 207},
+    {"task_id": 8012, "tag_id": 202},
+    {"task_id": 8013, "tag_id": 203},
+    {"task_id": 8014, "tag_id": 201},
+    {"task_id": 8014, "tag_id": 205},
+    {"task_id": 8015, "tag_id": 207},
+    {"task_id": 8016, "tag_id": 203},
+    {"task_id": 8017, "tag_id": 202},
+    {"task_id": 8018, "tag_id": 204},
+    {"task_id": 8019, "tag_id": 201},
+    {"task_id": 8020, "tag_id": 208},
+    {"task_id": 8021, "tag_id": 207},
+    {"task_id": 8022, "tag_id": 202},
+    {"task_id": 8023, "tag_id": 204},
+    {"task_id": 8024, "tag_id": 203},
+    {"task_id": 8025, "tag_id": 201},
+    {"task_id": 8026, "tag_id": 208},
+    {"task_id": 8027, "tag_id": 207},
+    {"task_id": 8028, "tag_id": 202},
+    {"task_id": 8029, "tag_id": 201},
+    {"task_id": 8030, "tag_id": 203},
+    {"task_id": 8031, "tag_id": 204},
+    {"task_id": 8032, "tag_id": 208},
+    {"task_id": 8033, "tag_id": 207},
+    {"task_id": 8034, "tag_id": 202},
+    {"task_id": 8035, "tag_id": 201},
+    {"task_id": 8036, "tag_id": 204},
+    {"task_id": 8037, "tag_id": 203},
+    {"task_id": 8038, "tag_id": 206},
+    {"task_id": 8039, "tag_id": 206},
+    {"task_id": 8040, "tag_id": 207},
+    {"task_id": 8040, "tag_id": 205}
+  ],
+  "policy_exclusions": []
+}
