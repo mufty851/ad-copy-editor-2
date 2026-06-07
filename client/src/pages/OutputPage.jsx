@@ -429,7 +429,14 @@ export default function OutputPage() {
               </svg>
               Generating…
             </>
-          ) : '✨ Generate'}
+          ) : (
+            <span className="flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              Generate
+            </span>
+          )}
         </button>
       </div>
 
@@ -529,7 +536,7 @@ export default function OutputPage() {
       {/* ── Raw Output ─────────────────────────────────────────── */}
       <details className="card p-4">
         <summary className="text-sm text-gray-500 cursor-pointer select-none hover:text-gray-700">
-          View raw Gemini output
+          View raw AI output
         </summary>
         <pre className="mt-3 text-xs text-gray-600 whitespace-pre-wrap font-mono bg-gray-50 p-3 rounded overflow-x-auto">
           {output.rawText || output.adCopyRaw}

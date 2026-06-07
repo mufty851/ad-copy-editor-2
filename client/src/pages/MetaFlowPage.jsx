@@ -268,7 +268,7 @@ export default function MetaFlowPage() {
 
           <div>
             <label className="label">
-              Landing Page URL <span className="text-gray-400 font-normal">(optional — Gemini will read the page for messaging ideas)</span>
+              Landing Page URL <span className="text-gray-400 font-normal">(optional — the AI agent will read the page for messaging ideas)</span>
             </label>
             <input
               className="input font-mono text-sm"
@@ -328,7 +328,7 @@ export default function MetaFlowPage() {
         {/* Adapt notice */}
         {adaptSource && (
           <div className="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm text-blue-700">
-            <span className="font-semibold">Adapting from Google:</span> existing headlines and descriptions will be used as reference copy. Gemini will rewrite them in Meta's conversational style.
+            <span className="font-semibold">Adapting from Google:</span> existing headlines and descriptions will be used as reference copy. The AI agent will rewrite them in Meta's conversational style.
           </div>
         )}
 
@@ -343,10 +343,15 @@ export default function MetaFlowPage() {
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
               </svg>
-              Generating with Gemini…
+              Generating…
             </span>
           ) : (
-            `✨ Generate ${form.numVariants} Meta Variant${form.numVariants > 1 ? 's' : ''}`
+            <span className="flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              {`Generate ${form.numVariants} Meta Variant${form.numVariants > 1 ? 's' : ''}`}
+            </span>
           )}
         </button>
       </form>

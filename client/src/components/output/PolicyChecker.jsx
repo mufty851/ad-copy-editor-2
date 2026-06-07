@@ -114,7 +114,7 @@ export default function PolicyChecker({ sets, sitelinks, callouts, onClose, onVi
           onClick={handleCheck}
           disabled={loading}
           className="btn-primary text-sm"
-          title="Check policies using Gemini AI"
+          title="Check policies using AI"
         >
           {loading ? (
             <span className="flex items-center gap-2">

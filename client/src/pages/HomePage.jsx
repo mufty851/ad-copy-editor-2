@@ -249,9 +249,6 @@ export default function HomePage() {
           <h1 className="text-2xl font-bold text-gray-900">Copy Library</h1>
           <p className="text-sm text-gray-500 mt-0.5">All your saved ad copy</p>
         </div>
-        <div className="flex items-center gap-2">
-          <Link to="/new" className="btn-primary">+ New</Link>
-        </div>
       </div>
 
       {/* Filter bar */}
