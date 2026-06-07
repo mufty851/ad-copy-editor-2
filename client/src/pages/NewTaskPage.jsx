@@ -87,12 +87,12 @@ export default function NewTaskPage() {
       </div>
 
       {/* Tiles */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 items-stretch">
         {OPTIONS.map(opt => (
           <button
             key={opt.id}
             onClick={() => setSelected(opt.id)}
-            className={`text-left rounded-xl border-2 p-5 transition-all cursor-pointer ${
+            className={`text-left rounded-xl border-2 p-5 transition-all cursor-pointer flex flex-col ${
               selected === opt.id
                 ? 'border-brand-500 bg-brand-50 shadow-sm'
                 : 'border-gray-200 bg-white hover:border-brand-300 hover:shadow-sm'
@@ -113,7 +113,7 @@ export default function NewTaskPage() {
 
             <p className="text-xs text-gray-500 mb-3 leading-relaxed">{opt.desc}</p>
 
-            <ul className="space-y-1">
+            <ul className="space-y-1 flex-1">
               {opt.bullets.map(b => (
                 <li key={b} className="text-xs text-gray-400 flex items-start gap-1.5">
                   <CheckIcon active={selected === opt.id} />
@@ -122,17 +122,15 @@ export default function NewTaskPage() {
               ))}
             </ul>
 
-            {/* Selected indicator */}
-            {selected === opt.id && (
-              <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-brand-600">
-                <span className="w-4 h-4 rounded-full bg-brand-600 text-white flex items-center justify-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                </span>
-                Selected
-              </div>
-            )}
+            {/* Selected indicator — always rendered to hold height, visibility toggled */}
+            <div className={`mt-4 flex items-center gap-1.5 text-xs font-semibold text-brand-600 transition-opacity ${selected === opt.id ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+              <span className="w-4 h-4 rounded-full bg-brand-600 text-white flex items-center justify-center flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+              </span>
+              Selected
+            </div>
           </button>
         ))}
       </div>
