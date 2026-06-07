@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useBlocker } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export default function ManualFlowPage() {
   const navigate = useNavigate();
@@ -25,22 +25,7 @@ export default function ManualFlowPage() {
 
   const set = (k, v) => { setIsDirty(true); setForm(f => ({ ...f, [k]: v })); };
 
-  // Block in-app navigation when the form has unsaved data
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
-      isDirty && currentLocation.pathname !== nextLocation.pathname
-  );
-  useEffect(() => {
-    if (blocker.state === 'blocked') {
-      if (window.confirm('Leave page? The form data you\'ve entered will be lost.')) {
-        blocker.proceed();
-      } else {
-        blocker.reset();
-      }
-    }
-  }, [blocker.state]);
-
-  // Warn on browser refresh / tab close
+  // Warn on browser refresh / tab close when form is dirty
   useEffect(() => {
     if (!isDirty) return;
     const handler = e => { e.preventDefault(); e.returnValue = ''; };
