@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, useBlocker } from 'react-router-dom';
 
 const META_CTA_OPTIONS = [
   'Learn More', 'Shop Now', 'Sign Up', 'Get Quote',
@@ -50,8 +50,32 @@ export default function MetaFlowPage() {
   const [adaptSource, setAdaptSource] = useState(null); // { name, googleCopy }
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState('');
+  const [isDirty, setIsDirty] = useState(false);
 
-  const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  const set = (k, v) => { setIsDirty(true); setForm(f => ({ ...f, [k]: v })); };
+
+  // Block in-app navigation when the form has unsaved data
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      isDirty && currentLocation.pathname !== nextLocation.pathname
+  );
+  useEffect(() => {
+    if (blocker.state === 'blocked') {
+      if (window.confirm('Leave page? The form data you\'ve entered will be lost.')) {
+        blocker.proceed();
+      } else {
+        blocker.reset();
+      }
+    }
+  }, [blocker.state]);
+
+  // Warn on browser refresh / tab close
+  useEffect(() => {
+    if (!isDirty) return;
+    const handler = e => { e.preventDefault(); e.returnValue = ''; };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [isDirty]);
 
   // ── "Adapt from Google" mode ───────────────────────────────────────────────
   useEffect(() => {
@@ -135,6 +159,7 @@ export default function MetaFlowPage() {
         }),
       });
       const hist = await histRes.json();
+      setIsDirty(false); // clear guard before navigating
       navigate(`/output/${hist.id}`);
     } catch (e) {
       setError(e.message);

@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, useBlocker } from 'react-router-dom';
 
 export default function ManualFlowPage() {
   const navigate = useNavigate();
+  const [isDirty, setIsDirty] = useState(false);
   const [form, setForm] = useState({
     businessFocus: '',
     campaignFocus: '',
@@ -22,7 +23,30 @@ export default function ManualFlowPage() {
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState('');
 
-  const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  const set = (k, v) => { setIsDirty(true); setForm(f => ({ ...f, [k]: v })); };
+
+  // Block in-app navigation when the form has unsaved data
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      isDirty && currentLocation.pathname !== nextLocation.pathname
+  );
+  useEffect(() => {
+    if (blocker.state === 'blocked') {
+      if (window.confirm('Leave page? The form data you\'ve entered will be lost.')) {
+        blocker.proceed();
+      } else {
+        blocker.reset();
+      }
+    }
+  }, [blocker.state]);
+
+  // Warn on browser refresh / tab close
+  useEffect(() => {
+    if (!isDirty) return;
+    const handler = e => { e.preventDefault(); e.returnValue = ''; };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [isDirty]);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -73,6 +97,7 @@ export default function ManualFlowPage() {
         }),
       });
       const hist = await histRes.json();
+      setIsDirty(false); // clear guard before navigating
       navigate(`/output/${hist.id}`);
     } catch (e) {
       setError(e.message);
