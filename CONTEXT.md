@@ -6,11 +6,11 @@ Use this document to resume work in a new chat. Paste it at the start of the con
 
 ## What This Is
 
-A web app for generating Google Ads copy (Search, Performance Max, Display) for the Vendasta / Gray TV team. It connects to the Matchcraft (ROAR Connect) API to pull existing campaign data, then uses Google Gemini to generate new ad copy in Matchcraft's bulk-upload format.
-
-As of v1.4.0 it also serves as a **central Copy Library** — a searchable, filterable database of all generated ad copy with tagging, notes, color-coding, import/export, and inline editing.
+A web app for generating Google Ads and Meta (Facebook/Instagram) ad copy for the Vendasta / Gray TV team. It connects to the Matchcraft (ROAR Connect) API to pull existing campaign data, then uses Google Gemini to generate new ad copy. It also serves as a **central Copy Library** — a searchable, filterable database of all generated ad copy with tagging, notes, color-coding, import/export, and inline editing.
 
 **Runs as a Docker container** for cross-OS compatibility. Cloud-migration-ready (Railway/Render).
+
+**Active branch:** `feature/meta-ads` (ahead of `main` which is at v1.4.0)
 
 ---
 
@@ -50,10 +50,11 @@ cd client && npm run dev
 | Layer | Tech |
 |-------|------|
 | Frontend | React 18 + Vite + TailwindCSS (built statically, served by Express) |
-| Backend | Node.js + Express (`SERVER_PORT=3001`, not `PORT` — avoids clash with Vite's PORT=5173) |
+| Backend | Node.js + Express — reads `process.env.PORT \|\| process.env.SERVER_PORT \|\| 3001` |
 | Database | SQLite via `better-sqlite3` v12, WAL mode, at `data/adcopy.db` |
 | AI | Google Gemini via `@google/generative-ai@0.21` |
 | Deployment | Docker `node:18-slim`, `./data:/app/data` bind mount, `stop_grace_period: 10s` |
+| Router | React Router v6.30.3 with `<BrowserRouter>` — **do NOT use `useBlocker`**, it requires data-router context and crashes |
 
 ---
 
@@ -62,14 +63,15 @@ cd client && npm run dev
 ```
 /ad-copy-editor/
 ├── Dockerfile
-├── docker-compose.yml              # DB_DIR=/app/data, volume: ./data:/app/data
+├── docker-compose.yml
 ├── server/
 │   ├── index.js                    # Express; serves client/dist/ in prod
 │   ├── db.js                       # SQLite init, schema, migrations
 │   └── routes/
 │       ├── credentials.js          # GET/POST/PUT/DELETE /api/credentials
 │       ├── roar.js                 # Matchcraft ROAR proxy
-│       ├── generate.js             # POST /api/generate (Gemini)
+│       ├── generateMeta.js         # POST /api/generate/meta (+/more) ← NEW
+│       ├── generate.js             # POST /api/generate (Google Ads, Gemini)
 │       ├── generateVariations.js   # POST /api/generate/variations
 │       ├── history.js              # CRUD /api/history + PATCH name/notes/color
 │       ├── tags.js                 # CRUD /api/tags + task-tag assignments
@@ -79,22 +81,25 @@ cd client && npm run dev
 │       └── rewrite.js              # POST /api/rewrite/set|sitelink|callout
 └── client/src/
     ├── App.jsx
+    ├── index.css                   # Arctic Teal color scheme, global utilities
     ├── pages/
     │   ├── HomePage.jsx            # Copy Library — sortable table, filters
-    │   ├── NewTaskPage.jsx         # Workflow picker
+    │   ├── NewTaskPage.jsx         # Selectable tiles + single Proceed button
     │   ├── MatchcraftFlowPage.jsx  # Matchcraft API workflow (3 steps)
-    │   ├── ManualFlowPage.jsx      # Manual entry form
-    │   ├── OutputPage.jsx          # Ad copy output, inline edit, tags, notes
+    │   ├── ManualFlowPage.jsx      # Manual Google Ads entry form
+    │   ├── MetaFlowPage.jsx        # Meta Ads brief form ← NEW
+    │   ├── OutputPage.jsx          # Output, inline edit, tags, notes (Google + Meta)
     │   └── SettingsPage.jsx        # 4 tabs (see below)
     ├── components/
-    │   ├── layout/Header.jsx       # max-w-7xl, matches table width
-    │   ├── ui/TagPicker.jsx        # Dropdown to add tags, pills with × to remove
+    │   ├── layout/Header.jsx
+    │   ├── ui/TagPicker.jsx
     │   ├── matchcraft/…
     │   ├── settings/
     │   │   ├── GeminiConfig.jsx
     │   │   └── PolicyExclusions.jsx
     │   └── output/
     │       ├── AdSetCard.jsx
+    │       ├── MetaAdCard.jsx       ← NEW
     │       ├── SitelinkSection.jsx
     │       ├── PolicyChecker.jsx
     │       └── ExportPanel.jsx
@@ -105,100 +110,245 @@ cd client && npm run dev
         └── titleCase.js
 ```
 
+**Critical route ordering in server/index.js:**
+```js
+app.use('/api/generate/meta', require('./routes/generateMeta'));  // MUST be before:
+app.use('/api/generate', require('./routes/generate'));           // catches /generate/* otherwise
+```
+
 ---
 
 ## Database Schema (current)
 
 ```sql
-CREATE TABLE api_credentials (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL UNIQUE,
-  description TEXT,
-  roar_client_id TEXT,
-  roar_username TEXT,
-  roar_password TEXT,
-  roar_environment TEXT DEFAULT 'production',
-  roar_custom_endpoint TEXT,
-  is_default INTEGER DEFAULT 0,
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE gemini_config (
-  id INTEGER PRIMARY KEY CHECK (id = 1),
-  gemini_api_key TEXT,
-  gemini_model TEXT DEFAULT 'gemini-2.5-flash',
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
-);
-
 CREATE TABLE tasks (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   workflow_type TEXT NOT NULL,         -- 'matchcraft' | 'manual'
   order_id TEXT,
-  segment_name TEXT,                   -- editable inline on OutputPage + Library
+  segment_name TEXT,
   business_focus TEXT,
   campaign_focus TEXT,
   ctas TEXT,
   landing_page TEXT,
   keywords TEXT,                       -- JSON array as text
   num_variants INTEGER,
-  output_json TEXT,                    -- full Gemini output as JSON
+  output_json TEXT,                    -- full AI output as JSON
   campaign_type TEXT DEFAULT 'GOOGLE_CONNECT_SEARCH',
   credential_id INTEGER DEFAULT 1,
-  brief_json TEXT,                     -- {business_focus, campaign_focus, ...}
-  notes TEXT,                          -- free-text, click-to-edit on OutputPage
-  color TEXT                           -- hex row color (#rrggbb) or NULL
-);
-
-CREATE TABLE policy_exclusions (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  rule TEXT NOT NULL,
-  message TEXT,
-  exclusion_text TEXT NOT NULL,
-  reason TEXT,
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE(rule, exclusion_text)
-);
-
-CREATE TABLE tags (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL UNIQUE,
-  color TEXT NOT NULL DEFAULT '#6366f1',  -- stored but not displayed (tags are neutral gray)
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE task_tags (
-  task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
-  tag_id INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
-  PRIMARY KEY (task_id, tag_id)
+  brief_json TEXT,                     -- full brief incl. Meta fields (see below)
+  notes TEXT,
+  color TEXT                           -- hex (#rrggbb) or NULL
 );
 ```
 
-All new columns added safely via `ALTER TABLE` migrations in `db.js` (runs on startup).
+Other tables: `api_credentials`, `gemini_config`, `policy_exclusions`, `tags`, `task_tags` — unchanged from v1.4.0.
+
+**`brief_json` for Meta tasks:**
+```json
+{
+  "businessFocus": "...",
+  "campaignFocus": "...",
+  "audience": "...",
+  "landingPage": "https://...",
+  "objective": "Traffic",
+  "tone": "Professional",
+  "cta": "Learn More",
+  "adFormat": "META_SINGLE_IMAGE",
+  "cardsPerCarousel": 3
+}
+```
+
+---
+
+## Campaign Types
+
+| Internal key | Display label | Platform |
+|---|---|---|
+| GOOGLE_CONNECT_SEARCH | Search | Google Ads |
+| GOOGLE_CONNECT_PERFORMANCE_MAX | PMax | Google Ads |
+| GOOGLE_CONNECT_DISPLAY | Display | Google Ads |
+| META_SINGLE_IMAGE | Meta · Single | Meta |
+| META_CAROUSEL | Meta · Carousel | Meta |
+| META_STORY | Meta · Story | Meta |
+
+**Meta character limits:**
+- Primary Text: 125 chars
+- Headline: 40 chars
+- Description: 30 chars
+- Carousel card description: 20 chars
 
 ---
 
 ## Key Routes
 
+### Google Ads
+| Method | Path | Purpose |
+|--------|------|---------|
+| POST | /api/generate | Generate Google Ads copy (Gemini) |
+| POST | /api/generate/variations | Generate additional variants for existing task |
+
+### Meta Ads
+| Method | Path | Purpose |
+|--------|------|---------|
+| POST | /api/generate/meta | Generate initial Meta ad variants |
+| POST | /api/generate/meta/more | Generate additional Meta variants (reads brief_json from DB) |
+
+**`/api/generate/meta` body:**
+```json
+{
+  "businessFocus": "...",
+  "campaignFocus": "...",
+  "audience": "...",
+  "landingPage": "https://...",     // optional — server scrapes URL
+  "objective": "Traffic",
+  "tone": "Professional",
+  "cta": "Learn More",
+  "adFormat": "META_SINGLE_IMAGE",  // or META_CAROUSEL / META_STORY
+  "cardsPerCarousel": 3,
+  "numVariants": 2,
+  "existingGoogleCopy": "..."       // optional — for Adapt from Google flow
+}
+```
+
+**`/api/generate/meta/more` body:**
+```json
+{ "taskId": 42, "numMore": 2 }
+```
+Reads `brief_json` from DB so no re-input needed.
+
+### History / Library
 | Method | Path | Purpose |
 |--------|------|---------|
 | GET | /api/history | List all tasks (with tags, color, campaign_type) |
 | GET | /api/history/:id | Single task |
 | POST | /api/history | Create task |
-| PATCH | /api/history/:id/name | Rename task |
+| PATCH | /api/history/:id/name | Rename |
 | PATCH | /api/history/:id/notes | Save notes |
 | PATCH | /api/history/:id/color | Set/clear row color |
 | DELETE | /api/history/:id | Delete task |
-| DELETE | /api/history/clear-all | Delete all tasks |
-| GET | /api/tags | All tags |
-| POST | /api/tags | Create tag |
-| DELETE | /api/tags/:id | Delete tag |
-| GET | /api/tags/task/:taskId | Tags for a task |
-| PUT | /api/tags/task/:taskId | Replace task's tags `{ tagIds: [...] }` |
-| GET | /api/data/export | Download full DB as JSON |
-| POST | /api/data/import | Merge an export JSON into local DB |
+
+### Tags, Settings, Export
+Same as v1.4.0 — see tags.js, dataTransfer.js, policyCheck.js.
+
+---
+
+## Meta Ads — How It Works
+
+### Landing Page Scraping (`generateMeta.js`)
+```js
+function fetchUrl(url, redirectsLeft = 3)   // Node built-in https/http, 6s timeout, follows 3 redirects
+function extractText(html)                   // strips script/style/nav/footer, returns first 1800 chars
+async function getLandingPageContext(url)    // safe wrapper — returns '' on any error
+```
+Non-blocking: if the URL fails, generation proceeds without context.
+
+### Output Detection (`OutputPage.jsx`)
+```js
+const isMeta = output.platform === 'meta';  // set in output JSON by generateMeta.js
+const adFormat = output.adFormat || 'META_SINGLE_IMAGE';
+```
+When `isMeta`:
+- Renders `<MetaAdCard>` instead of `<AdSetCard>`
+- Hides Sitelinks, Export panel, Policy Checker
+- "Generate more" calls `/api/generate/meta/more`
+- Shows "📱 Meta" workflow badge
+
+### Adapt from Google Flow
+From OutputPage (Google task) → "Adapt to Meta" button → `/new/meta?from=taskId`
+MetaFlowPage detects `?from=taskId`, fetches the source task, extracts headlines/descriptions as `existingGoogleCopy`, pre-fills `businessFocus` and `campaignFocus`.
+
+### MetaAdCard (`MetaAdCard.jsx`)
+- `EditableField` component: click-to-edit inline with character counter
+- `SingleImageCard`, `StoryCard`, `CarouselCard` sub-components
+- Format badge (teal pill, no CTA badge in header)
+- Copy button with SVG clipboard icon
+
+---
+
+## UI / Design
+
+### Color Scheme — Arctic Teal
+Brand color scale in `tailwind.config.js`:
+```js
+brand: {
+  50:  '#EEF6F8',  // page background
+  100: '#D0EFF5',  // active nav, tag pills, table header
+  200: '#A8DDE8',  // card/input/button borders
+  300: '#6ECADD',
+  400: '#2CBDD6',  // hover borders, focus rings
+  500: '#00A3BF',  // focus ring color
+  600: '#008FAA',  // primary buttons (btn-primary)
+  700: '#007A9A',  // button hover, dark accents, text
+  800: '#005C78',
+  900: '#1E3A47',  // dark headings
+}
+```
+
+Global CSS classes (`index.css`):
+- `.btn-primary` → `bg-brand-600` text-white, hover `bg-brand-700`
+- `.btn-secondary` → white bg, `border-brand-200`, hover `bg-brand-50`
+- `.input` → `border-brand-200`, focus `ring-brand-400`, `bg-white`
+- `.card` → `bg-white rounded-xl border border-brand-200 shadow-sm`
+- `body` → `bg-brand-50`
+
+### Icons
+All emojis replaced with **Heroicons-style stroke SVGs** (1.4–2px stroke, muted colors):
+- `text-gray-400` for decorative/neutral icons
+- `text-brand-500` for brand-accented icons
+- `currentColor` for inherited-color icons
+- Consistent sizes: `h-3 w-3` inline, `h-4 w-4` buttons, `h-5 w-5` nav/header, `h-7 w-7` tile icons
+
+### Generate Buttons
+All generate buttons use a play-triangle SVG (no ✨ sparkle):
+```jsx
+<svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+  <path d="M8 5v14l11-7z"/>
+</svg>
+```
+
+### Language
+- No "Gemini" in user-facing UI — use "AI agent" or "AI"
+- "View raw AI output" (not "Gemini output")
+- "Check policies using AI" (not "using Gemini AI")
+- "Generating…" (not "Generating with Gemini…")
+
+---
+
+## NewTaskPage
+
+Three selectable tiles (same height always — "Selected" indicator uses `opacity-0`/`opacity-100`, not conditional render):
+- **Matchcraft API** — Google Ads, chain link icon
+- **Manual Entry** — Google Ads, pencil icon
+- **Meta Ads** — Meta, mobile icon
+
+Single **Proceed →** button (static label). Platform badges use `brand-50/200` (not blue/indigo).
+
+---
+
+## Output Page Layout
+
+Top → bottom:
+1. Back to Library (chevron SVG)
+2. Header: editable title + workflow badge (SVG icon) + date + "Adapt to Meta" button (Google only)
+3. Tags: TagPicker
+4. Notes: click-to-edit, **explicit Save / Cancel buttons** (not auto-save on blur)
+5. Brief Summary: `<details>` collapsed
+6. Generate More: 1–5 picker + Generate button (play SVG)
+7. **Ad sets** (Google) or **Meta variants** (Meta)
+8. Sitelinks / Callouts — Google only
+9. Export panel — Google only
+10. Policy Checker — Google only
+11. Raw AI output: `<details>` collapsed
+
+---
+
+## Important Constraints
+
+- **`useBlocker` is banned** — it calls `useDataRouterContext` internally, throws invariant with `<BrowserRouter>`, causes blank screen. Use `window.beforeunload` + `isDirty` state guard instead.
+- **node-fetch v3 is ESM-only** — cannot `require()` in CommonJS server. Use Node built-in `https`/`http` for URL fetching.
+- **Route ordering matters** — `/api/generate/meta` must be registered before `/api/generate` in Express.
+- **`startIndex` parameter** — passed to Meta prompt builder so additional variants label correctly (A,B,C → D,E...).
 
 ---
 
@@ -213,72 +363,11 @@ All new columns added safely via `ALTER TABLE` migrations in `db.js` (runs on st
 
 ## Copy Library (HomePage.jsx)
 
-Sortable table with columns: Color · Name · Tags · Notes · Campaign · Date · Sets
+Sortable table: Color · Name · Tags · Notes · Campaign · Date · Sets
 
-**Filters:** All Dates / Today / This Week / This Month / Custom Range (date pickers) · All Types · All Campaigns (Search / PMax / Display) · All Tags
+**Filters:** Date range · All Types (Matchcraft/Manual) · All Campaigns (`<optgroup>` — Google Ads: Search/PMax/Display, Meta Ads: Single/Carousel/Story) · All Tags
 
-**Sorting:** click Name, Date, Sets, or Color column headers
-
-**Inline features (no navigation required):**
-- Click color dot → swatch picker (8 colors + Remove)
-- Click name → rename inline, saves on blur
-- Delete button appears on row hover
-
----
-
-## Output Page (OutputPage.jsx)
-
-Layout order (top → bottom):
-1. Header: editable title (click to rename) + workflow badge + date
-2. Tags: TagPicker (dropdown to add, pill × to remove)
-3. Notes: inline click-to-edit, auto-saves on blur
-4. Brief Summary: `<details>` collapsed by default
-5. Generate More: compact row (1–5 sets)
-6. **Ad sets** — primary content
-7. Sitelinks / Callouts
-8. Export panel
-9. Policy Checker
-10. Raw Gemini output (collapsible)
-
----
-
-## Campaign Types
-
-| Internal key | Display | Headlines | Descriptions | Long headlines |
-|---|---|---|---|---|
-| GOOGLE_CONNECT_SEARCH | Search | 15 (≤30 chars) | 4 (≤90 chars) | — |
-| GOOGLE_CONNECT_PERFORMANCE_MAX | PMax | 15 (≤30 chars) | 5 (≤90 chars) | 5 (≤90 chars) |
-| GOOGLE_CONNECT_DISPLAY | Display | 5 (≤30 chars) | 5 (≤90 chars) | 1 (≤90 chars) |
-
----
-
-## Import / Export Format
-
-```json
-{
-  "version": 1,
-  "exported_at": "ISO timestamp",
-  "tasks": [...],
-  "tags": [...],
-  "task_tags": [{"task_id": n, "tag_id": n}],
-  "policy_exclusions": [...]
-}
-```
-
-Import strategy: upsert tags by name (remap IDs), insert tasks with `OR IGNORE` (skip duplicates), remap task_tags, upsert policy exclusions.
-
-Use IDs 8001+ for test data to avoid collisions with real data.
-
----
-
-## Matchcraft ROAR API
-
-- **Production:** `https://roar.advertiserreports.com/rip/roar/request`
-- **Sandbox:** `https://aws-sandbox.advertiserreports.com:9801/rip/roar/request`
-- **Auth headers:** `RoarAuthClientId`, `RoarAuthUser`, `RoarAuthPassword`
-- **Envelope:** `{ operations: [{ operator: "getConnectAccount", operands: { account: payload } }] }`
-- **Two-call flow:** fetch account → select order → extract segment from same response
-- **HTML detection:** if response is HTML, throws descriptive error
+**Workflow column:** shows "Meta" for `campaign_type.startsWith('META_')`, else Matchcraft/Manual.
 
 ---
 
@@ -292,22 +381,23 @@ Use IDs 8001+ for test data to avoid collisions with real data.
 
 ---
 
-## Current Status (v1.4.0)
+## Current Status
 
-- Docker deployment ✅
-- Matchcraft workflow (fetch account → order → segment → brief → generate) ✅
-- Manual workflow ✅
-- Copy Library (sortable table, tag/type/campaign/date/custom-range filters) ✅
-- Tags (create, assign, filter) ✅
-- Notes (inline edit, auto-save) ✅
-- Row color coding + sort by color ✅
-- Inline rename (library + output page) ✅
-- Import / Export (JSON, full DB round-trip) ✅
-- Generate More Variations ✅
-- Policy Checker (4 pillars, Gemini-based) ✅
-- Policy Exclusions (false positive DB) ✅
-- Rewrite buttons (set / sitelink / callout) ✅
-- Export panel (pipe format for Matchcraft bulk upload) ✅
+### v1.4.0 (main branch) ✅
+Docker · Matchcraft workflow · Manual workflow · Copy Library · Tags · Notes · Row color coding · Inline rename · Import/Export · Generate more variations · Policy Checker · Policy Exclusions · Rewrite buttons · Export panel
+
+### feature/meta-ads (current branch) ✅
+- **Meta Ads** — Single Image/Video, Carousel (3–5 cards), Story & Reels
+- **Multi-variant** generation (1–5 variants) for Meta
+- **Landing page scraping** — server fetches URL, strips HTML, injects into prompt
+- **Adapt from Google** — OutputPage "Adapt to Meta" button passes Google copy as reference
+- **MetaAdCard** — inline editable fields with char counters per Meta limits
+- **NewTaskPage** — 3 selectable tiles + single Proceed button (fixed-height tiles)
+- **Arctic Teal** color scheme — full brand color replacement (teal family)
+- **SVG icons** — all emojis replaced with minimal Heroicons-style stroke SVGs
+- **Notes** — explicit Save/Cancel buttons (no auto-save on blur)
+- **AI language** — no "Gemini" in UI copy
+- **Play icon** — generate buttons use triangle SVG (no ✨)
 
 ## Known Issues
 
