@@ -206,20 +206,6 @@ docker compose down && docker compose up --build   # clean restart
 
 ---
 
-## Cloud Migration (Future)
-
-To deploy on Railway / Render / Fly:
-
-1. Push code to GitHub (Dockerfile and docker-compose.yml are already there).
-2. Connect the repo to the host.
-3. The host builds the Dockerfile as-is.
-4. Persist `/app/data/` via the host's volume / disk feature (the credentials live there).
-5. First-time setup is the same: open the app → Settings → enter credentials.
-
-No code changes needed.
-
----
-
 ## Questions?
 
 - [CONTEXT.md](CONTEXT.md) — app architecture

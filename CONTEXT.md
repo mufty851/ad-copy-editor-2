@@ -8,7 +8,7 @@ Use this document to resume work in a new chat. Paste it at the start of the con
 
 A web app for generating Google Ads and Meta (Facebook/Instagram) ad copy for the Vendasta / Gray TV team. It connects to the Matchcraft (ROAR Connect) API to pull existing campaign data, then uses Google Gemini to generate new ad copy. It also serves as a **central Copy Library** — a searchable, filterable database of all generated ad copy with tagging, notes, color-coding, import/export, and inline editing.
 
-**Runs as a Docker container** for cross-OS compatibility. Cloud-migration-ready (Railway/Render).
+**Runs as a Docker container** for cross-OS compatibility.
 
 **Active branch:** `feature/nav-guard` → merging to `main` at v2.1.0. `main` was tagged v2.0.0 (Meta Ads + Arctic Teal) on 2026-06-06.
 
@@ -53,7 +53,7 @@ cd client && npm run dev
 | Backend | Node.js + Express — reads `process.env.PORT \|\| process.env.SERVER_PORT \|\| 3001` |
 | Database | SQLite via `better-sqlite3` v12, WAL mode, at `data/adcopy.db` |
 | AI | Google Gemini via `@google/generative-ai@0.21` |
-| Deployment | Docker `node:18-slim`, `./data:/app/data` bind mount, `stop_grace_period: 10s` |
+| Deployment | Docker `node:18-slim`, `./data:/app/data` bind mount, `stop_grace_period: 10s` — **Docker only** |
 | Router | React Router v6.30.3 with `<BrowserRouter>` — **do NOT use `useBlocker`**, it requires data-router context and crashes |
 
 ---

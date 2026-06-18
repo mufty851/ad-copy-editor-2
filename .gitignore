@@ -6,3 +6,11 @@ client/dist/
 data/
 .DS_Store
 .claude/
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+*.db.backup
+*.db-shm.backup
+*.db-wal.backup
